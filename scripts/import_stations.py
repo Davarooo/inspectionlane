@@ -1,7 +1,6 @@
-"""Turn the official downloads into data/stations/<state>.csv. Usage: python scripts/import_stations.py RAW_DIR
+"""Turn the official downloads into data/stations/<state>.csv. Usage: python scripts/import_stations.py RAW_DIR [state ...]
 
-Raw files (see README for the links): ca.tsv (California DCA), ny.csv, nj.csv, md.csv, az.json, tx.json, slc.txt,
-and the <state>.json files written by fetch_finders.py.
+The raw files are the ones fetch_finders.py saves.
 Only businesses are kept. Personal licenses (technicians, inspectors) are never imported.
 """
 from collections import Counter, defaultdict
@@ -58,23 +57,89 @@ def row(name, address, cty, z="", county="", ph="", kind="", hours="", keep=Fals
     return dict(name=name if keep else title(name), address=title(address), city=city(cty), zip=(z or "")[:5], county=county, phone=phone(ph), type=kind, hours=hours)
 
 
-def fix_typos(rows):
-    """A city spelled once or twice, one slip away from a big city that shares its ZIP code, is a typo ("Brookyln")."""
+TOWNS = json.loads((OUT.parent / "towns.json").read_text(encoding="utf-8"))
+# Postal names of neighborhoods that the Census has no entry for.
+TOWNS["NY"] |= {t: ["Queens"] for t in ("Long Island City,Springfield Gardens,Jackson Heights,South Ozone Park,Ozone Park,South Richmond Hill,Richmond Hill,Forest Hills,St. Albans,Cambria Heights,College Point,East Elmhurst,"
+                                        "Elmhurst,Rockaway Park,Rockaway Beach,Far Rockaway,Howard Beach,Fresh Meadows,Floral Park,Queens Village,Woodhaven,Flushing,Jamaica").split(",")}
+TOWNS["NY"] |= {"Preston Hollow": ["Albany"], "Jefferson Valley": ["Westchester"]}
+TOWNS["CA"] |= {"La Crescenta": ["Los Angeles"]}
+ALIAS = {"NY": {"Lic": "Long Island City", "Li City": "Long Island City", "Nyc Manhattan": "New York", "Manhattan": "New York", "NY": "New York"}, "UT": {"West Valley": "West Valley City"}}
+SHORT = dict(HTS="Heights", HGTS="Heights", HGHTS="Heights", STA="Station", STN="Station", STATN="Station", PK="Park", PRK="Park", SPGS="Springs", SPG="Springs", SPRGS="Springs", SPNGS="Springs", SPRNG="Springs", FLS="Falls", CTR="Center", CNTR="Center",
+             LK="Lake", LKS="Lakes", JCT="Junction", JUNCT="Junction", FT="Fort", MTN="Mountain", CTY="City", BCH="Beach", HBR="Harbor", VLY="Valley", HVN="Haven", CRK="Creek", TWP="Township", GDNS="Gardens", BRG="Bridge", BRDG="Bridge", BR="Bridge",
+             PLNS="Plains", CLFS="Cliffs", CL="Cliffs", PT="Point", VLG="Village", MNR="Manor", MANR="Manor", CRTHSE="Court House", CH="Court House")
+FIRST = {"N": "North", "NO": "North", "S": "South", "SO": "South", "E": "East", "W": "West", "PT": "Port", "PRT": "Port", "MT": "Mount", "ST": "St.", "SAINT": "St.", "STE": "Ste.", "FT": "Fort"}
+
+
+def letters(s):
+    return re.sub(r"[^a-z]", "", re.sub(r"\bsaint\b", "st", s.lower()))
+
+
+def spelled_out(name):
+    w = [re.sub(r"\W", "", x).upper() for x in name.split()]
+    return " ".join([FIRST.get(w[0], name.split()[0]) if len(w) > 1 else name] + [SHORT.get(x, y) for x, y in zip(w[1:], name.split()[1:])])
+
+
+def shortens(a, b):
+    """True when each word of `a` is a cut down version of the same word of `b`: 'Prt Jffrsn Sta', 'Port Jefferson Station'."""
+    a, b = [[letters(x) for x in s.split()] for s in (a, b)]
+
+    def fits(x, y):
+        rest = iter(y)
+        return x[:1] == y[:1] and all(c in rest for c in x)
+    return len(a) == len(b) > 1 and all(fits(x, y) for x, y in zip(a, b))
+
+
+def official(name, county, towns):
+    """The official spelling of a town written short or with a slip, or the same name when nothing fits for sure."""
+    if name in towns:
+        return name
+    same = {}
+    for t, cs in towns.items():
+        same.setdefault(letters(t), []).append((county not in cs, t))
+    full = spelled_out(name)
+    for x in (name, full):
+        if letters(x) in same:
+            return min(same[letters(x)])[1]
+    here = [t for t, cs in towns.items() if county in cs]
+    short = [t for t in here if shortens(full, t) or shortens(name, t)]
+    if len(short) == 1:
+        return short[0]
+    close = [(SequenceMatcher(None, letters(full), letters(t)).ratio(), t) for t in here if letters(t)[:1] == letters(full)[:1]]
+    close = sorted((c for c in close if c[0] >= .89), reverse=True)
+    if close and len(full) > 6 and full.split()[0][:4] not in ("Nort", "Sout", "East", "West"):
+        return close[0][1]
+    return full
+
+
+def fix_towns(st, rows):
+    """One spelling per town, or a town ends up with several half empty pages ("Bayshore" and "Bay Shore")."""
     size = Counter(r["city"] for r in rows)
-    by_zip = defaultdict(set)
+    towns = dict(TOWNS[st])
+    for r in rows:  # postal names that aren't Census places count too, when several stations agree and nothing is cut short
+        if size[r["city"]] >= 3 and spelled_out(r["city"]) == r["city"] and all(re.search("[aeiouy]", w.lower()) for w in r["city"].split()):
+            if not any(letters(r["city"]) == letters(t) for t in TOWNS[st]) and official(r["city"], r["county"], TOWNS[st]) == r["city"]:
+                towns.setdefault(r["city"], []).append(r["county"])
+    memo = {}
     for r in rows:
-        if r["zip"]:
+        k = r["city"], r["county"]
+        if k not in memo:
+            memo[k] = official(ALIAS.get(st, {}).get(k[0], k[0]), k[1], towns)
+        r["city"] = memo[k]
+    # What is left once or twice, one slip away from a big city in the same ZIP code, is a typo ("Brookyln").
+    size, by_zip = Counter(r["city"] for r in rows), defaultdict(set)
+    for r in rows:
+        if r["zip"] and size[r["city"]] >= 8:
             by_zip[r["zip"]].add(r["city"])
     for r in rows:
-        if size[r["city"]] <= 2:
-            for big in by_zip.get(r["zip"], ()):
-                if size[big] >= 8 and SequenceMatcher(None, r["city"].lower(), big.lower()).ratio() > 0.82:
-                    r["city"] = big
+        if size[r["city"]] <= 2 and r["city"] not in TOWNS[st]:
+            like, big = max(((SequenceMatcher(None, r["city"].lower(), b.lower()).ratio(), b) for b in by_zip.get(r["zip"], ())), default=(0, ""))
+            if like > .82:
+                r["city"] = big
 
 
 def write(code, rows):
     rows = list(rows)
-    fix_typos(rows)
+    fix_towns(code.upper(), rows)
     seen, out = set(), []
     for r in rows:
         k = (r["name"].lower(), r["address"].lower(), r["city"].lower())
@@ -379,4 +444,5 @@ if __name__ == "__main__":
         if len(sys.argv) < 3 or fn.__name__ in sys.argv[2:]:
             write(fn.__name__, fn())
     for f in sorted((OUT.parent / "hand").glob("*.csv")):
-        write(f.stem, hand(f.stem))
+        if len(sys.argv) < 3 or f.stem in sys.argv[2:]:
+            write(f.stem, hand(f.stem))

@@ -1,5 +1,7 @@
 """Give each station a map position: data/coords.json. Usage: python scripts/geocode_stations.py CACHE_DIR [ny.csv]
 
+This redoes every station and downloads 1 GB of street files. refresh_stations.py calls update() for the new addresses only.
+
 Matches the street address against the Census Bureau's TIGER/Line address ranges (public domain), county by county.
 A station is placed only when the house number falls inside a range of the same street, in the right ZIP code or close to
 its city, and every match agrees on the spot. The point published in the state's own file or finder
@@ -174,7 +176,11 @@ def county(job):
     fips, rows, town = job
     if fips.startswith("09"):  # Connecticut's files follow its new planning regions; its finder already gives every position
         return []
-    feats = ranges(fips, {street(split(r["address"])[1])[1] for r, _ in rows})
+    try:
+        feats = ranges(fips, {street(split(r["address"])[1])[1] for r, _ in rows})
+    except (OSError, zipfile.BadZipFile) as x:
+        print("no street file for", fips, x)
+        return None
     return [(key(r), place(r, near, feats, town)) for r, near in rows]
 
 
@@ -191,8 +197,28 @@ def ny_points(path):
     return out
 
 
-def main():
+def update(added, ny_file):
+    """Place only the addresses in `added` ({state: keys}) and forget the ones that left the lists.
+
+    Addresses whose street file didn't download wait in data/retry.json for the next run."""
+    retry = ROOT / "data" / "retry.json"
+    waiting = json.loads(retry.read_text(encoding="utf-8")) if retry.exists() else {}
+    added = {st: set(added.get(st, ())) | set(waiting.get(st, ())) for st in {*added, *waiting}}
+    old = json.loads((ROOT / "data" / "coords.json").read_text(encoding="utf-8"))
+    missed = main(ny_file, lambda st, r: key(r) in added.get(st, ()), old)
+    if missed:
+        retry.write_text(json.dumps(missed, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    else:
+        retry.unlink(missing_ok=True)
+    new = json.loads((ROOT / "data" / "coords.json").read_text(encoding="utf-8"))
+    total = sum(map(len, added.values()))
+    return f"{total:,} new addresses, {sum(k in new.get(st, {}) for st, ks in added.items() for k in ks):,} of them placed on the map"
+
+
+def main(ny_file=None, wanted=lambda st, r: True, old=None):
     zips, stations, cities, _ = load()
+    everything = {st: {key(r) for r in rows} for st, rows in stations.items()}
+    stations = {st: [r for r in rows if wanted(st, r)] for st, rows in stations.items()}
     fips = {}
     for line in fetch(COUNTIES).decode("utf-8").splitlines()[1:]:
         st, a, b, _, name = line.split("|")[:5]
@@ -208,8 +234,12 @@ def main():
         jobs_near[st] += rows
     town = {z: v[2] for z, v in zips.items()}
     out = {st: {} for st in stations}
+    failed = defaultdict(list)
     with Pool(4) as pool:
-        for (st, _), res in zip(names, pool.imap(county, [(fips[st, c.lower().replace(" (city)", " city")], jobs[st, c], town) for st, c in names])):
+        for (st, c), res in zip(names, pool.imap(county, [(fips[st, c.lower().replace(" (city)", " city")], jobs[st, c], town) for st, c in names])):
+            if res is None:
+                failed[st] += [key(r) for r, _ in jobs[st, c]]
+                continue
             out[st].update({k: p for k, p in res if p})
     for f in (ROOT / "data" / "points").glob("*.json"):
         st, mine = f.stem.upper(), json.loads(f.read_text(encoding="utf-8"))
@@ -220,8 +250,8 @@ def main():
         for k, p in mine.items():  # their own point fills the gaps when it falls near the right town
             if k not in out[st] and near.get(k) and km(p, near[k]) < 25:
                 out[st][k] = p
-    if len(sys.argv) > 2:
-        pts, gaps = ny_points(sys.argv[2]), []
+    if ny_file and Path(ny_file).exists():
+        pts, gaps = ny_points(ny_file), []
         shared = defaultdict(set)
         for (s, _), p in pts.items():
             shared[p].add(s)
@@ -232,12 +262,18 @@ def main():
             elif p and len(shared[p]) < 3:  # a point shared by several streets is the middle of a ZIP code
                 out["NY"][key(r)] = p
         gaps.sort()
-        print("NY, state point vs ours, km: median", round(gaps[len(gaps) // 2], 3), "p90", round(gaps[len(gaps) * 9 // 10], 3), "p97", round(gaps[len(gaps) * 97 // 100], 3), "of", len(gaps))
+        if gaps:
+            print("NY, state point vs ours, km: median", round(gaps[len(gaps) // 2], 3), "p90", round(gaps[len(gaps) * 9 // 10], 3), "p97", round(gaps[len(gaps) * 97 // 100], 3), "of", len(gaps))
+    if old is not None:
+        out = {st: {k: p for k, p in (old.get(st, {}) | out[st]).items() if k in everything[st]} for st in stations}
+    elif failed:
+        sys.exit(f"Street files missing for {sorted(failed)}: nothing was written. Run it again.")
     for st, rows in stations.items():
         print(st, sum(key(r) in out[st] for r in rows), "of", len(rows))
     lines = [json.dumps(st) + ": {\n" + ",\n".join(f"{json.dumps(k)}: [{p[0]:.5f}, {p[1]:.5f}]" for k, p in sorted(d.items())) + "\n}" for st, d in sorted(out.items())]
     (ROOT / "data" / "coords.json").write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+    return failed
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[2] if len(sys.argv) > 2 else None)

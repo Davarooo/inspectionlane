@@ -151,3 +151,32 @@ def test_sitemap_and_indexnow(site):
     assert len(locs) == len(set(locs)) == len(site) - 1
     assert build.INDEXNOW in (ROOT / "scripts" / "indexnow.py").read_text()
     assert (DIST / f"{build.INDEXNOW}.txt").exists()
+
+
+def test_refresh_keeps_the_last_list_when_the_new_one_looks_wrong():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from refresh_stations import STATES as AUTO, problem
+    old = list(csv.DictReader(open(ROOT / "data" / "stations" / "nj.csv", encoding="utf-8")))
+    assert problem(old, old) == "" and problem(old, old[5:]) == ""
+    assert "empty" in problem(old, [])
+    assert "stations" in problem(old, old[:400])
+    assert "addresses" in problem(old, [r | {"address": "1 " + r["address"]} for r in old])
+    assert "phone" in problem(old, [r | {"phone": ""} for r in old])
+    assert "Warren" in problem(old, [r for r in old if r["county"] != "Warren"])
+    assert set(build.READ) == set(build.LISTS) == set(build.stations) and {s.upper() for s in AUTO} < set(build.READ)
+
+
+def test_removed_pages_send_people_on(site):
+    for u in json.loads((ROOT / "data" / "gone.json").read_text()):
+        assert u not in site
+        assert re.search(r"url=([^\"]+)", (DIST / u.strip("/") / "index.html").read_text())[1] in site
+
+
+def test_towns_have_one_spelling(site, monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["x", "."])
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from import_stations import TOWNS, official
+    for name, county, want in [("Prt Jffrsn Sta", "Suffolk", "Port Jefferson Station"), ("Longislandcity", "Queens", "Long Island City"), ("Bayshore", "Suffolk", "Bay Shore"), ("W Seneca", "Erie", "West Seneca"),
+                               ("East Rochester", "Monroe", "East Rochester"), ("Huntington", "Suffolk", "Huntington"), ("St Albans", "Queens", "St. Albans")]:
+        assert official(name, county, TOWNS["NY"]) == want
+    assert not [u for u in site if re.search(r"-(sta|fls|hts|hgts|spgs|cty|pk|jct|ctr|twp)/$|/(n|s|e|w|no|so)-", u)]

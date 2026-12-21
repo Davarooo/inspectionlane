@@ -11,6 +11,7 @@ from states import BY, NONE
 
 ROOT = Path(__file__).resolve().parent.parent
 MIN_CITY, MIN_COUNTY = 8, 3
+KEEP_CITY = 5  # a city page that is already published stays while it has this many
 # State-run networks: a handful of stations with official hours, so every town with one gets a page.
 NETWORK = {"CO", "MD", "AZ", "OH", "IN", "OR", "IL", "WI", "CT", "DE"}
 CITY_COUNTIES = {"Baltimore City", "St. Louis City", "District of Columbia"}
@@ -29,7 +30,7 @@ LISTS = {
     "CO": ("Air Care Colorado", "https://aircarecolorado.com/index.php?cID=1202", "Air Care Colorado centers. Diesel stations are separate."),
     "IN": ("Indiana BMV, Clean Air Car Check", "https://www.in.gov/bmv/branch-locations-and-hours/bmv-branch-map/clean-air-car-check-stations/", "All Clean Air Car Check stations."),
     "OR": ("Oregon DEQ, locations and hours", "https://www.oregon.gov/deq/vehicle-inspection/pages/locations-and-hours.aspx", "DEQ stations."),
-    "OH": ("Ohio EPA, E-Check annual report 2023", "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/2023-Annual-Report.pdf", "Full-service stations as listed in the 2023 report. Confirm on ohioecheck.org before you drive."),
+    "OH": ("Ohio EPA, E-Check annual report 2023 (archived copy)", "https://web.archive.org/web/2025/https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/2023-Annual-Report.pdf", "Full-service stations as listed in the 2023 report. Confirm on ohioecheck.org before you drive."),
     "GA": ("Georgia's Clean Air Force", "https://cleanairforce.com/motorists/before-you-test/testing-locations", "Active emissions stations."),
     "VA": ("Virginia's emissions station finder", "https://testing.virginiavip.org/FindATestCenter", "Emissions stations in Northern Virginia. Safety-only shops aren't on this list."),
     "NV": ("Nevada DMV station search", "https://dmvapp.nv.gov/DMV/OBL/Business_Reports/Pages/BusinessLicenses.aspx?LT=EPES", "Licensed emission stations."),
@@ -148,6 +149,7 @@ def load():
     for z, (st, _, pl, lat, lon) in zips.items():
         if lat is not None:
             by_place[st, pl].append((lat, lon))
+    published = json.loads((ROOT / "data" / "lastmod.json").read_text(encoding="utf-8"))
     stations = {f.stem.upper(): list(csv.DictReader(open(f, encoding="utf-8"))) for f in sorted((ROOT / "data" / "stations").glob("*.csv"))}
     coords = json.loads((ROOT / "data" / "coords.json").read_text(encoding="utf-8"))
     for st, rows in stations.items():
@@ -163,7 +165,8 @@ def load():
             pts = [zips[r["zip"]][3:] for r in rs if r["zip"] in zips and zips[r["zip"]][3] is not None] or by_place.get((st, name)) or [r["pos"] for r in rs if r["pos"]]
             pos = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
             c = dict(st=st, name=name, county="St. Louis City" if (st, name) == ("MO", "St. Louis") else Counter(r["county"] for r in rs).most_common(1)[0][0], rows=sorted(rs, key=lambda r: r["name"].lower()),
-                     pos=pos, url=f"{state_url(st)}{slug(name)}/", page=len(rs) >= MIN_CITY or st in NETWORK)
+                     pos=pos, url=f"{state_url(st)}{slug(name)}/")
+            c["page"] = len(rs) >= (KEEP_CITY if c["url"] in published else MIN_CITY) or st in NETWORK
             cities[st, name] = c
         for name, rs in cgroups.items():
             if st == "DC":

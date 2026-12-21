@@ -15,4 +15,8 @@
 
 **Sin dato oficial verificado:** tarifa en Travis y Williamson (TX), tarifas por condado en Utah, tarifa de emisiones en Virginia, precio en Indiana y Wisconsin, ZIP exactos de California fuera de los 34 condados de la DMV.
 
-**Siguiente:** refresco mensual de listas (Pensilvania se actualiza a diario). Sin lista: Luisiana (la única es de 2017), Maine y Virginia Occidental. La de Pensilvania es de seguridad y no indica quién hace emisiones.
+**Actualización automática:** cada lunes (`refresh.yml`, explicado en el README). Lee 20 listas oficiales, conserva la anterior si algo no cuadra y publica sola. CO, DC, DE, IL, IN, OH y OR son listas cortas a mano: revisarlas de vez en cuando.
+
+**Medición de visitas:** `CLOUDFLARE` en `src/build.py` (vacío = no se mide). Al llenarlo aparece también el apartado de la página de privacidad.
+
+**Listas:** Sin lista: Luisiana (la única es de 2017), Maine y Virginia Occidental. La de Pensilvania es de seguridad y no indica quién hace emisiones.

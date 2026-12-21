@@ -19,10 +19,19 @@ NAME = "Inspection Lane"
 EMAIL = "calendars261@gmail.com"
 ADS_ENABLED = False  # turn on only after AdSense approves the site
 ADSENSE = "pub-1997024368338369"
+CLOUDFLARE = "8042707b3f194eb39e8e027441008130"  # public token of Cloudflare Web Analytics; empty = visits are not measured
 INDEXNOW = "3e31deaf075244f19618105730337152"
 SHOWN = 20
 TODAY = date.today().isoformat()
-CHECKED_H = f"{date.fromisoformat(CHECKED):%b} {date.fromisoformat(CHECKED).day}, {CHECKED[:4]}"
+
+
+def day(iso):
+    d = date.fromisoformat(iso)
+    return f"{d:%b} {d.day}, {d.year}"
+
+
+CHECKED_H = day(CHECKED)
+READ = json.loads((ROOT / "data" / "checked.json").read_text())  # when each station list was last read
 GRID = "AK 1 1,ME 11 1,WI 6 2,VT 10 2,NH 11 2,WA 1 3,ID 2 3,MT 3 3,ND 4 3,MN 5 3,IL 6 3,MI 7 3,NY 9 3,MA 10 3,OR 1 4,NV 2 4,WY 3 4,SD 4 4,IA 5 4,IN 6 4,OH 7 4,PA 8 4,NJ 9 4,CT 10 4,RI 11 4,CA 1 5,UT 2 5,CO 3 5,NE 4 5,MO 5 5,KY 6 5,WV 7 5,VA 8 5,MD 9 5,DE 10 5,AZ 2 6,NM 3 6,KS 4 6,AR 5 6,TN 6 6,NC 7 6,SC 8 6,DC 9 6,OK 4 7,LA 5 7,MS 6 7,AL 7 7,GA 8 7,HI 1 8,TX 4 8,FL 9 8"
 POPULAR = [("TX", "Houston"), ("CA", "Los Angeles"), ("NY", "Brooklyn"), ("GA", "Atlanta"), ("TX", "Dallas"), ("IL", "Chicago"), ("AZ", "Phoenix"), ("CO", "Denver"),
            ("TX", "San Antonio"), ("NV", "Las Vegas"), ("PA", "Philadelphia"), ("CA", "San Diego"), ("TX", "Austin"), ("NC", "Charlotte"), ("CA", "San Jose"), ("UT", "Salt Lake City")]
@@ -39,6 +48,7 @@ SITUATIONS = [
 ILLUSTRATION = (ROOT / "src" / "station.svg").read_text(encoding="utf-8").strip()
 
 zips, stations, cities, counties = load()
+BEACON = f"""<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CLOUDFLARE}"}}'></script>\n""" if CLOUDFLARE else ""
 pages = {}  # url -> (html, index?)
 
 
@@ -110,7 +120,7 @@ def page(url, title, desc, body, crumbs=(), hero="", index=True):
     menu = ('<nav class="menu" aria-label="Main"><a href="/do-i-need-an-emissions-test/">Do I need a test?</a><a href="/states/">Rules by state</a><a href="/guides/">Help</a><a class="btn" href="/for-stations/">For stations</a></nav>')
     header = f'<header class="top{" home" if hero else ""}"><div class="bar">{brand}{"" if hero else search()}{menu}</div>{hero}</header>'
     foot = f"""<footer><div class="wrap"><b>{NAME}</b><span>Independent guide. Not a government site.</span><a href="/states/">Rules by state</a><a href="/guides/">Help</a><a href="/methodology/">Our sources</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/for-stations/">For stations</a></div></footer>
-</body>
+{BEACON}</body>
 </html>
 """
     pages[url] = (head + header + f'<main id="main" class="wrap">{nav}{body}</main>' + foot, index)
@@ -150,7 +160,7 @@ def station_list(rows, st, show_city=False):
     chart = f'<div class="mapbox"><div id="map" role="region" aria-label="Map of the stations in this list"></div><button type="button" id="near" class="near">Sort by distance from me</button><p class="src" id="mapnote">Pin numbers match the list.{note}</p></div>' if placed else ""
     button = f'<button type="button" id="more" class="wide">Show {SHOWN} more stations</button>' if len(rows) > SHOWN else ""
     src = LISTS[st]
-    return f'{pills}<div class="{"withmap" if chart else "nomap"}">{chart}<div><ol class="stations" id="list">{lst}</ol>{button}</div></div><p class="src">List from {link(src[1], src[0])}, checked {CHECKED_H}. {e(src[2])} Call ahead: hours and services change.</p>'
+    return f'{pills}<div class="{"withmap" if chart else "nomap"}">{chart}<div><ol class="stations" id="list">{lst}</ol>{button}</div></div><p class="src">List from {link(src[1], src[0])}, checked {day(READ[st])}. {e(src[2])} Call ahead: hours and services change.</p>'
 
 
 def know(st, where, county=""):
@@ -430,8 +440,12 @@ def states_index():
     page("/states/", "Car Inspection and Emissions Rules by State (2026)", f"Which states require emissions tests or safety inspections in 2026: {NSTATES} states and D.C. do, {len(NONE) + 2} don't. Rules, fees and stations for each.", body, [("", "States")])
 
 
+COUNTING = ("<h2>Counting visits</h2><p>We count visits with Cloudflare Web Analytics. It uses no cookies and doesn't follow you to other sites. It tells us which pages are read, from which country and from which link "
+            '(<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare\'s privacy policy</a>).</p>') if CLOUDFLARE else ""
+
+
 def text_pages():
-    lists = "".join(f"<li><b>{e(BY[k]['name'])}</b>: {link(v[1], v[0])}. {n(len(stations[k]))} stations. {e(v[2])}</li>" for k, v in sorted(LISTS.items(), key=lambda x: BY[x[0]]["name"]))
+    lists = "".join(f"<li><b>{e(BY[k]['name'])}</b>: {link(v[1], v[0])}. {n(len(stations[k]))} stations, checked {day(READ[k])}. {e(v[2])}</li>" for k, v in sorted(LISTS.items(), key=lambda x: BY[x[0]]["name"]))
     mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
     T = [
         ("/about/", "About Inspection Lane", "Who makes Inspection Lane and how it is paid for.",
@@ -443,10 +457,10 @@ def text_pages():
         ("/methodology/", "Our sources and method", "Where Inspection Lane gets its rules and station lists, how often they are checked and what is left out.",
          f"""<p class="short">Every rule comes from a page we read and link. If the official page doesn't say it, we don't either.</p>
 <h2>Rules</h2><p>Each state page lists its sources at the bottom. They are state agencies, statutes and regulations first. Where a change is too new for the official page, we cite the news report and say so. Last full check: {CHECKED_H}.</p>
-<h2>Station lists</h2><p>We publish a list only when the state or county publishes one we can download or read in full:</p><ul>{lists}</ul>
+<h2>Station lists</h2><p>We publish a list only when the state or county publishes one we can download or read in full. We try to read most of them again every week, and a new version goes up only if it passes our checks. The date next to each list is the last time we read it:</p><ul>{lists}</ul>
 <p>For other states we link the official finder instead of guessing. We leave out prices, waiting times and reviews because no official list has them. We never publish personal licenses, such as those of individual inspectors.</p>
 <h2>ZIP codes and counties</h2><p>Matching uses the U.S. Census Bureau's 2020 ZIP code areas. They follow mail routes closely, not perfectly, so a home near a county line should go by its registration papers.</p>
-<h2>City and county pages</h2><p>A city gets its own page when it has at least eight stations on the list, or a state-run station. Smaller places appear on their county's page.</p>"""),
+<h2>City and county pages</h2><p>A city gets its own page when it reaches eight stations on the list, or a state-run station. Smaller places appear on their county's page.</p>"""),
         ("/contact/", "Contact", "How to reach Inspection Lane about a mistake, a station listing or anything else.",
          f"""<p class="short">Write to {mail}.</p><p>For a wrong rule, send us the link to the official page if you have it. For a station listing, see <a href="/for-stations/">For stations</a>.</p><p>We can't look up your vehicle, your test result or your registration. Your state's motor vehicle office can.</p>"""),
         ("/for-stations/", "For inspection stations", "Fix your station's name, address, phone or hours on Inspection Lane for free.",
@@ -455,9 +469,9 @@ def text_pages():
 <h2>What we check</h2><p>We compare it with the state's list before we change anything. If the state's record is wrong, ask the state to fix it too, because we refresh our lists from there.</p>
 <h2>Closed or not on the list?</h2><p>We show stations with an active license on the official list. If yours is new, tell us and we'll look for it in the next update.</p>"""),
         ("/privacy/", "Privacy", "What Inspection Lane does and doesn't collect.",
-         f"""<p class="short">We don't ask for your name, email or location, and there are no accounts.</p>
+         f"""<p class="short">There are no accounts, and we don't ask for your name or email.</p>
 <h2>What you type</h2><p>ZIP codes and cities are looked up inside your browser. They are not sent to us.</p>
-<h2>Hosting</h2><p>The site is hosted on GitHub Pages, which may log technical data such as IP addresses for security.</p>
+<h2>Hosting</h2><p>The site is hosted on GitHub Pages, which may log technical data such as IP addresses for security.</p>{COUNTING}
 <h2>Advertising</h2><p>We load Google AdSense. Google and its partners may use cookies to show and measure ads, including ads based on your visits to this and other sites. You can turn off personalized ads in <a href="https://adssettings.google.com/" rel="noopener">Google's Ads Settings</a> or at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>. More on <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses this data</a>.</p>
 <h2>Links</h2><p>Directions open Google Maps, which has its own privacy policy.</p><h2>Maps and your location</h2><p>Station maps load their images from OpenStreetMap when the map comes into view, so its servers see your IP address (<a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">their privacy policy</a>). “Sort by distance from me” asks your browser for your location. It's used on your device and never sent to us.</p><h2>Questions</h2><p>{mail}. Last updated {CHECKED_H}.</p>"""),
     ]
@@ -533,8 +547,17 @@ def lastmod():
     for u, (h, idx) in pages.items():
         if not idx:
             continue
-        fp = hashlib.sha256(re.search(r"<title>.*?</title>|", h).group().encode() + h[h.index("<main"):h.index("<footer>")].encode()).hexdigest()[:12]
+        said = re.sub(r"checked [A-Z][a-z]{2} \d{1,2}, \d{4}", "", h[h.index("<main"):h.index("<footer>")])  # a new reading date alone is not a change
+        fp = hashlib.sha256(re.search(r"<title>.*?</title>|", h).group().encode() + said.encode()).hexdigest()[:12]
         new[u] = old[u] if u in old and old[u][0] == fp else [fp, TODAY]
+    gone = ROOT / "data" / "gone.json"  # pages that were published once and no longer have enough stations
+    up = {u: u.rstrip("/").rsplit("/", 1)[0] + "/" for u in old}
+    left = {u: to if to in new else up.get(u, "/") for u, to in sorted((up | json.loads(gone.read_text())).items()) if u not in new}
+    gone.write_text(json.dumps(left, indent=0) + "\n")
+    for u, to in left.items():  # GitHub Pages has no redirects of its own
+        out = DIST / u.strip("/") / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(f'<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0;url={to}"><a href="{to}">This page moved</a>')
     f.write_text("{\n" + ",\n".join(f"{json.dumps(u)}: {json.dumps(v)}" for u, v in sorted(new.items())) + "\n}\n")
     return new
 

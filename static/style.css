@@ -118,7 +118,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}dt{f
 .bystate thead th{font-size:14px;color:var(--mute);border-color:var(--ink)}.bystate tbody th{width:170px;font-weight:700}.bystate ul{margin-top:0!important}
 #result{display:flex;flex-direction:column;gap:12px}#result:empty{display:none}#result .answer{flex:none;max-width:760px}#result .next{display:flex;flex-wrap:wrap;gap:10px}
 .ad{min-height:100px}
-footer{border-top:1px solid var(--line)}footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--mute)}footer b{color:var(--ink)}
+footer{border-top:1px solid var(--line)}footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--mute)}footer a,.crumbs a{padding:2px 0}footer b{color:var(--ink)}
 @media(max-width:700px){
 .wrap,.bar,.hero{padding-left:18px;padding-right:18px}
 .menu{gap:2px 16px;font-size:15px;margin-left:0}.menu .btn{display:none}
