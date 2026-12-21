@@ -6,9 +6,9 @@ US guide to emissions tests and car inspections: rules by state, station lists, 
 python src/build.py                              # writes dist/
 python -m pytest -q                              # builds and checks everything
 python -m http.server -d dist                    # preview
-python scripts/import_stations.py RAW_DIR        # refresh data/stations from the official downloads
-python scripts/fetch_finders.py RAW_DIR          # read the station finders and PDFs of 13 states (NC takes ~15 min)
-python scripts/geocode_stations.py CACHE_DIR RAW_DIR/ny.csv   # refresh data/coords.json, after import_stations
+python scripts/refresh_stations.py RAW_DIR CACHE_DIR [pa nc ...]   # re-read the lists (~15 min for all 20), place new addresses
+python scripts/check_links.py                    # outside links that no longer work, after building
+python scripts/geocode_stations.py CACHE_DIR RAW_DIR/ny.csv   # only to redo every map position from zero (1 GB)
 python scripts/import_zips.py RAW_DIR            # refresh data/zips.json from Census files
 ```
 
@@ -22,7 +22,20 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 - `data/stations/*.csv`: one list per state. `data/hand/*.csv`: short lists copied from an official page.
 - `static/`: CSS, JS, font (Schibsted Grotesk, OFL), icons, share image.
 
+## Automatic refresh
+
+`.github/workflows/refresh.yml` runs every Monday (09:17 UTC) and by hand from the Actions tab. For each state it runs `fetch_finders.py` and `import_stations.py`, and compares the result with the last list. A list that fails, moves by more than 8%, loses most of a county or loses a column is not used: the last one stays, with its date (`data/checked.json`, shown on the pages). If everything passes the tests, it commits to `main` and starts the publish workflow.
+
+- The run's summary says what changed per state and which outside links are broken.
+- The run turns red, and GitHub emails, when a list hasn't had a good read for 21 days or the tests fail.
+- To accept a real big change: run it by hand with the state and "accept".
+- A pull request that touches `scripts/` runs the same thing without saving.
+- The lists in `data/hand` (CO, DC, DE, IL, IN, OH, OR) are typed from a page: check them by hand and update their date in `data/checked.json`.
+- A city page appears at 8 stations and stays down to 5. A page that disappears goes to `data/gone.json` and sends people to its state.
+
 ## Station sources
+
+`fetch_finders.py` downloads all of these.
 
 | File | Source |
 |---|---|

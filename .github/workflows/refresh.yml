@@ -1,0 +1,66 @@
+name: Refresh station lists
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  pull_request:  # a rehearsal: reads everything, saves nothing
+    paths: [scripts/**, .github/workflows/refresh.yml]
+  workflow_dispatch:
+    inputs:
+      states:
+        description: "Only these states, for example: pa nc (empty = all)"
+        default: ""
+      accept:
+        description: "Accept a big change. Name the state above and look at its list first"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: refresh-${{ github.ref }}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && pip install pytest
+      - name: Read the lists
+        id: read
+        continue-on-error: true  # good lists are published even when another one is late; the last step reports it
+        env:
+          STATES: ${{ inputs.states }}
+          ACCEPT: ${{ inputs.accept && '--accept' || '' }}
+        run: python scripts/refresh_stations.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/tiger" $STATES $ACCEPT
+      - name: Summary
+        if: always()
+        run: cat "$RUNNER_TEMP/raw/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Build and test (nothing is saved if anything fails)
+        run: python -m pytest -q
+      - name: Outside links
+        continue-on-error: true
+        run: python scripts/check_links.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save and publish
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Refresh station lists"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh workflow run publish.yml --ref main
+      - name: Fail when a list has gone too long without a good read
+        if: steps.read.outcome == 'failure'
+        run: exit 1

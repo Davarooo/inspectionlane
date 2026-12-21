@@ -1,7 +1,6 @@
-"""Turn the official downloads into data/stations/<state>.csv. Usage: python scripts/import_stations.py RAW_DIR
+"""Turn the official downloads into data/stations/<state>.csv. Usage: python scripts/import_stations.py RAW_DIR [state ...]
 
-Raw files (see README for the links): ca.tsv (California DCA), ny.csv, nj.csv, md.csv, az.json, tx.json, slc.txt,
-and the <state>.json files written by fetch_finders.py.
+The raw files are the ones fetch_finders.py saves.
 Only businesses are kept. Personal licenses (technicians, inspectors) are never imported.
 """
 from collections import Counter, defaultdict
@@ -379,4 +378,5 @@ if __name__ == "__main__":
         if len(sys.argv) < 3 or fn.__name__ in sys.argv[2:]:
             write(fn.__name__, fn())
     for f in sorted((OUT.parent / "hand").glob("*.csv")):
-        write(f.stem, hand(f.stem))
+        if len(sys.argv) < 3 or f.stem in sys.argv[2:]:
+            write(f.stem, hand(f.stem))
