@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
+import study
 from guides import GUIDES
 from places import BOROUGH, LISTS, METROS, NETWORK, NOUN, TERM, cname, cost, km, load, slug, state_url, verdict
 from states import BY, CHECKED, NONE, NONE_SRC, STATES
@@ -86,7 +87,7 @@ def search(big=False):
             f'<button>{"Show me" if big else "Search"}</button><ul id="sug" role="listbox" aria-label="Suggestions" hidden></ul></form>')
 
 
-def page(url, title, desc, body, crumbs=(), hero="", index=True):
+def page(url, title, desc, body, crumbs=(), hero="", index=True, image="/og.png"):
     assert url not in pages, url
     trail = [("/", "Home"), *crumbs]
     nav = ""
@@ -107,7 +108,7 @@ def page(url, title, desc, body, crumbs=(), hero="", index=True):
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
 {'' if index else '<meta name="robots" content="noindex">'}<link rel="canonical" href="{SITE}{url}">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{url}"><meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{url}"><meta property="og:image" content="{SITE}{image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v={ASSET}"><script>document.documentElement.className="js"</script><script src="/app.js?v={ASSET}" defer></script>
@@ -394,7 +395,7 @@ def home():
     total = sum(map(len, stations.values()))
     body = (f'<section><h2 class="big">What brings you here?</h2><p class="sub">Pick the one that sounds like you. We\'ll take it from there.</p><div class="sits">{sits}</div></section>{ad()}'
             f'<section class="mapsec"><div><h2 class="big">{NSTATES} states and D.C. test cars. Is yours one?</h2><p>Tap your state for the rules, the fees and the stations. Even inside a testing state, many counties don\'t require it.</p></div><div>{tiles()}</div></section>'
-            f'<section><h2>Popular cities</h2><ul class="links">{pop}</ul><p class="src">{n(total)} stations from official lists in {len(stations) - 1} states and D.C. For the rest we link the state\'s own finder.</p></section>'
+            f'<section><h2>Popular cities</h2><ul class="links">{pop}</ul><p class="src">{n(total)} stations from official lists in {len(stations) - 1} states and D.C. For the rest we link the state\'s own finder. <a href="{study.URL}">See which states have the most stations for their cars</a>.</p></section>'
             f'<section class="band"><div><h2>Do you run an inspection station?</h2><p>Drivers are already looking you up. If your name, address or phone is wrong here, we\'ll fix it for free.</p></div><a class="btn y" href="/for-stations/">Fix your listing</a></section>')
     page("/", "Inspection Lane: Emissions Tests and Car Inspections by State", f"Find out if your county needs an emissions test or car inspection, what it costs and where to go. {n(total)} stations from official state lists.", body, hero=hero)
 
@@ -422,7 +423,7 @@ def guide_pages():
         page(f"/{sl}/", title, desc, body, [("/guides/", "Help"), ("", menu)])
     cards = "".join(f'<a href="/{g[0]}/"><b>{e(g[1])}</b><span>{e(g[5])}</span></a>' for g in GUIDES)
     page("/guides/", "Emissions Test and Car Inspection Help", "Short, sourced answers about emissions tests: cost, failing, exemptions, moving, check engine lights, electric, diesel and classic cars.",
-         f'<h1>Help</h1><p class="short">Short answers, with the official rule for each state.</p><div class="cards"><a href="/do-i-need-an-emissions-test/"><b>Do I need a test?</b><span>Type your ZIP code and see.</span></a>{cards}</div>', [("", "Help")])
+         f'<h1>Help</h1><p class="short">Short answers, with the official rule for each state.</p><div class="cards"><a href="/do-i-need-an-emissions-test/"><b>Do I need a test?</b><span>Type your ZIP code and see.</span></a>{cards}<a href="{study.URL}"><b>Station study</b><span>Which states have the most inspection stations for their cars.</span></a></div>', [("", "Help")])
     page("/do-i-need-an-emissions-test/", "Do I Need an Emissions Test? Check by ZIP Code", f"Type your ZIP code to see if your county requires an emissions test or car inspection. Covers all 50 states and D.C.",
          f'<section class="lede"><div><h1>Do I need an emissions test?</h1><p>Type the ZIP code where your car is registered. That address usually decides it.</p></div></section><div id="result" role="status"></div>'
          f'<noscript><p>The ZIP checker needs JavaScript. <a href="/states/">Pick your state instead</a>.</p></noscript><section><h2>Or pick your state</h2>{tiles()}</section>'
@@ -477,6 +478,7 @@ def text_pages():
     ]
     for u, h, d, b in T:
         page(u, h, d, f'<article class="guide"><h1>{e(h)}</h1>{b}</article>', [("", h)])
+    page(study.URL, study.TITLE, study.DESC, study.page(state_url, mail), [("", "Station study")], image=f"{study.URL}chart.png")
     page("/404.html", "Page not found", "This page doesn't exist.", '<article class="guide"><h1>That page isn\'t here.</h1><p class="short">Try the search above, or <a href="/states/">pick your state</a>.</p></article>', index=False)
 
 
@@ -586,6 +588,8 @@ def build():
         out = DIST / u.strip("/") / "index.html" if not u.endswith(".html") else DIST / u.strip("/")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(h, encoding="utf-8")
+    for f in (*study.DATA.glob("*.csv"), study.DATA / "chart.png"):
+        shutil.copy(f, DIST / study.URL.strip("/"))
     data_files()
     mod = lastmod()
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{v[1]}</lastmod></url>\n" for u, v in mod.items()) + "</urlset>\n")

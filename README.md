@@ -20,6 +20,7 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 - `src/places.py`: the yes / part / no verdict for a state or county, station lists, cities, counties, metro areas.
 - `src/guides.py`: national guides. `src/build.py`: page templates, search and ZIP data, sitemap.
 - `data/stations/*.csv`: one list per state. `data/hand/*.csv`: short lists copied from an official page.
+- `src/study.py`, `scripts/study.py`, `data/study/`: the station study. A dated snapshot that the weekly refresh doesn't touch; `scripts/study.py` explains how to make a new edition. `scripts/study_chart.py` draws its chart.
 - `static/`: CSS, JS, font (Schibsted Grotesk, OFL), icons, share image.
 
 ## Automatic refresh
@@ -54,7 +55,7 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 | nc.json | https://apps.ncdot.gov/dmv/emissions/ inspection station finder, ZIP by ZIP |
 | pa.json | https://docs.penndot.pa.gov/Public/DVSPubsForms/New%20Safety%20Station.pdf, updated daily. Safety stations: it doesn't say which ones test emissions |
 | mo.json | https://apps.mshp.dps.mo.gov/HP81Web/stationLocations.jsp |
-| ma.json | https://massdashboard.com/public/forms/locator.aspx, the locator behind mavehiclecheck.com. Only Class A (ordinary cars) |
+| ma.json | https://massdashboard.com/public/forms/locator.aspx, the locator behind mavehiclecheck.com. Classes A, B and D, which inspect ordinary cars |
 | vt.json, vt_towns.txt | https://www.vt-avip.com station locator, and the Census list of towns (national_cousub2020.txt) for the county |
 | ri.json | https://www.riinspection.org station directory |
 | ct.json, wi.json | https://ctemissions.com and https://www.wisconsinvip2.org, same software as Virginia's |

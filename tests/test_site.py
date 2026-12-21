@@ -180,3 +180,16 @@ def test_towns_have_one_spelling(site, monkeypatch):
                                ("East Rochester", "Monroe", "East Rochester"), ("Huntington", "Suffolk", "Huntington"), ("St Albans", "Queens", "St. Albans")]:
         assert official(name, county, TOWNS["NY"]) == want
     assert not [u for u in site if re.search(r"-(sta|fls|hts|hgts|spgs|cty|pk|jct|ctr|twp)/$|/(n|s|e|w|no|so)-", u)]
+
+
+def test_study_matches_its_data(site):
+    import study
+    h = site[study.URL]
+    for f in ("states.csv", "counties.csv", "chart.png"):
+        assert (DIST / study.URL.strip("/") / f).is_file()
+    r = list(study.rows.values())
+    assert [int(x["vehicles_per_station"]) for x in r] == sorted(int(x["vehicles_per_station"]) for x in r)
+    assert all(round(int(x["household_vehicles"]) / int(x["stations"])) == int(x["vehicles_per_station"]) for x in r)
+    assert not {"IL", "OR", "OH", "HI", "LA", "ME", "WV"} & set(study.rows)
+    assert "one per 608 household vehicles" in h or study.DATE.year > 2026
+    assert study.about(608) == "610" and study.about(215486) == "215,000"
