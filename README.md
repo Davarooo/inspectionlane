@@ -31,7 +31,8 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 - To accept a real big change: run it by hand with the state and "accept".
 - A pull request that touches `scripts/` runs the same thing without saving.
 - The lists in `data/hand` (CO, DC, DE, IL, IN, OH, OR) are typed from a page: check them by hand and update their date in `data/checked.json`.
-- A city page appears at 8 stations and stays down to 5. A page that disappears goes to `data/gone.json` and sends people to its state.
+- Town names are corrected on import with `data/towns.json` (Census spellings, made by `import_towns.py`): "Prt Jffrsn Sta" and "Port Jeff Sta" are one town. Names without a sure match stay as the state wrote them.
+- A city page appears at 8 stations and stays down to 5. A page that disappears goes to `data/gone.json` and sends people to the page written next to it.
 
 ## Station sources
 

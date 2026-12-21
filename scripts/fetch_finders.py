@@ -174,11 +174,11 @@ def nv():
     out = rows(first)
     last = max(int(p) for p in re.findall(r"Page\$(\d+)", first))
     for p in range(2, last + 1):
-        for _ in range(4):  # the site now and then answers without the table
+        for wait in (3, 10, 20, 40, 60):  # the site now and then answers without the table
             got = rows(get(NV, form | {"__EVENTARGUMENT": f"Page${p}"}))
             if got:
                 break
-            time.sleep(3)
+            time.sleep(wait)
         assert got and (p == last or len(got) == 50), (p, len(got))
         out += got
     assert len({tuple(x) for x in out}) == len(out)

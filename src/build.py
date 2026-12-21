@@ -19,7 +19,7 @@ NAME = "Inspection Lane"
 EMAIL = "calendars261@gmail.com"
 ADS_ENABLED = False  # turn on only after AdSense approves the site
 ADSENSE = "pub-1997024368338369"
-CLOUDFLARE = ""  # public token of Cloudflare Web Analytics; empty = visits are not measured
+CLOUDFLARE = "8042707b3f194eb39e8e027441008130"  # public token of Cloudflare Web Analytics; empty = visits are not measured
 INDEXNOW = "3e31deaf075244f19618105730337152"
 SHOWN = 20
 TODAY = date.today().isoformat()
@@ -48,7 +48,7 @@ SITUATIONS = [
 ILLUSTRATION = (ROOT / "src" / "station.svg").read_text(encoding="utf-8").strip()
 
 zips, stations, cities, counties = load()
-BEACON = f"""<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CLOUDFLARE}"}}'></script>\n""" if CLOUDFLARE else ""
+BEACON = f"""<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CLOUDFLARE}"}}'></script>\n""" if CLOUDFLARE else ""
 pages = {}  # url -> (html, index?)
 
 
@@ -551,13 +551,13 @@ def lastmod():
         fp = hashlib.sha256(re.search(r"<title>.*?</title>|", h).group().encode() + said.encode()).hexdigest()[:12]
         new[u] = old[u] if u in old and old[u][0] == fp else [fp, TODAY]
     gone = ROOT / "data" / "gone.json"  # pages that were published once and no longer have enough stations
-    left = sorted({*json.loads(gone.read_text()), *old} - {*new})
+    up = {u: u.rstrip("/").rsplit("/", 1)[0] + "/" for u in old}
+    left = {u: to if to in new else up.get(u, "/") for u, to in sorted((up | json.loads(gone.read_text())).items()) if u not in new}
     gone.write_text(json.dumps(left, indent=0) + "\n")
-    for u in left:  # GitHub Pages has no redirects: send people to the closest page above
-        up = u.rstrip("/").rsplit("/", 1)[0] + "/"
+    for u, to in left.items():  # GitHub Pages has no redirects of its own
         out = DIST / u.strip("/") / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(f'<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE}{up}"><meta http-equiv="refresh" content="0;url={up}"><a href="{up}">This page moved</a>')
+        out.write_text(f'<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0;url={to}"><a href="{to}">This page moved</a>')
     f.write_text("{\n" + ",\n".join(f"{json.dumps(u)}: {json.dumps(v)}" for u, v in sorted(new.items())) + "\n}\n")
     return new
 

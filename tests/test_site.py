@@ -170,3 +170,13 @@ def test_removed_pages_send_people_on(site):
     for u in json.loads((ROOT / "data" / "gone.json").read_text()):
         assert u not in site
         assert re.search(r"url=([^\"]+)", (DIST / u.strip("/") / "index.html").read_text())[1] in site
+
+
+def test_towns_have_one_spelling(site, monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["x", "."])
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from import_stations import TOWNS, official
+    for name, county, want in [("Prt Jffrsn Sta", "Suffolk", "Port Jefferson Station"), ("Longislandcity", "Queens", "Long Island City"), ("Bayshore", "Suffolk", "Bay Shore"), ("W Seneca", "Erie", "West Seneca"),
+                               ("East Rochester", "Monroe", "East Rochester"), ("Huntington", "Suffolk", "Huntington"), ("St Albans", "Queens", "St. Albans")]:
+        assert official(name, county, TOWNS["NY"]) == want
+    assert not [u for u in site if re.search(r"-(sta|fls|hts|hgts|spgs|cty|pk|jct|ctr|twp)/$|/(n|s|e|w|no|so)-", u)]
