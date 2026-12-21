@@ -131,6 +131,10 @@ def load():
         if lat is not None:
             by_place[st, pl].append((lat, lon))
     stations = {f.stem.upper(): list(csv.DictReader(open(f, encoding="utf-8"))) for f in sorted((ROOT / "data" / "stations").glob("*.csv"))}
+    coords = json.loads((ROOT / "data" / "coords.json").read_text(encoding="utf-8"))
+    for st, rows in stations.items():
+        for r in rows:
+            r["pos"] = coords.get(st, {}).get(f"{r['address']}|{r['city']}|{r['zip']}")
     cities, counties = {}, {}
     for st, rows in stations.items():
         groups, cgroups = defaultdict(list), defaultdict(list)
@@ -138,7 +142,7 @@ def load():
             groups[r["city"]].append(r)
             cgroups[r["county"]].append(r)
         for name, rs in groups.items():
-            pts = [zips[r["zip"]][3:] for r in rs if r["zip"] in zips and zips[r["zip"]][3] is not None] or by_place.get((st, name), [])
+            pts = [zips[r["zip"]][3:] for r in rs if r["zip"] in zips and zips[r["zip"]][3] is not None] or by_place.get((st, name)) or [r["pos"] for r in rs if r["pos"]]
             pos = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
             c = dict(st=st, name=name, county=Counter(r["county"] for r in rs).most_common(1)[0][0], rows=sorted(rs, key=lambda r: r["name"].lower()),
                      pos=pos, url=f"{state_url(st)}{slug(name)}/", page=len(rs) >= MIN_CITY or st in NETWORK)

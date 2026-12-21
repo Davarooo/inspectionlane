@@ -134,7 +134,8 @@ def row(i, r, st, show_city=False):
     bits = [f'<a href="tel:+1{re.sub(r"[^0-9]", "", r["phone"])}">{e(r["phone"])}</a>' if r["phone"] else "", f"<span>{e(r['type'])}</span>" if r["type"] else "",
             f'<a href="https://www.google.com/maps/search/?api=1&amp;query={e(q)}" rel="noopener nofollow">Directions<span class="sr"> to {e(r["name"])}</span></a>']
     hours = f'<span class="h">{e(r["hours"])}</span>' if r["hours"] else ""
-    return f'<li><span class="n" aria-hidden="true">{i}</span><div><b>{e(r["name"])}</b><span class="a">{e(where.strip())}</span>{hours}<span class="x">{"".join(b for b in bits if b)}</span></div></li>'
+    at = f' data-p="{r["pos"][0]},{r["pos"][1]}"' if r["pos"] else ""
+    return f'<li{at}><span class="n" aria-hidden="true">{i}</span><div><b>{e(r["name"])}</b><span class="a">{e(where.strip())}</span>{hours}<span class="x">{"".join(b for b in bits if b)}</span></div></li>'
 
 
 def station_list(rows, st, show_city=False):
@@ -144,9 +145,12 @@ def station_list(rows, st, show_city=False):
         chips = "".join(f'<button type="button" class="pill" data-type="{e(t)}" aria-pressed="false">{e(t)} <span>{n(c)}</span></button>' for t, c in types.most_common(3) if c < len(rows))
         pills = f'<div class="filters"><label class="sr" for="f">Filter this list</label><input id="f" type="search" placeholder="Filter by {"street or name" if st == "TX" else "ZIP, street or name"}">{chips}<span id="count" role="status"></span></div>'
     lst = "".join(row(i + 1, r, st, show_city) for i, r in enumerate(rows))
+    placed = sum(bool(r["pos"]) for r in rows)
+    note = "" if placed == len(rows) else f" {n(placed)} of {n(len(rows))} stations are on the map. We couldn't place the rest exactly, so go by the address."
+    chart = f'<div class="mapbox"><div id="map" role="region" aria-label="Map of the stations in this list"></div><button type="button" id="near" class="near">Sort by distance from me</button><p class="src" id="mapnote">Pin numbers match the list.{note}</p></div>' if placed else ""
     button = f'<button type="button" id="more" class="wide">Show {SHOWN} more stations</button>' if len(rows) > SHOWN else ""
     src = LISTS[st]
-    return f'{pills}<ol class="stations" id="list">{lst}</ol>{button}<p class="src">List from {link(src[1], src[0])}, checked {CHECKED_H}. {e(src[2])} Call ahead: hours and services change.</p>'
+    return f'{pills}<div class="{"withmap" if chart else "nomap"}">{chart}<div><ol class="stations" id="list">{lst}</ol>{button}</div></div><p class="src">List from {link(src[1], src[0])}, checked {CHECKED_H}. {e(src[2])} Call ahead: hours and services change.</p>'
 
 
 def know(st, where, county=""):
@@ -433,7 +437,7 @@ def text_pages():
 <h2>What you type</h2><p>ZIP codes and cities are looked up inside your browser. They are not sent to us.</p>
 <h2>Hosting</h2><p>The site is hosted on GitHub Pages, which may log technical data such as IP addresses for security.</p>
 <h2>Advertising</h2><p>We load Google AdSense. Google and its partners may use cookies to show and measure ads, including ads based on your visits to this and other sites. You can turn off personalized ads in <a href="https://adssettings.google.com/" rel="noopener">Google's Ads Settings</a> or at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>. More on <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses this data</a>.</p>
-<h2>Links</h2><p>Directions open Google Maps, which has its own privacy policy.</p><h2>Questions</h2><p>{mail}. Last updated {CHECKED_H}.</p>"""),
+<h2>Links</h2><p>Directions open Google Maps, which has its own privacy policy.</p><h2>Maps and your location</h2><p>Station maps load their images from OpenStreetMap when the map comes into view, so its servers see your IP address (<a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">their privacy policy</a>). “Sort by distance from me” asks your browser for your location. It's used on your device and never sent to us.</p><h2>Questions</h2><p>{mail}. Last updated {CHECKED_H}.</p>"""),
     ]
     for u, h, d, b in T:
         page(u, h, d, f'<article class="guide"><h1>{e(h)}</h1>{b}</article>', [("", h)])
