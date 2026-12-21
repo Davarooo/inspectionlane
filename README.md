@@ -7,6 +7,8 @@ python src/build.py                              # writes dist/
 python -m pytest -q                              # builds and checks everything
 python -m http.server -d dist                    # preview
 python scripts/import_stations.py RAW_DIR        # refresh data/stations from the official downloads
+python scripts/fetch_finders.py RAW_DIR          # read the GA, VA, NV and NC station finders (NC takes ~15 min)
+python scripts/geocode_stations.py CACHE_DIR RAW_DIR/ny.csv   # refresh data/coords.json, after import_stations
 python scripts/import_zips.py RAW_DIR            # refresh data/zips.json from Census files
 ```
 
@@ -31,7 +33,21 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 | az.json | ADEQ station layer on services.arcgis.com, linked from https://azdeq.gov/node/231 |
 | tx.json | https://www.dps.texas.gov/apps/rsd/vi/VIactiveStationLocator/default.aspx, read county by county |
 | slc.txt | Salt Lake County Health station PDF, as text |
-| data/hand | CO, IN, OR, OH, DC: links in `LISTS` in `src/places.py` |
+| ga.json | https://cleanairforce.app station finder, by `fetch_finders.py` |
+| va.json | https://testing.virginiavip.org station finder (its hours are the same default for every station, so they are left out) |
+| nv.json | https://dmvapp.nv.gov emissions station finder |
+| nc.json | https://apps.ncdot.gov/dmv/emissions/ inspection station finder, ZIP by ZIP |
+| data/hand | IL (13 Air Team stations, Illinois EPA release of March 2025), CO, IN, OR, OH, DC: links in `LISTS` in `src/places.py` |
 | zips | Census 2020 ZCTA relationship files and 2024 ZCTA gazetteer |
+
+North Carolina marks each station S, O or E without a legend. "Safety only" for S is our reading: S is 2,205 of the 2,759 stations outside the 19 emissions counties and only a few percent inside them.
+
+Pennsylvania has no usable list: its emissions finder is offline and the "enhanced safety" PDF is for rebuilt cars. Its pages link to the official site.
+
+## Map
+
+`data/coords.json` holds one point per station address. `geocode_stations.py` matches the address to the street and house number range in Census TIGER/Line files, so no address is sent to a geocoding service. The station finders' own points (`data/points/`) and New York's file fill gaps and check the result: the median difference is under 100 m. An address without a sure match gets no pin and the page says how many are missing.
+
+City pages load Leaflet (in `static/leaflet/`) and OpenStreetMap tiles only when the map scrolls into view. Pin numbers match the list. "Sort by distance from me" uses the location on the device only.
 
 Only businesses are published. Never import personal licenses (inspectors, technicians).

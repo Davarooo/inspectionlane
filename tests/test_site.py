@@ -79,7 +79,22 @@ def test_station_data_is_complete():
 def test_lists_cover_the_whole_state_program():
     n = {k: len(v) for k, v in build.stations.items()}
     assert n["TX"] > 4500 and n["CA"] > 5000 and n["NY"] > 7000 and n["NJ"] > 600
+    assert n["GA"] > 600 and n["VA"] > 450 and n["NV"] > 400 and n["NC"] > 5000 and n["IL"] == 13
+    assert {r["county"] for r in build.stations["GA"]} >= set(BY["GA"]["counties"])
     assert {r["county"] for r in build.stations["TX"]} == set(BY["TX"]["counties"])
+
+
+def test_map_points_are_inside_the_country_and_match_the_list(site):
+    placed = total = 0
+    for rows in build.stations.values():
+        for r in rows:
+            total += 1
+            if r["pos"]:
+                placed += 1
+                assert 24 < r["pos"][0] < 50 and -125 < r["pos"][1] < -66, r
+    assert placed / total > .85
+    h = site["/georgia/atlanta/"]
+    assert 'id="map"' in h and h.count("data-p=") > 45
 
 
 def lookup(z):

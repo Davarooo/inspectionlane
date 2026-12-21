@@ -139,11 +139,11 @@ def row(i, r, st, show_city=False):
 
 
 def station_list(rows, st, show_city=False):
-    types = Counter(r["type"] for r in rows if r["type"])
+    types = Counter(t for r in rows if r["type"] for t in r["type"].split(", "))
     pills = ""
     if len(rows) > SHOWN:
         chips = "".join(f'<button type="button" class="pill" data-type="{e(t)}" aria-pressed="false">{e(t)} <span>{n(c)}</span></button>' for t, c in types.most_common(3) if c < len(rows))
-        pills = f'<div class="filters"><label class="sr" for="f">Filter this list</label><input id="f" type="search" placeholder="Filter by {"street or name" if st == "TX" else "ZIP, street or name"}">{chips}<span id="count" role="status"></span></div>'
+        pills = f'<div class="filters"><label class="sr" for="f">Filter this list</label><input id="f" type="search" placeholder="Filter by {"ZIP, street or name" if any(r["zip"] for r in rows) else "street or name"}">{chips}<span id="count" role="status"></span></div>'
     lst = "".join(row(i + 1, r, st, show_city) for i, r in enumerate(rows))
     placed = sum(bool(r["pos"]) for r in rows)
     note = "" if placed == len(rows) else f" {n(placed)} of {n(len(rows))} stations are on the map. We couldn't place the rest exactly, so go by the address."
@@ -166,7 +166,7 @@ def know(st, where, county=""):
 
 
 def alert(st, county=""):
-    show = st in BY and BY[st]["alert"] and not (st == "TX" and county not in ("", "Bexar"))
+    show = st in BY and BY[st]["alert"] and not (st == "TX" and county not in ("", "Bexar")) and not (st == "NC" and county and county not in BY[st]["counties"])
     return f'<p class="alert"><b>What\'s changing.</b> {e(BY[st]["alert"])}</p>' if show else ""
 
 
@@ -195,7 +195,7 @@ def city_page(c):
         if others:
             lst = lst.replace('<p class="src">', f'<h2 class="gap">Other stations near {e(name)}</h2><ol class="stations">' + "".join(row(total + i + 1, r, st, True) for i, r in enumerate(others)) + '</ol><p class="src">', 1)
     else:
-        noun = {"CA": "smog check station", "NY": "inspection station", "NJ": "inspection station"}.get(st, "certified station")
+        noun = {"CA": "smog check station", "NY": "inspection station", "NJ": "inspection station", "NC": "inspection station", "VA": "emissions station", "GA": "emissions station", "NV": "emissions station"}.get(st, "certified station")
         intro = f"{plural(total, noun)} on the official list"
         if len(zc) > 1:
             z, k = zc.most_common(1)[0]
@@ -205,6 +205,9 @@ def city_page(c):
         only = sum(r["type"] == "Test only" for r in rows)
         if st == "CA" and only:
             intro += f" {n(only)} {'is' if only == 1 else 'are'} test-only, so {'it doesn' if only == 1 else 'they don'}'t sell repairs."
+        safe = sum(r["type"] == "Safety only" for r in rows)
+        if st == "NC" and safe and county in s["counties"]:
+            intro += f" {n(safe)} {'does' if safe == 1 else 'do'} the safety part only, not emissions."
         lst = station_list(rows, st)
     h1 = f"{term} in {name}"
     title = f"{term} in {name}, {st}: {plural(total, 'Station')} (2026)"
@@ -219,7 +222,7 @@ def city_page(c):
     nearsec = f"<div><h3>Nearby cities</h3>{chips(ns)}</div>" if ns else ""
     crumbs = [(state_url(st), s["name"])] + ([(cur["url"], cname(st, county))] if cur["page"] else []) + [("", name)]
     body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>{e(intro)}</p></div>{answer(st, county, (state_url(st), f"All {s["name"]} rules"))}</section>{alert(st, county)}{ad()}'
-            f'<section>{lst}</section>{know(st, name, county)}{f"<section class=two>{zipsec}{nearsec}</section>" if zipsec or nearsec else ""}')
+            f'<section>{lst}</section>{metro_table(*METRO_OF[st, name][2:], st) if (st, name) in METRO_OF else ""}{know(st, name, county)}{f"<section class=two>{zipsec}{nearsec}</section>" if zipsec or nearsec else ""}')
     page(c["url"], title, desc[:300], body, crumbs)
 
 
@@ -242,14 +245,27 @@ def county_page(c):
     page(c["url"], title, f"{lead} {verdict(st, name)[1]} Fees, exemptions and every station on the official list.", body, [(state_url(st), s["name"]), ("", here)])
 
 
-def metro_page(st, name, yes, part, no):
+METRO_OF = {m[:2]: m for m in METROS}
+AREAS = [m for m in METROS if not (m[:2] in cities and cities[m[:2]]["page"])]  # the others share the page of their main city
+
+
+def metro_table(yes, part, no, st):
     s = BY[st]
     no = no.split(",")
-    assert set(yes) <= set(s["counties"]) and set(part) <= set(s["partial"]) and not set(no) & {*s["counties"], *s["partial"]}, name
-    both = s["kind"] == "both"
+    here = {c["name"]: c["url"] for c in counties.values() if c["st"] == st and c["page"]}
     lst = [("Needs the emissions test", yes)] + ([("Partly, by ZIP code", part)] if part else []) + [("Outside the testing area", no)]
-    tbl = "".join(f"<div><h3>{t}</h3>{chips([('', cname(st, c)) for c in v])}</div>" for t, v in lst)
-    note = f"<p>Outside the testing area you still need {s['name']}'s safety inspection.</p>" if both else ""
+    tbl = "".join(f"<div><h3>{t}</h3>{chips([(here.get(c, ''), cname(st, c)) for c in v])}</div>" for t, v in lst)
+    note = f"<p>Outside the testing area you still need {s['name']}'s safety inspection.</p>" if s["kind"] == "both" else ""
+    return f'<section><h2>Is your county in?</h2><div class="three">{tbl}</div>{note}</section>'
+
+
+def metro_page(st, name, yes, part, no):
+    s = BY[st]
+    table, no = metro_table(yes, part, no, st), no.split(",")
+    assert set(yes) <= set(s["counties"]) and set(part) <= set(s["partial"]) and not set(no) & {*s["counties"], *s["partial"]}, name
+    towns = sorted((c for c in cities.values() if c["st"] == st and c["page"] and c["county"] in [*yes, *part]), key=lambda c: (-len(c["rows"]), c["name"]))
+    if towns:
+        table = '<section><h2>Stations by city</h2><ul class="links">' + "".join(f"<li>{link(c['url'], c['name'])}<span>{plural(len(c['rows']), 'station')}</span></li>" for c in towns) + "</ul></section>" + table
     find = s["find"] or s["src"][0]
     h1 = f"Emissions testing in {name}"
     ans = (f'<div class="answer yes"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1C1B19"/><g fill="none" stroke="#FFD23F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">{ICON["yes"]}</g></svg>'
@@ -257,8 +273,8 @@ def metro_page(st, name, yes, part, no):
     if len(yes) == 1:
         ans = answer(st, yes[0])
     body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>Which counties need the test, what it costs and where to book it.</p></div>{ans}</section>{alert(st)}{ad()}'
-            f'<section><h2>Is your county in?</h2><div class="three">{tbl}</div>{note}</section>'
-            f'<section class="band"><div><h2>Find a station</h2><p>{e(s["name"])} keeps its own live station finder, so we send you straight there.</p></div>{link(find[1], find[0], "btn y")}</section>{know(st, name, yes[0] if len(yes) == 1 else "")}')
+            f'{table}'
+            f'<section class="band"><div><h2>Find a station</h2><p>{e(s["name"])} keeps its own live station finder{", handy to confirm a station is still active" if st in stations else ", so we send you straight there"}.</p></div>{link(find[1], find[0], "btn y")}</section>{know(st, name, yes[0] if len(yes) == 1 else "")}')
     page(f"{state_url(st)}{slug(name)}/", f"Emissions Testing in {name}: Counties, Cost, Rules (2026)", f"Which counties around {name} need an emissions test, what it costs, who is exempt and the official {s['name']} station finder.", body,
          [(state_url(st), s["name"]), ("", name)])
 
@@ -269,7 +285,7 @@ def state_page(s):
     where = "D.C." if st == "DC" else name
     mine = [c for c in cities.values() if c["st"] == st and c["page"]]
     cty = sorted((c for c in counties.values() if c["st"] == st and c["page"]), key=lambda c: c["name"])
-    metros = [m for m in METROS if m[0] == st]
+    metros = [m for m in AREAS if m[0] == st]
     total = len(stations.get(st, []))
     if s["kind"] == "ended":
         h1, title = f"Does {name} require car inspections?", f"{name} Car Inspection: No Longer Required (2026)"
@@ -449,7 +465,7 @@ def data_files():
     d = DIST / "data"
     d.mkdir()
     index = [[f"{c['name']}, {c['st']}", c["url"], len(c["rows"])] for c in sorted(cities.values(), key=lambda c: -len(c["rows"])) if c["page"]]
-    index += [[f"{m[1]}, {m[0]}", f"{state_url(m[0])}{slug(m[1])}/", 0] for m in METROS]
+    index += [[f"{m[1]}, {m[0]}", f"{state_url(m[0])}{slug(m[1])}/", 0] for m in AREAS]
     index += [[f"{cname(c['st'], c['name'])}, {c['st']}", c["url"], len(c["rows"])] for c in counties.values() if c["page"]]
     listed = {x[0] for x in index}
     for s in ACTIVE:  # counties without a page of their own still lead to their metro area or state
@@ -533,7 +549,7 @@ def build():
     for c in cities.values():
         if c["page"]:
             city_page(c)
-    for m in METROS:
+    for m in AREAS:
         metro_page(*m)
     guide_pages()
     text_pages()

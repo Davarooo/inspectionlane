@@ -18,11 +18,11 @@ TODAY = date.today()
 FIELDS = ["name", "address", "city", "zip", "county", "phone", "type", "hours"]
 UP = {"LLC", "MVC", "ABC", "ASAP", "AJ", "NTB", "WNY", "DFW", "AA", "EZ", "LHM", "DCH", "BBC", "AFB", "II", "III", "IV", "USA", "BMW", "GMC", "VW", "NE", "NW", "SE", "SW", "FM", "US", "TX", "NY", "NJ", "CA", "AAA", "BP", "LP", "LLP", "PC", "DBA", "SR", "IH", "RV"}
 LOW = {"of", "and", "the", "at", "in", "on", "de", "la"}
-CITY_FIX = {"Dalls": "Dallas", "Brookyln": "Brooklyn", "De Soto": "DeSoto", "Elpaso": "El Paso", "Leauge City": "League City", "Rosenburg": "Rosenberg", "Channel View": "Channelview", "Laporte": "La Porte", "Crossroads": "Cross Roads",
+CITY_FIX = {"Marieta": "Marietta", "Dectaur": "Decatur", "John’s Creek": "Johns Creek", "Sugarhill": "Sugar Hill", "Suwanne": "Suwanee", "Dalls": "Dallas", "Brookyln": "Brooklyn", "De Soto": "DeSoto", "Elpaso": "El Paso", "Leauge City": "League City", "Rosenburg": "Rosenberg", "Channel View": "Channelview", "Laporte": "La Porte", "Crossroads": "Cross Roads",
             "Lackland Afb": "Lackland AFB",
             "Mc Kinney": "McKinney", "Mckinney": "McKinney", "Desoto": "DeSoto", "Mclean": "McLean", "Mcfarland": "McFarland", "Mcgregor": "McGregor", "Mcallen": "McAllen",
             "Ft Worth": "Fort Worth", "Ft. Worth": "Fort Worth", "La Canada": "La Canada Flintridge", "N Hollywood": "North Hollywood", "So San Francisco": "South San Francisco", "S San Francisco": "South San Francisco",
-            "Mt Vernon": "Mount Vernon", "Mt Kisco": "Mount Kisco", "Pt Jefferson": "Port Jefferson"}
+            "Winston Salem": "Winston-Salem", "N Wilkesboro": "North Wilkesboro", "N. Wilkesboro": "North Wilkesboro", "Mt Vernon": "Mount Vernon", "Mt Kisco": "Mount Kisco", "Pt Jefferson": "Port Jefferson"}
 
 
 def title(s):
@@ -160,13 +160,72 @@ def ut():
             yield row(m[1], m[2], m[3], m[4], "Salt Lake", m[5])
 
 
+def trade(name):
+    """'CTC GROUP DBA VININGS VICTORY CARWASH' is known on the street by its second name."""
+    return re.split(r"\s+D/?B/?A\.?:?\s+", name, flags=re.I)[-1]
+
+
+def points(code, rows):
+    """Keep the position published in the state's own finder (data/points), for stations the address match can't place."""
+    rows = list(rows)
+    keep = {f"{r['address']}|{r['city']}|{r['zip']}": p for r, p in rows if p}
+    (OUT.parent / "points").mkdir(exist_ok=True)
+    (OUT.parent / "points" / f"{code}.json").write_text(json.dumps(keep, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    return [r for r, _ in rows]
+
+
+def ga():
+    def rows():
+        for county, items in json.load(open(RAW / "ga.json")).items():
+            for name, ph, addr, lat, lon in items:
+                m = re.match(r"(.+), GA$", addr[-1])
+                yield row(trade(name), " ".join(addr[:-1]), m[1], "", {"Dekalb": "DeKalb"}.get(county, county), ph), [lat, lon]
+    return points("ga", rows())
+
+
+def va():
+    zips = json.loads((OUT.parent / "zips.json").read_text(encoding="utf-8"))
+
+    def rows():
+        for x in json.load(open(RAW / "va.json")):
+            if x["IsClosed"] or re.search(r"test test|qa$", x["Name"], re.I):  # test records of the site itself
+                continue
+            here = [c for c in zips[x["Zip"][:5]][1] if c in VA] or zips[x["Zip"][:5]][1]
+            town = x["City"].strip().replace("Fairfax City", "Fairfax").replace("Baileys Crossroads", "Falls Church")
+            # its opening hours are the same made-up week for every station, so they are left out
+            yield row(x["Name"], " ".join([x["Address1"], x["Address2"] or ""]), town, x["Zip"], here[0], x["Phone"], {"Inspection/Repair": "Test and repair"}.get(x["TypeDisplay"], ""), keep=not x["Name"].isupper()), [x["Latitude"], x["Longitude"]]
+    return points("va", rows())
+
+
+VA = ["Arlington", "Fairfax", "Loudoun", "Prince William", "Stafford", "Alexandria (city)", "Fairfax (city)", "Falls Church (city)", "Manassas (city)", "Manassas Park (city)"]
+
+
+def nv():
+    for name, a, c, z, county, ph, repair, reg, diesel in json.load(open(RAW / "nv.json")):
+        kind = [t for t, on in (("Repairs too", repair), ("Renews registration", reg), ("Tests diesel", diesel)) if on == "YES"]
+        yield row(trade(name), a, {"N LAS VEGAS": "North Las Vegas"}.get(c, c), z, county.title(), ph, ", ".join(kind))
+
+
+def nc():
+    def rows():
+        for x in json.load(open(RAW / "nc.json")):
+            p = [float(v) for v in x["geopoint"].split()] if re.match(r"\d+\.\d+ -\d+", x["geopoint"]) else None
+            town = re.sub(r"^Mt\.? ", "Mount ", title(x["city"]))
+            yield row(trade(x["name"]), x["address"], NC_CITY.get(town, town), x["zip"], NC.get(x["county"], x["county"].title()), "", {"S": "Safety only"}.get(x["type"], "")), p
+    return points("nc", rows())
+
+
+NC = {"MCDOWELL": "McDowell"}
+NC_CITY = {"New Port": "Newport", "Powells Point": "Powell's Point", "Nagshead": "Nags Head", "Lagrange": "La Grange"}
+
+
 def hand(code):
     """Short lists typed from an official page (see data/hand/*.csv and the README for the link and date)."""
     return list(csv.DictReader(open(OUT.parent / "hand" / f"{code}.csv", encoding="utf-8")))
 
 
 if __name__ == "__main__":
-    for fn in (ca, ny, nj, md, az, tx, ut):
+    for fn in (ca, ny, nj, md, az, tx, ut, ga, va, nv, nc):
         if len(sys.argv) < 3 or fn.__name__ in sys.argv[2:]:
             write(fn.__name__, fn())
     for f in sorted((OUT.parent / "hand").glob("*.csv")):

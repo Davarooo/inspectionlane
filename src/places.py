@@ -12,7 +12,7 @@ from states import BY, NONE
 ROOT = Path(__file__).resolve().parent.parent
 MIN_CITY, MIN_COUNTY = 8, 3
 # State-run networks: a handful of stations with official hours, so every town with one gets a page.
-NETWORK = {"CO", "MD", "AZ", "OH", "IN", "OR"}
+NETWORK = {"CO", "MD", "AZ", "OH", "IN", "OR", "IL"}
 CITY_COUNTIES = {"Baltimore City", "St. Louis City", "District of Columbia"}
 BOROUGH = {"Kings": "Brooklyn (Kings County)", "New York": "Manhattan (New York County)", "Richmond": "Staten Island (Richmond County)",
            "Queens": "Queens", "Bronx": "the Bronx"}
@@ -30,9 +30,14 @@ LISTS = {
     "IN": ("Indiana BMV, Clean Air Car Check", "https://www.in.gov/bmv/branch-locations-and-hours/bmv-branch-map/clean-air-car-check-stations/", "All Clean Air Car Check stations."),
     "OR": ("Oregon DEQ, locations and hours", "https://www.oregon.gov/deq/vehicle-inspection/pages/locations-and-hours.aspx", "DEQ stations."),
     "OH": ("Ohio EPA, E-Check annual report 2023", "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/2023-Annual-Report.pdf", "Full-service stations as listed in the 2023 report. Confirm on ohioecheck.org before you drive."),
+    "GA": ("Georgia's Clean Air Force", "https://cleanairforce.com/motorists/before-you-test/testing-locations", "Active emissions stations."),
+    "VA": ("Virginia's emissions station finder", "https://testing.virginiavip.org/FindATestCenter", "Emissions stations in Northern Virginia. Safety-only shops aren't on this list."),
+    "NV": ("Nevada DMV station search", "https://dmvapp.nv.gov/DMV/OBL/Business_Reports/Pages/BusinessLicenses.aspx?LT=EPES", "Licensed emission stations."),
+    "NC": ("NCDMV inspection station search", "https://www.ncdot.gov/dmv/title-registration/emissions-safety/pages/inspection-stations.aspx", "Licensed inspection stations statewide."),
+    "IL": ("Illinois EPA, station announcement", "https://ltgov.illinois.gov/news/press-release.31043.html", "The Air Team's 13 main stations, as announced in March 2025. Smaller partner shops and kiosks are on its own locator."),
     "DC": ("DC DMV", "https://dmv.dc.gov/page/inspection-station", "The inspection station and two self-service kiosks."),
 }
-TERM = {"CA": "Smog check", "NY": "Car inspection", "NJ": "Car inspection"}
+TERM = {"CA": "Smog check", "NY": "Car inspection", "NJ": "Car inspection", "NC": "Car inspection"}
 
 # Big metro areas in states that don't publish a downloadable list. `no` holds neighbors that are outside the testing area.
 METROS = [
@@ -77,7 +82,7 @@ def verdict(st, county=None):
         return "no", f"No. {s['name']} no longer requires it.", s["lead"]
     if not s["counties"] or not county:
         part = "Statewide" not in s["where"] and st != "DC" and s["kind"] == "emissions"
-        return "part" if part else "yes", s["ans"] + ".", s["lead"] + (" " + s["where"] if part else "")
+        return "part" if part else "yes", s["ans"] + ".", s["lead"] + (" " + s["where"] if part and s["where"].rstrip(".") not in s["lead"] else "")
     here = cname(st, county)
     inside = county in s["counties"]
     if st == "CA" and not inside:
@@ -106,7 +111,9 @@ def cost(st, county=""):
     if st == "NY" and county:
         metro = county in ("Bronx", "Kings", "New York", "Queens", "Richmond", "Nassau", "Suffolk", "Westchester", "Rockland")
         return "$37 at most for a 1996 or newer car: $10 safety plus $27 emissions." if metro else "$21 at most for a 1996 or newer car: $10 safety plus $11 emissions."
-    if st == "NV" and county:
+    if st == "NC" and county and county not in s["counties"]:
+        return "Up to $30 where the emissions test is included. Your county only needs the safety part, so ask the station for that price"
+    if st == "NV" and county in ("Clark", "Washoe"):
         return f"Up to ${'84.50' if county == 'Clark' else '77.00'} for a gas car or light truck in 2027, certificate included."
     return ". ".join(s["cost"][:2]) + "." if s["cost"] else ""
 

@@ -2,7 +2,8 @@
 
 Matches the street address against the Census Bureau's TIGER/Line address ranges (public domain), county by county.
 A station is placed only when the house number falls inside a range of the same street, in the right ZIP code or close to
-its city, and every match agrees on the spot. For New York, the point published in the state's own file fills the gaps.
+its city, and every match agrees on the spot. The point published in the state's own file or finder
+fills the gaps (NY, GA, VA, NC).
 Anything doubtful stays off the map: the page lists it without a pin.
 """
 import csv
@@ -200,11 +201,22 @@ def main():
             z = zips.get(r["zip"])
             jobs[st, r["county"]].append((r, tuple(z[3:]) if z and z[3] is not None else cities[st, r["city"]]["pos"]))
     names = list(jobs)
+    jobs_near = defaultdict(list)
+    for (st, _), rows in jobs.items():
+        jobs_near[st] += rows
     town = {z: v[2] for z, v in zips.items()}
     out = {st: {} for st in stations}
     with Pool(4) as pool:
-        for (st, _), res in zip(names, pool.imap(county, [(fips[st, c.lower()], jobs[st, c], town) for st, c in names])):
+        for (st, _), res in zip(names, pool.imap(county, [(fips[st, c.lower().replace(" (city)", " city")], jobs[st, c], town) for st, c in names])):
             out[st].update({k: p for k, p in res if p})
+    for f in (ROOT / "data" / "points").glob("*.json"):
+        st, mine = f.stem.upper(), json.loads(f.read_text(encoding="utf-8"))
+        gaps = sorted(km(out[st][k], p) for k, p in mine.items() if k in out[st])
+        near = {key(r): p for r, p in jobs_near[st]}
+        print(st, "finder point vs ours, km: median", round(gaps[len(gaps) // 2], 3), "p90", round(gaps[len(gaps) * 9 // 10], 3), "of", len(gaps))
+        for k, p in mine.items():  # their own point fills the gaps when it falls near the right town
+            if k not in out[st] and near.get(k) and km(p, near[k]) < 25:
+                out[st][k] = p
     if len(sys.argv) > 2:
         pts, gaps = ny_points(sys.argv[2]), []
         shared = defaultdict(set)
