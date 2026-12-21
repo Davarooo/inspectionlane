@@ -1,0 +1,137 @@
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+from xml.etree import ElementTree
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+import build  # noqa: E402
+from places import METROS, verdict  # noqa: E402
+from states import BY, NONE, STATES  # noqa: E402
+
+DIST = build.DIST
+
+
+@pytest.fixture(scope="session", autouse=True)
+def site():
+    build.build()
+    return {u: h for u, (h, _) in build.pages.items()}
+
+
+def test_every_state_has_a_page(site):
+    assert len(STATES) + len(NONE) == 51
+    assert all(build.state_url(c) in site for c in [*BY, *NONE])
+
+
+def test_every_rule_has_an_official_source():
+    for s in STATES:
+        assert s["src"] and s["lead"] and s["ans"], s["code"]
+        assert all(u.startswith("https://") for _, u in s["src"])
+
+
+def test_internal_links_and_anchors_work(site):
+    ids = {u: set(re.findall(r'\bid="([^"]+)"', h)) for u, h in site.items()}
+    bad = set()
+    for u, h in site.items():
+        for href in re.findall(r'href="(/[^"]*|#[^"]*)"', h):
+            path, _, frag = href.partition("#")
+            path = (path or u).split("?")[0]
+            if path in site:
+                if frag and frag not in ids[path] and not frag.startswith("zip-"):
+                    bad.add((u, href))
+            elif not (DIST / path.lstrip("/")).is_file():
+                bad.add((u, href))
+    assert not bad, sorted(bad)[:10]
+
+
+def test_titles_and_descriptions_are_unique_and_fit(site):
+    titles, descs = {}, {}
+    for u, h in site.items():
+        t = re.search(r"<title>(.*?)</title>", h).group(1)
+        d = re.search(r'name="description" content="(.*?)"', h).group(1)
+        assert t not in titles, (u, titles.get(t))
+        assert d not in descs, (u, descs.get(d))
+        titles[t], descs[d] = u, u
+        assert len(t) <= 75, (u, t)
+        assert h.count("<h1") == 1, u
+
+
+def test_no_empty_or_broken_text(site):
+    for u, h in site.items():
+        body = re.sub(r"<script.*?</script>|<[^>]+>", " ", h.replace(">None<", "\u2014"), flags=re.S)
+        assert not re.search(r"\bnan\b|\{\w+\}|—", body), u
+
+
+def test_station_data_is_complete():
+    for f in (ROOT / "data" / "stations").glob("*.csv"):
+        rows = list(csv.DictReader(open(f, encoding="utf-8")))
+        assert rows
+        for r in rows:
+            assert r["name"] and r["address"] and r["city"] and r["county"], (f.name, r)
+            assert not r["zip"] or re.fullmatch(r"\d{5}", r["zip"]), (f.name, r)
+            assert not r["phone"] or re.fullmatch(r"\(\d{3}\) \d{3}-\d{4}", r["phone"]), (f.name, r)
+
+
+def test_lists_cover_the_whole_state_program():
+    n = {k: len(v) for k, v in build.stations.items()}
+    assert n["TX"] > 4500 and n["CA"] > 5000 and n["NY"] > 7000 and n["NJ"] > 600
+    assert {r["county"] for r in build.stations["TX"]} == set(BY["TX"]["counties"])
+
+
+def lookup(z):
+    d = json.loads((DIST / "data" / f"zip{z[0]}.json").read_text())
+    return d["p"][d["z"][z]]
+
+
+@pytest.mark.parametrize("z,kind", [("77002", "yes"), ("79401", "no"), ("30303", "yes"), ("31401", "no"), ("33130", "no"), ("89101", "yes"), ("87124", "no"),
+                                    ("04101", "yes"), ("20001", "yes"), ("83702", "no"), ("92101", "part"), ("90012", "yes"), ("60601", "yes"), ("46204", "no")])
+def test_zip_checker(z, kind):
+    assert lookup(z)[1][0][1] == kind
+
+
+def test_zip_checker_names_the_right_place():
+    for z, name in {"60601": "Chicago, IL", "10001": "New York, NY", "77002": "Houston, TX", "22030": "Fairfax, VA", "90012": "Los Angeles, CA"}.items():
+        assert lookup(z)[0] == name
+
+
+def test_zip_checker_links_exist(site):
+    for f in (DIST / "data").glob("zip*.json"):
+        for place in json.loads(f.read_text())["p"]:
+            assert all(u in site for _, u in place[2])
+    assert all(u.split("#")[0] in site for _, u, _ in json.loads((DIST / "data" / "search.json").read_text()))
+
+
+def test_county_names_match_the_census():
+    known = {(v[0], c) for v in build.zips.values() for c in v[1]}
+    for s in STATES:
+        for c in [*s["counties"], *s["partial"]]:
+            assert (s["code"], c) in known, (s["code"], c)
+    for m in METROS:
+        for c in [*m[2], *m[3], *m[4].split(",")]:
+            assert (m[0], c) in known, (m[0], c)
+    for st, rows in build.stations.items():
+        for c in {r["county"] for r in rows}:
+            assert (st, c) in known, (st, c)
+
+
+def test_verdicts():
+    assert verdict("TX", "Harris")[0] == "yes" and verdict("TX", "Lubbock")[0] == "no"
+    assert verdict("IL", "Will")[0] == "part" and verdict("FL")[0] == "no"
+    assert "Safety yes, emissions no" in verdict("PA", "Butler")[1]
+
+
+def test_ads_stay_off_until_approved(site):
+    assert build.ADS_ENABLED is False
+    assert not any('class="adsbygoogle"' in h for h in site.values())
+    assert (DIST / "ads.txt").read_text().startswith("google.com, pub-1997024368338369")
+
+
+def test_sitemap_and_indexnow(site):
+    locs = [x.text for x in ElementTree.parse(DIST / "sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    assert len(locs) == len(set(locs)) == len(site) - 1
+    assert build.INDEXNOW in (ROOT / "scripts" / "indexnow.py").read_text()
+    assert (DIST / f"{build.INDEXNOW}.txt").exists()

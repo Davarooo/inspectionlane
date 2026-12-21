@@ -1,0 +1,151 @@
+"""Turns states.py, data/stations and data/zips.json into places: verdicts, cities, counties and metro areas."""
+import csv
+import json
+import math
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from states import BY, NONE
+
+ROOT = Path(__file__).resolve().parent.parent
+MIN_CITY, MIN_COUNTY = 8, 3
+# State-run networks: a handful of stations with official hours, so every town with one gets a page.
+NETWORK = {"CO", "MD", "AZ", "OH", "IN", "OR"}
+CITY_COUNTIES = {"Baltimore City", "St. Louis City", "District of Columbia"}
+BOROUGH = {"Kings": "Brooklyn (Kings County)", "New York": "Manhattan (New York County)", "Richmond": "Staten Island (Richmond County)",
+           "Queens": "Queens", "Bronx": "the Bronx"}
+
+# Where each station list comes from, and what the reader should know about it.
+LISTS = {
+    "CA": ("California Department of Consumer Affairs", "https://www.dca.ca.gov/consumers/public_info/index.html", "Active Smog Check stations."),
+    "NY": ("New York Open Data, DMV facilities", "https://data.ny.gov/d/nhjr-rpi2", "Active public inspection stations."),
+    "NJ": ("NJ Open Data, inspection facilities", "https://data.nj.gov/d/t6tk-mr48", "State stations and licensed private garages."),
+    "TX": ("Texas DPS station locator", "https://www.dps.texas.gov/apps/rsd/vi/VIactiveStationLocator/default.aspx", "Active stations in the 18 emissions counties."),
+    "UT": ("Salt Lake County Health Department", "https://www.saltlakecounty.gov/health/air-quality/vehicle/", "Salt Lake County stations only."),
+    "MD": ("Maryland Open Data, VEIP locations", "https://opendata.maryland.gov/d/7wvg-ezcw", "All VEIP stations."),
+    "AZ": ("Arizona Department of Environmental Quality", "https://azdeq.gov/node/231", "State emissions stations in the Phoenix and Tucson areas."),
+    "CO": ("Air Care Colorado", "https://aircarecolorado.com/index.php?cID=1202", "Air Care Colorado centers. Diesel stations are separate."),
+    "IN": ("Indiana BMV, Clean Air Car Check", "https://www.in.gov/bmv/branch-locations-and-hours/bmv-branch-map/clean-air-car-check-stations/", "All Clean Air Car Check stations."),
+    "OR": ("Oregon DEQ, locations and hours", "https://www.oregon.gov/deq/vehicle-inspection/pages/locations-and-hours.aspx", "DEQ stations."),
+    "OH": ("Ohio EPA, E-Check annual report 2023", "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/2023-Annual-Report.pdf", "Full-service stations as listed in the 2023 report. Confirm on ohioecheck.org before you drive."),
+    "DC": ("DC DMV", "https://dmv.dc.gov/page/inspection-station", "The inspection station and two self-service kiosks."),
+}
+TERM = {"CA": "Smog check", "NY": "Car inspection", "NJ": "Car inspection"}
+
+# Big metro areas in states that don't publish a downloadable list. `no` holds neighbors that are outside the testing area.
+METROS = [
+    ("GA", "Atlanta", BY["GA"]["counties"], [], "Barrow,Bartow,Butts,Carroll,Dawson,Hall,Newton,Pickens,Spalding,Walton"),
+    ("IL", "Chicago", ["Cook", "DuPage", "Lake"], ["Kane", "Kendall", "McHenry", "Will"], "DeKalb,Grundy,Kankakee"),
+    ("NV", "Las Vegas", ["Clark"], [], "Lincoln,Nye"),
+    ("NV", "Reno", ["Washoe"], [], "Carson City,Douglas,Lyon,Storey"),
+    ("PA", "Philadelphia", ["Bucks", "Chester", "Delaware", "Montgomery", "Philadelphia"], [], "Monroe,Schuylkill"),
+    ("PA", "Pittsburgh", ["Allegheny", "Beaver", "Washington", "Westmoreland"], [], "Armstrong,Butler,Fayette,Greene,Indiana,Lawrence"),
+    ("MO", "St. Louis", BY["MO"]["counties"], [], "Franklin,Lincoln,Warren"),
+    ("WI", "Milwaukee", BY["WI"]["counties"], [], "Dodge,Fond du Lac,Jefferson,Walworth"),
+    ("NC", "Charlotte", ["Cabarrus", "Gaston", "Iredell", "Lincoln", "Mecklenburg", "Rowan", "Union"], [], "Anson,Catawba,Cleveland,Stanly"),
+    ("NC", "Raleigh", ["Durham", "Franklin", "Johnston", "Wake"], [], "Chatham,Granville,Harnett,Nash,Orange"),
+    ("NM", "Albuquerque", ["Bernalillo"], [], "Sandoval,Santa Fe,Torrance,Valencia"),
+    ("VA", "Northern Virginia", BY["VA"]["counties"], [], "Culpeper,Fauquier,Spotsylvania"),
+    ("LA", "Baton Rouge", BY["LA"]["counties"], [], "East Feliciana,Pointe Coupee,St. Helena,Tangipahoa,West Feliciana"),
+]
+
+
+def slug(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower().replace("'", "").replace("&", " and ")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def cname(st, county):
+    """County name the way people say it."""
+    if county in CITY_COUNTIES or "(city)" in county or county == "Carson City":
+        return county.replace(" (city)", " city")
+    return county + (" Parish" if st == "LA" else " County")
+
+
+def state_url(st):
+    return f"/{slug(BY[st]['name'] if st in BY else NONE[st])}/"
+
+
+def verdict(st, county=None):
+    """(yes | part | no, headline, detail) for a state, or for one county of it."""
+    if st in NONE:
+        return "no", f"No. {NONE[st]} doesn't inspect regular passenger cars.", "There is no yearly or two-yearly test to renew your registration."
+    s = BY[st]
+    if s["kind"] == "ended":
+        return "no", f"No. {s['name']} no longer requires it.", s["lead"]
+    if not s["counties"] or not county:
+        part = "Statewide" not in s["where"] and st != "DC" and s["kind"] == "emissions"
+        return "part" if part else "yes", s["ans"] + ".", s["lead"] + (" " + s["where"] if part else "")
+    here = cname(st, county)
+    inside = county in s["counties"]
+    if st == "CA" and not inside:
+        return "part", f"Check your renewal notice in {here}.", ("The DMV's list of counties that need a smog certificate for renewal doesn't name it. Your notice says \u201cSmog Certification Required\u201d if you need one. "
+                                                                 "Selling the car usually needs a smog check too.")
+    if county in s["partial"]:
+        return "part", f"Part of {here} is in the testing area.", "It's split by ZIP code. The official station site checks your exact address and vehicle."
+    if inside:
+        if s["kind"] == "both":
+            return "yes", f"Yes. {here} needs safety and emissions.", s["lead"]
+        return "yes", f"Yes, {here} tests emissions.", f"{re.sub(' registered in (those counties|Lake or Porter County|the 25 counties|the five parishes)', '', s['needs'][0])}. {s['freq']}"
+    if s["kind"] == "both":
+        return "yes", f"Safety yes, emissions no in {here}.", s["lead"]
+    extra = " Commercial vehicles still need a safety inspection." if st == "TX" else ""
+    return "no", f"No emissions test in {here}.", f"{s['name']} only tests in some areas. {s['where']}{extra}"
+
+
+def cost(st, county=""):
+    s = BY[st]
+    if st == "TX" and county:
+        if county == "El Paso":
+            return "Up to $11.50 for the test, plus a $7.50 state fee when you register."
+        if county in ("Travis", "Williamson"):
+            return "The station posts its price. Add a $7.50 state fee when you register."
+        return "Up to $18.50 for the plug-in (OBD) test, plus a $7.50 state fee when you register."
+    if st == "NY" and county:
+        metro = county in ("Bronx", "Kings", "New York", "Queens", "Richmond", "Nassau", "Suffolk", "Westchester", "Rockland")
+        return "$37 at most for a 1996 or newer car: $10 safety plus $27 emissions." if metro else "$21 at most for a 1996 or newer car: $10 safety plus $11 emissions."
+    if st == "NV" and county:
+        return f"Up to ${'84.50' if county == 'Clark' else '77.00'} for a gas car or light truck in 2027, certificate included."
+    return ". ".join(s["cost"][:2]) + "." if s["cost"] else ""
+
+
+def km(a, b):
+    la, lb = math.radians(a[0]), math.radians(b[0])
+    h = math.sin((lb - la) / 2) ** 2 + math.cos(la) * math.cos(lb) * math.sin(math.radians(b[1] - a[1]) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+
+
+def county_worth(st, rows, cities):
+    """False when the page would only repeat its one city, like Kings County and Brooklyn."""
+    big = {r["city"] for r in rows if cities[st, r["city"]]["page"]}
+    small = sum(not cities[st, r["city"]]["page"] for r in rows)
+    return len(rows) >= MIN_COUNTY and (len(big) != 1 or small >= MIN_COUNTY)
+
+
+def load():
+    zips = json.loads((ROOT / "data" / "zips.json").read_text(encoding="utf-8"))
+    by_place = defaultdict(list)
+    for z, (st, _, pl, lat, lon) in zips.items():
+        if lat is not None:
+            by_place[st, pl].append((lat, lon))
+    stations = {f.stem.upper(): list(csv.DictReader(open(f, encoding="utf-8"))) for f in sorted((ROOT / "data" / "stations").glob("*.csv"))}
+    cities, counties = {}, {}
+    for st, rows in stations.items():
+        groups, cgroups = defaultdict(list), defaultdict(list)
+        for r in rows:
+            groups[r["city"]].append(r)
+            cgroups[r["county"]].append(r)
+        for name, rs in groups.items():
+            pts = [zips[r["zip"]][3:] for r in rs if r["zip"] in zips and zips[r["zip"]][3] is not None] or by_place.get((st, name), [])
+            pos = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
+            c = dict(st=st, name=name, county=Counter(r["county"] for r in rs).most_common(1)[0][0], rows=sorted(rs, key=lambda r: r["name"].lower()),
+                     pos=pos, url=f"{state_url(st)}{slug(name)}/", page=len(rs) >= MIN_CITY or st in NETWORK)
+            cities[st, name] = c
+        for name, rs in cgroups.items():
+            if st == "DC":
+                continue
+            counties[st, name] = dict(st=st, name=name, rows=rs, url=f"{state_url(st)}{slug(cname(st, name))}/", page=county_worth(st, rs, cities) and st not in NETWORK)
+    cities["DC", "Washington"]["page"] = False  # the D.C. page already lists everything
+    return zips, stations, cities, counties
