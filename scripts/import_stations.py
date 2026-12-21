@@ -340,7 +340,7 @@ BOSTON = {"DORCHESTER", "WEST ROXBURY", "ROSLINDALE", "BRIGHTON", "HYDE PARK", "
 def ma():
     def rows():
         for x in json.load(open(RAW / "ma.json")):
-            if x["StationType"] == "Class A" and x["State"] not in ("NY", "WI"):  # Class A inspects ordinary cars
+            if x["StationType"] in ("Class A", "Class B", "Class D") and x["State"] not in ("NY", "WI"):  # these inspect ordinary cars; C, E and F are commercial, M is motorcycles
                 pos = [float(x["Lat"]), float(x["Lon"])]
                 pos = pos if 41 < pos[0] < 43 else None
                 county = county_of("MA", x["Zip"][:5], pos)
