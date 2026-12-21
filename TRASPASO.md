@@ -20,3 +20,5 @@
 **Medición de visitas:** `CLOUDFLARE` en `src/build.py` (vacío = no se mide). Al llenarlo aparece también el apartado de la página de privacidad.
 
 **Listas:** Sin lista: Luisiana (la única es de 2017), Maine y Virginia Occidental. La de Pensilvania es de seguridad y no indica quién hace emisiones.
+
+**Estudio de estaciones (21 dic 2026):** `/inspection-station-study/`, para ofrecerlo a prensa y blogs. Es una foto fija en `data/study`; no se mueve con la actualización semanal. Nueva edición: `scripts/study.py`, `scripts/study_chart.py`, cambiar `DATE` en `src/study.py` y releer la página. No afirmar nada sobre tiempos de espera: no hay datos. Massachusetts incluye ahora las licencias Class A, B y D.
