@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 from guides import GUIDES
-from places import BOROUGH, LISTS, METROS, NETWORK, TERM, cname, cost, km, load, slug, state_url, verdict
+from places import BOROUGH, LISTS, METROS, NETWORK, NOUN, TERM, cname, cost, km, load, slug, state_url, verdict
 from states import BY, CHECKED, NONE, NONE_SRC, STATES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -195,7 +195,7 @@ def city_page(c):
         if others:
             lst = lst.replace('<p class="src">', f'<h2 class="gap">Other stations near {e(name)}</h2><ol class="stations">' + "".join(row(total + i + 1, r, st, True) for i, r in enumerate(others)) + '</ol><p class="src">', 1)
     else:
-        noun = {"CA": "smog check station", "NY": "inspection station", "NJ": "inspection station", "NC": "inspection station", "VA": "emissions station", "GA": "emissions station", "NV": "emissions station"}.get(st, "certified station")
+        noun = NOUN.get(st, "certified station")
         intro = f"{plural(total, noun)} on the official list"
         if len(zc) > 1:
             z, k = zc.most_common(1)[0]
@@ -208,11 +208,17 @@ def city_page(c):
         safe = sum(r["type"] == "Safety only" for r in rows)
         if st == "NC" and safe and county in s["counties"]:
             intro += f" {n(safe)} {'does' if safe == 1 else 'do'} the safety part only, not emissions."
+        both = sum(r["type"] == "Safety and emissions" for r in rows)
+        if st == "MO" and county in s["counties"]:
+            intro += f" {n(both)} of them also {'tests' if both == 1 else 'test'} emissions."
+        if st == "PA" and county in s["counties"]:
+            intro += " Ask if the shop also tests emissions: you need both here."
         lst = station_list(rows, st)
     h1 = f"{term} in {name}"
     title = f"{term} in {name}, {st}: {plural(total, 'Station')} (2026)"
     if st in NETWORK:
-        title = f"{'VEIP ' if st == 'MD' else ''}Emissions Testing in {name}, {st}: Hours and Address" if rows[0]["hours"] else f"Emissions Testing in {name}, {st}: Stations and Rules"
+        what = "Car Inspection" if st == "DE" else "VEIP Emissions Testing" if st == "MD" else "Emissions Testing"
+        title = f"{what} in {name}, {st}: {'Hours and Address' if rows[0]['hours'] else 'Stations and Rules'}"
     desc = f"{intro} Addresses, {'phones, ' if rows[0]['phone'] else ''}fees, exemptions and what to do if you fail in {name}, {s['name']}."
     zipsec = f'<div><h3>Search by ZIP</h3>{chips([(f"#zip-{z}", z) for z, _ in sorted(zc.most_common(24))])}</div>' if len(zc) > 1 and total > SHOWN else ""
     if near:

@@ -1,0 +1,774 @@
+{
+"100 North Main Street|Beacon Falls|06403": [
+41.4456393,
+-73.065108
+],
+"100 South Main Street|Thomaston|06787": [
+41.6701735,
+-73.0773971
+],
+"101 Monroe Turnpike|Trumbull|06611": [
+41.2938611,
+-73.2317242
+],
+"104 CT-39, New Fairfield, Ct 06812|New Fairfield|06812": [
+41.515384839,
+-73.475999268
+],
+"1049 Dixwell Avenue|Hamden|06514": [
+41.341925,
+-72.9343196
+],
+"1050 Main Street|Willimantic|06226": [
+41.7128887,
+-72.2201396
+],
+"1056 New Britain Ave|West Hartford|06110": [
+41.732321454,
+-72.726315807
+],
+"1063 Boston Post Road|Milford|06460": [
+41.2324849,
+-73.0431796
+],
+"1095 Long Ridge Road|Stamford|06903": [
+41.1058463,
+-73.5677635
+],
+"11 Windermere Avenue|Vernon|06066": [
+41.8677274,
+-72.4681264
+],
+"110 Thomaston Avenue|Waterbury|06702": [
+41.5605566,
+-73.0525468
+],
+"115 Boston Post Road|Orange|06477": [
+41.2755726,
+-72.9911519
+],
+"1157 Meriden-Waterbury Tpke.|Plantsville|06479": [
+41.5641909,
+-72.8840757
+],
+"117 S Burnham Hwy|Lisbon|06351": [
+41.593038,
+-72.0205661
+],
+"1175 Whalley Avenue|New Haven|06515": [
+41.3295593,
+-72.9690552
+],
+"1191 N Colony Rd|Wallingford|06492": [
+41.5031138,
+-72.811071
+],
+"1195 Tolland Turnpike|Manchester|06040": [
+41.7974616,
+-72.5560103
+],
+"1229 Foxon Road|North Branford|06471": [
+41.3272403,
+-72.781958
+],
+"124 W Stafford St|Stafford Springs|06076": [
+41.9700884,
+-72.339854
+],
+"1262 State Street|Bridgeport|06605": [
+41.1713471,
+-73.2075568
+],
+"127 Meadow Street|Hartford|06114": [
+41.7440781,
+-72.6669138
+],
+"1281 John Fitch Boulevard|South Windsor|06074": [
+41.841036,
+-72.6024116
+],
+"1299 East Main Street|Torrington|06790": [
+41.8170675,
+-73.0924742
+],
+"135 West Service Road|Hartford|06120": [
+41.7901207,
+-72.658356
+],
+"1361 Farmington Avenue|Farmington|06032": [
+41.7422027,
+-72.8579738
+],
+"1370 Kings Hwy Cut-Off|Fairfield|06824": [
+41.1488975,
+-73.2461713
+],
+"139 Pomfret Street|Putnam|06260": [
+41.9135718,
+-71.9151712
+],
+"139 Putnam Blvd|Glastonbury|06033": [
+41.7256656,
+-72.6217374
+],
+"14 Cranbrook Road|Enfield|06082": [
+42.011728288,
+-72.574976753
+],
+"14 Cross St.|Norwalk|06851": [
+41.1209204,
+-73.4147866
+],
+"1429 E. Putnam Ave.|Old Greenwich|06870": [
+41.045832827,
+-73.57171826
+],
+"144 Rubber Ave|Naugatuck|06770": [
+41.4865531,
+-73.0598739
+],
+"144 Thomaston Avenue|Waterbury|06702": [
+41.5608303,
+-73.0529508
+],
+"145 Flanders Road|Bethlehem|06751": [
+41.62063546,
+-73.210244458
+],
+"1451 Highland Avenue|Cheshire|06410": [
+41.5408327,
+-72.8934077
+],
+"146 Brickyard Road|Farmington|06032": [
+41.7500705,
+-72.8562096
+],
+"147 Boston Post Road|Old Lyme|06371": [
+41.3460215,
+-72.3028072
+],
+"150 Danbury Road|New Milford|06776": [
+41.5530586,
+-73.4176988
+],
+"16 Providence Pike|Putnam|06260": [
+41.929825983,
+-71.880983328
+],
+"16 River Road|Lisbon|06351": [
+41.599830426,
+-71.989132287
+],
+"16 Tolland Street|East Hartford|06108": [
+41.7756529,
+-72.6334574
+],
+"1605 West Main St|Willimantic|06226": [
+41.7230569,
+-72.2394334
+],
+"163 West Street|Seymour|06483": [
+41.3956203,
+-73.0840832
+],
+"164 Federal Road|Brookfield|06804": [
+41.4399434,
+-73.4071725
+],
+"164 Rt 66 East|Columbia|06237": [
+41.720270048,
+-72.271546773
+],
+"1652 N Broad Street|Meriden|06450": [
+41.5617904,
+-72.7759675
+],
+"168 Magee Avenue|Stamford|06902": [
+41.0442874,
+-73.5269729
+],
+"170 Route 12|Groton|06340": [
+41.3673593,
+-72.0688289
+],
+"176 Queen Street|Southington|06489": [
+41.621369,
+-72.8738402
+],
+"1816 Berlin Turnpike|Wethersfield|06109": [
+41.7045163,
+-72.7016738
+],
+"182 Main Street|New Canaan|06840": [
+41.1450991,
+-73.490961
+],
+"187 Saltonstall Parkway|East Haven|06512": [
+41.28591116,
+-72.867339936
+],
+"19 Bacon Pond Road|Woodbury|06798": [
+41.5480432,
+-73.1895422
+],
+"195 Silver Lane|East Hartford|06118": [
+41.761090369,
+-72.635951471
+],
+"2 Business Parkway|Griswold|06351": [
+41.585072,
+-71.9403656
+],
+"20 Todd Road|Shelton|06484": [
+41.293971901,
+-73.109252502
+],
+"200 New Hartford Road|Winsted|06098": [
+41.910140232,
+-73.0500662
+],
+"200 Ward Avenue|Moosup|06354": [
+41.7139271,
+-71.8900675
+],
+"2009 Silas Deane Highway|Rocky Hill|06067": [
+41.6728979,
+-72.646345759
+],
+"2027 Main Street|Bridgeport|06604": [
+41.191621925,
+-73.197021
+],
+"216 Buckingham Avenue|Milford|06460": [
+41.2235799,
+-73.0454213
+],
+"219 Congress Avenue|Waterbury|06708": [
+41.543765061,
+-73.048932502
+],
+"221 West Main St.|Avon|06001": [
+41.815867028,
+-72.850305034
+],
+"2260 State Street|Hamden|06517": [
+41.342894691,
+-72.895754623
+],
+"2293 Boston Post Road|Guilford|06437": [
+41.307713,
+-72.7177979
+],
+"24 Hartford Turnpike|Vernon|06066": [
+41.8161183,
+-72.5045145
+],
+"24 Wall Street|Hebron|06248": [
+41.660704411,
+-72.362731489
+],
+"240 Whalley Avenue|New Haven|06511": [
+41.3156679,
+-72.9407376
+],
+"25 Mihaliak Road|Willington|06279": [
+41.9256741,
+-72.2580069
+],
+"25 Stiles Lane|North Haven|06473": [
+41.3765145,
+-72.8799321
+],
+"250 Ferry Blvd.|Stratford|06615": [
+41.193127103,
+-73.122937277
+],
+"250 Webster Square|Berlin|06037": [
+41.6310379,
+-72.7423245
+],
+"251 West Main Street|Norwich|06360": [
+41.5237009,
+-72.0873217
+],
+"254 Old Gate Lane|Milford|06460": [
+41.232447,
+-73.0278502
+],
+"2596 East Main Street|Bridgeport|06610": [
+41.210211611,
+-73.178512802
+],
+"2607 Broadbridge Avenue|Stratford|06497": [
+41.2073493,
+-73.1506732
+],
+"2619 Whitney Avenue|Hamden|06518": [
+41.3915799,
+-72.8977686
+],
+"266 Boston Post Road|Orange|06477": [
+41.267281,
+-73.0003314
+],
+"266 Bridge Street|Groton|06340": [
+41.360769,
+-72.0744532
+],
+"272 White St|Danbury|06810": [
+41.399162126,
+-73.434652031
+],
+"28 Amston Road|Colchester|06415": [
+41.5791891,
+-72.3359691
+],
+"28 Locust Street|West Haven|06516": [
+41.291475,
+-72.9545689
+],
+"288 Queen Street|Southington|06489": [
+41.624467719,
+-72.873707745
+],
+"3 Commerce Road|Newtown|06470": [
+41.4164184,
+-73.2927986
+],
+"300 John Street|Bridgeport|06604": [
+41.1770479,
+-73.1925325
+],
+"3000 Main Street|Glastonbury|06033": [
+41.72600324,
+-72.614959204
+],
+"31 Mill Plain Road|Danbury|06811": [
+41.3894095,
+-73.4974275
+],
+"315 Hartford Turnpike|Vernon|06066": [
+41.8272603,
+-72.4905839
+],
+"32 Nod Place|Clinton|06413": [
+41.287479,
+-72.5519543
+],
+"32 Railroad Street|Canaan|06018": [
+42.028227,
+-73.328922
+],
+"323 East Main Street|Branford|06405": [
+41.2922774,
+-72.7873136
+],
+"33 Farmington Ave|Bristol|06010": [
+41.683451332,
+-72.941520146
+],
+"33 Palomba Drive|Enfield|06082": [
+41.9951827,
+-72.5711773
+],
+"333 Main Street|Manchester|06040": [
+41.7816853,
+-72.5220282
+],
+"341 Norwich New London Tpke|Uncasville|06382": [
+41.4360717,
+-72.1094468
+],
+"342 Middlesex Turnpike|Old Saybrook|06475": [
+41.3106459,
+-72.3812886
+],
+"3455 Berlin Turnpike|Newington|06111": [
+41.6531793,
+-72.7276804
+],
+"3490 Main Street|Hartford|06120": [
+41.7989009,
+-72.6617204
+],
+"351 Boston Post Road|North Windham|06256": [
+41.74021,
+-72.17889
+],
+"355 West Main Street|Stamford|06902": [
+41.0484279,
+-73.5526492
+],
+"357 Broad St|Manchester|06040": [
+41.7766851,
+-72.533312302
+],
+"37 Migeon Avenue|Torrington|06790": [
+41.82094633,
+-73.127671672
+],
+"371 Cottage Grove Road|Bloomfield|06002": [
+41.8166242,
+-72.7162277
+],
+"373 Lebanon Avenue|Colchester|06415": [
+41.5830931,
+-72.310439
+],
+"380 Washington Street|Middletown|06457": [
+41.5587668,
+-72.6635757
+],
+"384 Hopmeadow Street|Simsbury|06070": [
+41.8518711,
+-72.8120353
+],
+"392 East Street|New Haven|06511": [
+41.3093388,
+-72.910092
+],
+"399 Danbury Road|Ridgefield|06877": [
+41.3103064,
+-73.4859242
+],
+"4 Lanesville Road|New Milford|06776": [
+41.5352001,
+-73.4222338
+],
+"4 National Drive|Windsor Locks|06096": [
+41.924328523,
+-72.669617433
+],
+"404 Boston Post Rd.|Orange|06477": [
+41.2593875,
+-73.0094545
+],
+"404 Silas Deane Highway|Wethersfield|06109": [
+41.7154505,
+-72.6643378
+],
+"40D North Plains Industrial Rd|Wallingford|06492": [
+41.4843685,
+-72.8141843
+],
+"41 South Street|Danbury|06811": [
+41.3893514,
+-73.4342801
+],
+"41 Tunxis Avenue|Bloomfield|06002": [
+41.835496,
+-72.7383014
+],
+"425 Boston Ave|Bridgeport|06610": [
+41.1996005,
+-73.1824804
+],
+"434 Comen Street|New London|06320": [
+41.361371768,
+-72.1165381
+],
+"445 Oakland Street|Manchester|06042": [
+41.8086751,
+-72.516766
+],
+"45 Truman Street|New London|06320": [
+41.350524,
+-72.1033371
+],
+"450 Captain Neville Dr|Waterbury|06705": [
+41.5373691,
+-72.9725291
+],
+"451 Main Street|Monroe|06468": [
+41.323249632,
+-73.266068073
+],
+"459 Farmington Avenue|Plainville|06062": [
+41.6928083,
+-72.8495632
+],
+"46 Maple Ave|Danbury|06810": [
+41.3997446,
+-73.4547449
+],
+"460 Storrs Road|Mansfield|06250": [
+41.7595336,
+-72.1952236
+],
+"47 Stonington Road|Mystic|06355": [
+41.346274,
+-71.951834
+],
+"470 Westport Avenue|Norwalk|06851": [
+41.1266768,
+-73.3868388
+],
+"475 River Rd|Shelton|06484": [
+41.2890531,
+-73.0783885
+],
+"476 Colony Street|Meriden|06451": [
+41.550792075,
+-72.793521839
+],
+"485 Ella Grasso Blvd|New Haven|06519": [
+41.293556091,
+-72.943962173
+],
+"5 Palomba Drive|Enfield|06082": [
+41.9981927,
+-72.573547915
+],
+"505 N. Main Street|Norwich|06360": [
+41.771311629,
+-72.070312545
+],
+"508 Main Street|Wallingford|06492": [
+41.4970655,
+-72.8142049
+],
+"514 West Main Street|Cheshire|06410": [
+41.5083451,
+-72.9137119
+],
+"515 School Street|Putnam|06260": [
+41.92445,
+-71.89275
+],
+"52 Hood Terrace|West Haven|06516": [
+41.2707152,
+-72.9617891
+],
+"525 Saw Mill Road|West Haven|06516": [
+41.2692228,
+-72.9775666
+],
+"535 Spring Street|Windsor Locks|06096": [
+41.931761,
+-72.6654695
+],
+"54 Pane Road|Newington|06111": [
+41.6551102,
+-72.7283038
+],
+"541 New Haven Avenue|Milford|06460": [
+41.2247858,
+-73.0311654
+],
+"55 Boston Post Road|Westbrook|06498": [
+41.2738944,
+-72.4849399
+],
+"55 Chestnut Street|New Britain|06051": [
+41.665746,
+-72.7795587
+],
+"557 West Main Street|Norwich|06360": [
+41.517660344,
+-72.098396644
+],
+"580 Newfield Street|Middletown|06457": [
+41.5746804,
+-72.6714189
+],
+"595 Prospect Avenue|West Hartford|06105": [
+41.770084652,
+-72.717001566
+],
+"60 Dekoven Drive|Middletown|06457": [
+41.557563065,
+-72.644238031
+],
+"600 Straits Turnpike|Watertown|06795": [
+41.5752603,
+-73.1004749
+],
+"609 Main Street|Stratford|06615": [
+41.1699909,
+-73.1261512
+],
+"64 North Main Street|Thomaston|06787": [
+41.67565,
+-73.10706
+],
+"65 Freshwater Boulevard|Enfield|06082": [
+41.9906361,
+-72.5762603
+],
+"65 Weston Street|Hartford|06120": [
+41.7843738,
+-72.6653309
+],
+"651 Windsor St.|Hartford|06120": [
+41.784664372,
+-72.671218389
+],
+"655 Boston Post Road|Guilford|06437": [
+41.2893247,
+-72.6702271
+],
+"656 Farmington Avenue|Bristol|06010": [
+41.690890213,
+-72.921156204
+],
+"658 Danbury Rd|Wilton|06897": [
+41.2393799,
+-73.4318758
+],
+"66 Albany Turnpike|Canton|06019": [
+41.8226632,
+-72.8791012
+],
+"665 Broad Street|New London|06320": [
+41.377652222,
+-72.124375955
+],
+"670 Main Street|Ansonia|06401": [
+41.3324734,
+-73.0767285
+],
+"680 Chapel Street|New Haven|06510": [
+41.3040293,
+-72.9212794
+],
+"686 West Main Street|Branford|06405": [
+41.2790425,
+-72.8408865
+],
+"7 Beach Street|Bethel|06801": [
+41.3726761,
+-73.4221187
+],
+"70 Bridgeport Ave|Milford|06460": [
+41.200809,
+-73.1063845
+],
+"72 Connecticut Avenue|Norwalk|06850": [
+41.1072618,
+-73.4238471
+],
+"72 Jerry Brown Road|Mystic|06355": [
+41.3757356,
+-71.9528231
+],
+"738 Bantam Road|Bantam|06750": [
+41.725460541,
+-73.234432189
+],
+"750 Kings Highway|Fairfield|06430": [
+41.1691535,
+-73.2312435
+],
+"755 W Main St|Branford|06405": [
+41.282583704,
+-72.839811541
+],
+"789 Main Street|Watertown|06795": [
+41.6002902,
+-73.1141914
+],
+"792 New Haven Rd|Naugatuck|06770": [
+41.4745901,
+-73.0420293
+],
+"8 Bridge Street|East Windsor|06088": [
+41.9294313,
+-72.6210534
+],
+"8 Herman Drive|Simsbury|06070": [
+41.9181198,
+-72.7818657
+],
+"80 Shore Drive|Branford|06405": [
+41.2584558,
+-72.8493786
+],
+"809 Enfield Street|Enfield|06082": [
+42.000329,
+-72.5935724
+],
+"822 Sullivan Avenue|South Windsor|06074": [
+41.848472404,
+-72.568939331
+],
+"828 Boston Post Road|Old Saybrook|06475": [
+41.293694403,
+-72.3816023
+],
+"851 River Road|Shelton|06484": [
+41.2605642,
+-73.0966831
+],
+"866 West Main Street|New Britain|06053": [
+41.6672013,
+-72.8118269
+],
+"867 Cromwell Avenue|Rocky Hill|06067": [
+41.6471278,
+-72.678938
+],
+"87 New Canaan Avenue|Norwalk|06850": [
+41.1267897,
+-73.43181
+],
+"880 Wethersfield Avenue|Hartford|06114": [
+41.7322199,
+-72.6692291
+],
+"89 Harding Street|Berlin|06037": [
+41.6374995,
+-72.7682055
+],
+"89 Weston Street|Hartford|06120": [
+41.7879171,
+-72.6660314
+],
+"892 E Main Street|Stamford|06902": [
+41.0561605,
+-73.524534
+],
+"892 Route 32|North Franklin|06254": [
+41.6499107,
+-72.1608188
+],
+"898 Farmington Ave|Farmington|06032": [
+41.7300203,
+-72.8293644
+],
+"90 Federal Road|Danbury|06810": [
+41.41112,
+-73.42783
+],
+"90 Queen Street|Southington|06489": [
+41.620022998,
+-72.874302615
+],
+"91 South Main Street|Torrington|06790": [
+41.798613442,
+-73.120234646
+],
+"910 Barnum Avenue Cutoff|Stratford|06614": [
+41.217340585,
+-73.129892638
+],
+"915 N Main St|Danielson|06239": [
+41.832794302,
+-71.877780307
+],
+"918 New Britain Avenue|West Hartford|06110": [
+41.7316731,
+-72.7151207
+],
+"918 North Colony Road|Wallingford|06492": [
+41.484190952,
+-72.809340229
+],
+"94 Kings Highway East|Fairfield|06825": [
+41.1760407,
+-73.2247691
+],
+"966 Washington Street|Middletown|06457": [
+41.5542271,
+-72.6852068
+]
+}

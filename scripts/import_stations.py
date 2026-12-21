@@ -1,6 +1,7 @@
 """Turn the official downloads into data/stations/<state>.csv. Usage: python scripts/import_stations.py RAW_DIR
 
-Raw files (see README for the links): ca.tsv (California DCA), ny.csv, nj.csv, md.csv, az.json, tx.json, slc.txt.
+Raw files (see README for the links): ca.tsv (California DCA), ny.csv, nj.csv, md.csv, az.json, tx.json, slc.txt,
+and the <state>.json files written by fetch_finders.py.
 Only businesses are kept. Personal licenses (technicians, inspectors) are never imported.
 """
 from collections import Counter, defaultdict
@@ -219,13 +220,162 @@ NC = {"MCDOWELL": "McDowell"}
 NC_CITY = {"New Port": "Newport", "Powells Point": "Powell's Point", "Nagshead": "Nags Head", "Lagrange": "La Grange"}
 
 
+ZIPS = json.loads((OUT.parent / "zips.json").read_text(encoding="utf-8"))
+ZIP_SPOTS = {}
+
+
+def county_of(st, z, pos=None, first=()):
+    """County of a ZIP code. When it spans several, the ones in `first` win. A ZIP code the Census doesn't map uses the closest one."""
+    if ZIPS.get(z, [""])[0] != st:
+        spots = ZIP_SPOTS.setdefault(st, [(v[3], v[4], k) for k, v in ZIPS.items() if v[0] == st and v[3] is not None])
+        if not pos:
+            return None
+        z = min(spots, key=lambda s: (s[0] - pos[0]) ** 2 + (s[1] - pos[1]) ** 2)[2]
+    return next((c for c in ZIPS[z][1] if c in first), ZIPS[z][1][0])
+
+
+def clock(t):
+    h, m = int(t[:2]), t[3:5]
+    return f"{h % 12 or 12}{'' if m == '00' else ':' + m} {'am' if h < 12 else 'pm'}"
+
+
+def week(days):
+    """[Sunday, Monday, ...] -> 'Mon to Fri: 8 am - 5 pm; Sat: 8 am - 1 pm; Sun: Closed'"""
+    names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    said = ["Closed" if d["IsZero"] else f"{clock(d['Start'])} - {clock(d['End'])}" for d in days[1:] + days[:1]]
+    out, i = [], 0
+    while i < 7:
+        j = i
+        while j < 6 and said[j + 1] == said[i]:
+            j += 1
+        out.append((names[i] if i == j else f"{names[i]} {'and' if j == i + 1 else 'to'} {names[j]}") + ": " + said[i])
+        i = j + 1
+    return "; ".join(out)
+
+
+def opus(st, first=(), kinds=None):
+    for x in json.load(open(RAW / f"{st.lower()}.json")):
+        pos = [x["Latitude"], x["Longitude"]]
+        if not x["IsClosed"]:
+            yield row(trade(x["Name"]), " ".join([x["Address1"], x["Address2"] or ""]), x["City"], x["Zip"], county_of(st, x["Zip"][:5], pos, first), x["Phone"], (kinds or {}).get(x["TypeDisplay"], ""),
+                      week(x["WeeklySchedule"]), keep=not x["Name"].isupper()), pos
+
+
+def wi():
+    return points("wi", opus("WI", ("Kenosha", "Milwaukee", "Ozaukee", "Racine", "Sheboygan", "Washington", "Waukesha")))
+
+
+def ct():
+    return points("ct", opus("CT", (), {"Full Service": "Full service"}))
+
+
+BOSTON = {"DORCHESTER", "WEST ROXBURY", "ROSLINDALE", "BRIGHTON", "HYDE PARK", "ROXBURY", "ALLSTON", "EAST BOSTON", "JAMAICA PLAIN", "MATTAPAN", "SOUTH BOSTON", "CHARLESTOWN"}
+
+
+def ma():
+    def rows():
+        for x in json.load(open(RAW / "ma.json")):
+            if x["StationType"] == "Class A" and x["State"] not in ("NY", "WI"):  # Class A inspects ordinary cars
+                pos = [float(x["Lat"]), float(x["Lon"])]
+                pos = pos if 41 < pos[0] < 43 else None
+                county = county_of("MA", x["Zip"][:5], pos)
+                if county:
+                    part = x["City"].strip().upper() in BOSTON  # neighborhoods go on the Boston page, named in the address
+                    yield row(trade(x["Name"]), x["Address"] + (", " + x["City"].strip() if part else ""), "BOSTON" if part else x["City"], x["Zip"], county, x["Phone"]), pos
+                else:
+                    print("skip", x)
+    return points("ma", rows())
+
+
+MO_CITY = {"REPUBLIC`": "REPUBLIC", "HIGHRIDGE": "HIGH RIDGE", "LAMONTE": "LA MONTE", "LAKE ST LOUIS": "LAKE ST. LOUIS"}
+
+
+def mo():
+    for name, address, town, z, ph, vehicles, kind in json.load(open(RAW / "mo.json")):
+        if "Only" in vehicles:  # motorcycles only, commercial only
+            continue
+        both = "Emissions" in kind
+        county = county_of("MO", z[:5], None, ("St. Louis City", "St. Louis", "St. Charles", "Jefferson") if both else ())
+        if county:
+            yield row(trade(name), address, MO_CITY.get(town, re.sub(r"^(ST|SAINT|STE)\.? ", lambda m: "STE. " if m[1] == "STE" else "ST. ", town.upper())), z, county, ph, "Safety and emissions" if both else "")
+        else:
+            print("skip", name, address, town, z)
+
+
+def ri():
+    for name, address, town, z, ph, diesel in json.load(open(RAW / "ri.json")):
+        z = "" if z == "02884" else z  # not a real ZIP code
+        town = re.sub(r".*\((.+)\)|.* - (.+)", lambda m: m[1] or m[2], town).replace("Crasnton", "Cranston")
+        yield row(trade(name), address, town, z, county_of("RI", z) or {"": "Kent", "02802": "Providence", "02883": "Washington"}[z], ph, "Diesel too" if diesel == "Yes" else "", keep=not name.isupper())
+
+
+# Villages that aren't towns of their own.
+VT_PLACES = {v: c for c, vs in {
+    "Windham": ["West Dover", "East Dover", "Westminster Station"], "Bennington": ["Bondville", "West Rupert"], "Rutland": ["Cuttingsville", "Center Rutland", "Bomoseen"],
+    "Windsor": ["Bridgewater Corners", "Taftsville", "West Hartford"], "Franklin": ["East Fairfield", "Montgomery Center", "Highgate Springs"],
+    "Orange": ["South Strafford", "Randolph Center", "North Thetford", "Post Mills", "East Corinth"], "Chittenden": ["Jonesville", "Underhill Center", "Essex Center"],
+    "Addison": ["North Ferrisburgh"], "Caledonia": ["East Hardwick"], "Orleans": ["Craftsbury Common", "East Charleston"]}.items() for v in vs}
+
+
+def vt():
+    """The finder gives town names without ZIP codes: the county comes from the Census list of towns (vt_towns.txt)."""
+    towns = {}
+    for line in open(RAW / "vt_towns.txt", encoding="utf-8"):
+        f = line.split("|")
+        if f[0] == "VT":
+            towns[re.sub(r" (town|city|gore|grant)$", "", f[6]).replace("St. ", "Saint ").lower()] = f[3].replace(" County", "")
+    towns |= {v[2].replace("St. ", "Saint ").lower(): v[1][0] for v in ZIPS.values() if v[0] == "VT" and v[2] and v[2].replace("St. ", "Saint ").lower() not in towns}
+    for name, where, ph, _ in json.load(open(RAW / "vt.json")):
+        address, _, town = where.rpartition(", ")
+        town = re.sub(r"\bST\.? (?=[A-Z])", "Saint ", town.strip(), flags=re.I)
+        town = {"Essex Ctr": "Essex Center", "Alburg": "Alburgh"}.get(town.title(), town)
+        county = towns.get(town.lower()) or VT_PLACES.get(town.title())
+        if county:
+            yield row(trade(name), address, town.replace("Saint ", "St. "), "", county, ph)
+        else:
+            print("skip", name, "|", where)
+
+
+def nm():
+    def rows():
+        for name, address, town, z, ph, kind, lat, lon in json.load(open(RAW / "nm.json")):
+            if kind.startswith(("Public", "Dealership")):
+                yield row(name, address, town, z, county_of("NM", z[:5], None, ("Bernalillo",)), ph, {"Public - Inspection Only": "Test only", "Public - Inspection & Repair": "Test and repair"}.get(kind, "")), [float(lat), float(lon)]
+    return points("nm", rows())
+
+
+PA_CITY = {"DU BOIS": "DuBois", "DUBOIS": "DuBois", "PEACHBOTTOM": "Peach Bottom", "MT. POCONO": "Mount Pocono", "BALA- CYNWYD": "Bala Cynwyd", "BALA-CYNWYD": "Bala Cynwyd", "WINDGAP": "Wind Gap", "EIGHTYFOUR": "Eighty Four",
+           "KNG OF PRUSSIA": "King of Prussia", "WASHINGTONVL": "Washingtonville"}
+
+
+def pa():
+    for county, name, where, ph, cars in json.load(open(RAW / "pa.json")):
+        m = re.match(r"(.+?)\s*(?:P\.? ?O\.? BOX \S+)?\s*,\s+([^,]+) PA (\d{5})", where)
+        if cars and m and not re.match(r"P\.? ?O\.? BOX", m[1]):
+            town = re.sub(r"^MC (?=[A-Z])", "MC", m[2])
+            town = re.sub(r"^([NSEW]) ", lambda d: {"N": "NORTH ", "S": "SOUTH ", "E": "EAST ", "W": "WEST "}[d[1]], town)
+            r = row(trade(name), m[1], town, m[3], {"MCKEAN": "McKean", "NORTHUMBERLAN D": "Northumberland"}.get(county, county.title()), ph)
+            r["city"] = PA_CITY.get(town, r["city"])
+            yield r
+
+
+HI_CITY = {"Kailua-Kona": "Kailua Kona", "Kanohoe": "Kaneohe", "Honollulu": "Honolulu", "Kahuilui": "Kahului", "Hickam Afb": "Hickam AFB"}
+
+
+def hi():
+    for county, name, address, z, town, ph in json.load(open(RAW / "hi.json")):
+        if not re.match(r"P\.? ?O\.? box", address, re.I):
+            town = title(town.lower())
+            yield row(name, address, HI_CITY.get(town, town), z, county, ph)
+
+
 def hand(code):
     """Short lists typed from an official page (see data/hand/*.csv and the README for the link and date)."""
     return list(csv.DictReader(open(OUT.parent / "hand" / f"{code}.csv", encoding="utf-8")))
 
 
 if __name__ == "__main__":
-    for fn in (ca, ny, nj, md, az, tx, ut, ga, va, nv, nc):
+    for fn in (ca, ny, nj, md, az, tx, ut, ga, va, nv, nc, wi, ct, ma, mo, ri, vt, nm, pa, hi):
         if len(sys.argv) < 3 or fn.__name__ in sys.argv[2:]:
             write(fn.__name__, fn())
     for f in sorted((OUT.parent / "hand").glob("*.csv")):

@@ -7,7 +7,7 @@ python src/build.py                              # writes dist/
 python -m pytest -q                              # builds and checks everything
 python -m http.server -d dist                    # preview
 python scripts/import_stations.py RAW_DIR        # refresh data/stations from the official downloads
-python scripts/fetch_finders.py RAW_DIR          # read the GA, VA, NV and NC station finders (NC takes ~15 min)
+python scripts/fetch_finders.py RAW_DIR          # read the station finders and PDFs of 13 states (NC takes ~15 min)
 python scripts/geocode_stations.py CACHE_DIR RAW_DIR/ny.csv   # refresh data/coords.json, after import_stations
 python scripts/import_zips.py RAW_DIR            # refresh data/zips.json from Census files
 ```
@@ -37,12 +37,20 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 | va.json | https://testing.virginiavip.org station finder (its hours are the same default for every station, so they are left out) |
 | nv.json | https://dmvapp.nv.gov emissions station finder |
 | nc.json | https://apps.ncdot.gov/dmv/emissions/ inspection station finder, ZIP by ZIP |
-| data/hand | IL (13 Air Team stations, Illinois EPA release of March 2025), CO, IN, OR, OH, DC: links in `LISTS` in `src/places.py` |
+| pa.json | https://docs.penndot.pa.gov/Public/DVSPubsForms/New%20Safety%20Station.pdf, updated daily. Safety stations: it doesn't say which ones test emissions |
+| mo.json | https://apps.mshp.dps.mo.gov/HP81Web/stationLocations.jsp |
+| ma.json | https://massdashboard.com/public/forms/locator.aspx, the locator behind mavehiclecheck.com. Only Class A (ordinary cars) |
+| vt.json, vt_towns.txt | https://www.vt-avip.com station locator, and the Census list of towns (national_cousub2020.txt) for the county |
+| ri.json | https://www.riinspection.org station directory |
+| ct.json, wi.json | https://ctemissions.com and https://www.wisconsinvip2.org, same software as Virginia's |
+| nm.json | The Google map embedded in https://cabq.gov/airquality/vehicle-emissions-testing |
+| hi.json | https://hidot.hawaii.gov/highways/ PDF of August 2025 |
+| data/hand | DE (four DMV locations), IL (13 Air Team stations, Illinois EPA release of March 2025), CO, IN, OR, OH, DC: links in `LISTS` in `src/places.py` |
 | zips | Census 2020 ZCTA relationship files and 2024 ZCTA gazetteer |
 
 North Carolina marks each station S, O or E without a legend. "Safety only" for S is our reading: S is 2,205 of the 2,759 stations outside the 19 emissions counties and only a few percent inside them.
 
-Pennsylvania has no usable list: its emissions finder is offline and the "enhanced safety" PDF is for rebuilt cars. Its pages link to the official site.
+No list for Louisiana (the only one is from 2017), Maine and West Virginia (their pages don't publish one).
 
 ## Map
 

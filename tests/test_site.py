@@ -80,6 +80,7 @@ def test_lists_cover_the_whole_state_program():
     n = {k: len(v) for k, v in build.stations.items()}
     assert n["TX"] > 4500 and n["CA"] > 5000 and n["NY"] > 7000 and n["NJ"] > 600
     assert n["GA"] > 600 and n["VA"] > 450 and n["NV"] > 400 and n["NC"] > 5000 and n["IL"] == 13
+    assert n["PA"] > 10000 and n["MO"] > 2500 and n["MA"] > 1000 and n["VT"] > 700 and n["HI"] > 500 and n["RI"] > 330 and n["CT"] > 150 and n["WI"] > 150 and n["NM"] > 70 and n["DE"] == 4
     assert {r["county"] for r in build.stations["GA"]} >= set(BY["GA"]["counties"])
     assert {r["county"] for r in build.stations["TX"]} == set(BY["TX"]["counties"])
 
@@ -91,7 +92,7 @@ def test_map_points_are_inside_the_country_and_match_the_list(site):
             total += 1
             if r["pos"]:
                 placed += 1
-                assert 24 < r["pos"][0] < 50 and -125 < r["pos"][1] < -66, r
+                assert 18 < r["pos"][0] < 50 and -161 < r["pos"][1] < -66, r
     assert placed / total > .85
     h = site["/georgia/atlanta/"]
     assert 'id="map"' in h and h.count("data-p=") > 45

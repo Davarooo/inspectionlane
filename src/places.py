@@ -12,7 +12,7 @@ from states import BY, NONE
 ROOT = Path(__file__).resolve().parent.parent
 MIN_CITY, MIN_COUNTY = 8, 3
 # State-run networks: a handful of stations with official hours, so every town with one gets a page.
-NETWORK = {"CO", "MD", "AZ", "OH", "IN", "OR", "IL"}
+NETWORK = {"CO", "MD", "AZ", "OH", "IN", "OR", "IL", "WI", "CT", "DE"}
 CITY_COUNTIES = {"Baltimore City", "St. Louis City", "District of Columbia"}
 BOROUGH = {"Kings": "Brooklyn (Kings County)", "New York": "Manhattan (New York County)", "Richmond": "Staten Island (Richmond County)",
            "Queens": "Queens", "Bronx": "the Bronx"}
@@ -35,9 +35,20 @@ LISTS = {
     "NV": ("Nevada DMV station search", "https://dmvapp.nv.gov/DMV/OBL/Business_Reports/Pages/BusinessLicenses.aspx?LT=EPES", "Licensed emission stations."),
     "NC": ("NCDMV inspection station search", "https://www.ncdot.gov/dmv/title-registration/emissions-safety/pages/inspection-stations.aspx", "Licensed inspection stations statewide."),
     "IL": ("Illinois EPA, station announcement", "https://ltgov.illinois.gov/news/press-release.31043.html", "The Air Team's 13 main stations, as announced in March 2025. Smaller partner shops and kiosks are on its own locator."),
+    "PA": ("PennDOT, safety station list by county", "https://docs.penndot.pa.gov/Public/DVSPubsForms/New%20Safety%20Station.pdf", "Licensed safety inspection stations that take cars and light trucks. The list doesn't say which ones also test emissions, so ask when you call."),
+    "MO": ("Missouri State Highway Patrol station search", "https://apps.mshp.dps.mo.gov/HP81Web/stationLocations.jsp", "Authorized safety inspection stations that take cars. The ones marked \u201cSafety and emissions\u201d do both."),
+    "MA": ("Massachusetts Vehicle Check station locator", "https://www.mavehiclecheck.com/apps/station-locator", "Class A stations, the ones that inspect ordinary cars."),
+    "VT": ("Vermont AVIP station locator", "https://www.vt-avip.com/VTPublicWeb/stationLocator", "Inspection stations that take cars and trucks."),
+    "RI": ("Rhode Island Vehicle Inspection Program", "https://www.riinspection.org/Pages/InspectionStations.aspx", "Authorized inspection stations."),
+    "HI": ("Hawaii DOT, active station listing", "https://hidot.hawaii.gov/highways/files/2025/08/Cars-and-Trucks-Active-Station-Listing.pdf", "Cars and trucks list of August 2025. It includes some rental and fleet shops, so call first."),
+    "CT": ("Connecticut Emissions Program, test centers", "https://ctemissions.com/FindATestCenter", "All test centers."),
+    "WI": ("Wisconsin Vehicle Inspection Program", "https://www.wisconsinvip2.org/FindATestCenter", "All inspection facilities."),
+    "NM": ("Albuquerque Air Care station map", "https://cabq.gov/airquality/vehicle-emissions-testing", "Air Care stations open to the public, from the city's map of June 2026."),
+    "DE": ("Delaware DMV", "https://dmv.de.gov/VehicleServices/inspections/", "The four DMV locations with inspection lanes."),
     "DC": ("DC DMV", "https://dmv.dc.gov/page/inspection-station", "The inspection station and two self-service kiosks."),
 }
-TERM = {"CA": "Smog check", "NY": "Car inspection", "NJ": "Car inspection", "NC": "Car inspection"}
+TERM = {"CA": "Smog check", "NY": "Car inspection", "NJ": "Car inspection", "NC": "Car inspection", "PA": "Car inspection", "MO": "Car inspection", "MA": "Car inspection", "VT": "Car inspection", "RI": "Car inspection", "DE": "Car inspection", "HI": "Safety check"}
+NOUN = {"CA": "smog check station", "HI": "safety check station"} | {k: "inspection station" for k, v in TERM.items() if v == "Car inspection"} | {k: "emissions station" for k in ("VA", "GA", "NV", "NM")}
 
 # Big metro areas in states that don't publish a downloadable list. `no` holds neighbors that are outside the testing area.
 METROS = [
@@ -151,7 +162,7 @@ def load():
         for name, rs in groups.items():
             pts = [zips[r["zip"]][3:] for r in rs if r["zip"] in zips and zips[r["zip"]][3] is not None] or by_place.get((st, name)) or [r["pos"] for r in rs if r["pos"]]
             pos = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
-            c = dict(st=st, name=name, county=Counter(r["county"] for r in rs).most_common(1)[0][0], rows=sorted(rs, key=lambda r: r["name"].lower()),
+            c = dict(st=st, name=name, county="St. Louis City" if (st, name) == ("MO", "St. Louis") else Counter(r["county"] for r in rs).most_common(1)[0][0], rows=sorted(rs, key=lambda r: r["name"].lower()),
                      pos=pos, url=f"{state_url(st)}{slug(name)}/", page=len(rs) >= MIN_CITY or st in NETWORK)
             cities[st, name] = c
         for name, rs in cgroups.items():

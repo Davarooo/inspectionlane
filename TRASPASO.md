@@ -1,6 +1,6 @@
 # Traspaso
 
-**Estado (21 dic 2026):** sitio publicado en https://inspectionlane.com (HTTPS activo, sitemap en Search Console y Bing). Mapa con pines y listas de GA, VA, NV, NC e IL en el PR de `station-maps`. Fusionar a `main` construye, prueba y publica en GitHub Pages.
+**Estado (21 dic 2026):** sitio publicado en https://inspectionlane.com (HTTPS activo, sitemap en Search Console y Bing). Mapa con pines en el PR 2. Listas de PA, MO, MA, VT, HI, RI, CT, WI, NM y DE en el PR de `more-lists`: 27 de los 30 programas tienen lista. Fusionar a `main` construye, prueba y publica en GitHub Pages.
 
 - Diseño v4 aprobado (amarillo de etiqueta + tinta, Schibsted Grotesk, logo medidor). Sin estética "IA": nada de degradados, emojis ni tarjetas con sombra.
 - 29 estados + D.C. tienen programa hoy. Idaho (2023) y New Hampshire (2026) lo eliminaron.
@@ -15,4 +15,4 @@
 
 **Sin dato oficial verificado:** tarifa en Travis y Williamson (TX), tarifas por condado en Utah, tarifa de emisiones en Virginia, precio en Indiana y Wisconsin, ZIP exactos de California fuera de los 34 condados de la DMV.
 
-**Siguiente:** lista de estaciones de más estados (MO, WI, MA, TN y otros). Pensilvania no tiene lista utilizable: su buscador no responde. Refresco mensual de listas.
+**Siguiente:** refresco mensual de listas (Pensilvania se actualiza a diario). Sin lista: Luisiana (la única es de 2017), Maine y Virginia Occidental. La de Pensilvania es de seguridad y no indica quién hace emisiones.
