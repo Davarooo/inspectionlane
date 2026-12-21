@@ -3,7 +3,7 @@
 Matches the street address against the Census Bureau's TIGER/Line address ranges (public domain), county by county.
 A station is placed only when the house number falls inside a range of the same street, in the right ZIP code or close to
 its city, and every match agrees on the spot. The point published in the state's own file or finder
-fills the gaps (NY, GA, VA, NC).
+fills the gaps (NY, GA, VA, NC, MA, WI, CT, NM).
 Anything doubtful stays off the map: the page lists it without a pin.
 """
 import csv
@@ -172,6 +172,8 @@ def place(r, near, feats, town):
 
 def county(job):
     fips, rows, town = job
+    if fips.startswith("09"):  # Connecticut's files follow its new planning regions; its finder already gives every position
+        return []
     feats = ranges(fips, {street(split(r["address"])[1])[1] for r, _ in rows})
     return [(key(r), place(r, near, feats, town)) for r, near in rows]
 
@@ -213,7 +215,8 @@ def main():
         st, mine = f.stem.upper(), json.loads(f.read_text(encoding="utf-8"))
         gaps = sorted(km(out[st][k], p) for k, p in mine.items() if k in out[st])
         near = {key(r): p for r, p in jobs_near[st]}
-        print(st, "finder point vs ours, km: median", round(gaps[len(gaps) // 2], 3), "p90", round(gaps[len(gaps) * 9 // 10], 3), "of", len(gaps))
+        if gaps:
+            print(st, "finder point vs ours, km: median", round(gaps[len(gaps) // 2], 3), "p90", round(gaps[len(gaps) * 9 // 10], 3), "of", len(gaps))
         for k, p in mine.items():  # their own point fills the gaps when it falls near the right town
             if k not in out[st] and near.get(k) and km(p, near[k]) < 25:
                 out[st][k] = p

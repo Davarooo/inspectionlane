@@ -1,0 +1,730 @@
+{
+"1008 S. Pine St|Burlington|53105": [
+42.660619,
+-88.26077
+],
+"10125 W. Loomis Rd|Franklin|53132": [
+42.886259,
+-88.041055
+],
+"1021 60th St.|Kenosha|53140": [
+42.58029,
+-87.82324
+],
+"1021 W. Dakota St.|Milwaukee|53215": [
+42.991796,
+-87.925775
+],
+"1051 Milwaukee Ave|Burlington|53105": [
+42.69177,
+-88.266625
+],
+"10745 W. Capitol Dr|Wauwatosa|53222": [
+43.08953,
+-88.0477
+],
+"10851 W. Metro Auto Mall|Milwaukee|53224": [
+43.143999,
+-88.04812
+],
+"10901 W. Metro Auto Mall|Milwaukee|53224": [
+43.144502,
+-88.046309
+],
+"10983 W. Forest Home Ave|Hales Corners|53130": [
+42.933747,
+-88.049936
+],
+"11137 W. Silver Spring Dr|Milwaukee|53225": [
+43.117648,
+-88.051942
+],
+"11212 W. Metro Auto Mall|Milwaukee|53224": [
+43.145628,
+-88.052107
+],
+"1130 E. Commerce Blvd|Slinger|53086": [
+43.324623,
+-88.264485
+],
+"1130 E. Oklahoma Ave|Milwaukee|53207": [
+42.988649,
+-87.894755
+],
+"11321 W. Greenfield Ave|West Allis|53214": [
+43.015968,
+-88.054117
+],
+"1155 W. Anderson Ct|Oak Creek|53154": [
+42.92203,
+-87.92869
+],
+"116 S. Royal Ave|Belgium|53004": [
+43.49855,
+-87.83468
+],
+"120 W. Summit Ave|Wales|53183": [
+43.013811,
+-88.379018
+],
+"1212 S. 108th St|West Allis|53214": [
+43.018851,
+-88.046655
+],
+"1221 N. Chicago Ave|South Milwaukee|53172": [
+42.917773,
+-87.858717
+],
+"1230 the Strand|Waukesha|53186": [
+43.018485,
+-88.218587
+],
+"12425 W. North Ave|Brookfield|53005": [
+43.05957,
+-88.06743
+],
+"125 N. Riverside Dr|Saukville|53080": [
+43.383854,
+-87.935549
+],
+"1285 Morgan Dr|Hubertus|53033": [
+43.23583,
+-88.19138
+],
+"1319 Riverview Dr|Kewaskum|53040": [
+43.521555,
+-88.22113
+],
+"1453 N. 40th St|Sheboygan|53081": [
+43.76059,
+-87.75933
+],
+"1500 Durand Ave|Racine|53403": [
+42.697734,
+-87.79802
+],
+"1516 W. National Ave|Milwaukee|53204": [
+43.023429,
+-87.931175
+],
+"1557 N. Wisconsin St|Port Washington|53074": [
+43.406352,
+-87.871093
+],
+"1570 N. Port Washington Rd|Grafton|53024": [
+43.333656,
+-87.924538
+],
+"1570 W. Lincoln Ave|Milwaukee|53215": [
+43.003296,
+-87.932879
+],
+"1603B S. 38th St.|Milwaukee|53215": [
+43.01319,
+-87.962071
+],
+"1610 N. Wisconsin St|Port Washington|53074": [
+43.40774,
+-87.87047
+],
+"1610 Water Pl|Oconomowoc|53066": [
+43.0797,
+-88.46867
+],
+"1623 Durand Ave|Racine|53403": [
+42.69659,
+-87.79965
+],
+"16405 W. National Ave|New Berlin|53151": [
+42.969115,
+-88.118947
+],
+"17125 W. Greenfield Ave|New Berlin|53151": [
+43.01682,
+-88.12613
+],
+"1717 Washington Ave|Racine|53403": [
+42.71436,
+-87.80178
+],
+"1800 W. St. Paul Ave|Waukesha|53188": [
+42.997481,
+-88.259068
+],
+"1810 Wolf Rd|Richfield|53076": [
+43.25268,
+-88.190234
+],
+"1860 Hwy 175|Richfield|53076": [
+43.255895,
+-88.194192
+],
+"1950 Eastern Ave|Plymouth|53073": [
+43.7476,
+-87.95739
+],
+"2000 S. Main St|West Bend|53095": [
+43.39632,
+-88.18141
+],
+"2009 E. Moreland Blvd|Waukesha|53186": [
+43.026623,
+-88.189912
+],
+"201 W. Washington St|Slinger|53086": [
+43.335822,
+-88.28655
+],
+"2044 Calumet Dr|Sheboygan|53081": [
+43.76709,
+-87.72686
+],
+"2055 Wisconsin Ave|Grafton|53024": [
+43.304695,
+-87.961281
+],
+"2101 Douglas Ave|Racine|53402": [
+42.747997,
+-87.798354
+],
+"21445 Durand Ave|Union Grove|53182": [
+42.68159,
+-88.08035
+],
+"220 Info Hwy. Ct|Slinger|53086": [
+43.324225,
+-88.276044
+],
+"2320 Douglas Ave|Racine|53402": [
+42.750244,
+-87.79826
+],
+"2325 Sun Valley Dr|Delafield|53018": [
+43.05108,
+-88.37869
+],
+"2353 W. Washington St|West Bend|53074": [
+43.426878,
+-88.211717
+],
+"2366 S. 27th St|Milwaukee|53215": [
+43.001931,
+-87.946547
+],
+"240 Highland Dr.|Fredonia|53021": [
+43.472186,
+-87.942411
+],
+"2484 S. Howell Ave|Milwaukee|53207": [
+42.99925,
+-87.90449
+],
+"250 E Wolf Run|Mukwonago|53149": [
+42.85393,
+-88.31482
+],
+"2500 W. Cornell St|Milwaukee|53209": [
+43.10279,
+-87.94399
+],
+"2525 Douglas Ave|Racine|53402": [
+42.747004,
+-87.798093
+],
+"2617 W. Washington St|West Bend|53095": [
+43.42713,
+-88.21864
+],
+"2700 W. Washington St|West Bend|53095": [
+43.427331,
+-88.2198
+],
+"2776 South 34th St|Milwaukee|53215": [
+42.99412,
+-87.956456
+],
+"2795 E. Washington|West Bend|53095": [
+43.426057,
+-88.142756
+],
+"2801 E. Layton Ave|Cudahy|53110": [
+42.958821,
+-87.875059
+],
+"2803 S. 9th Pl.|Milwaukee|53215": [
+42.99349,
+-87.92416
+],
+"2832 S. 5th Ct|Milwaukee|53207": [
+42.99337,
+-87.91661
+],
+"2933 Rapids Dr|Racine|53404": [
+42.749929,
+-87.815666
+],
+"2993 Sherman Rd|Jackson|53037": [
+43.309613,
+-88.186109
+],
+"303 E. Monroe Ave|Hartford|53027": [
+43.306813,
+-88.375224
+],
+"3069 State Hwy 83|Hartford|53027": [
+43.30207,
+-88.37609
+],
+"3101 Rapids Dr|Racine|53404": [
+42.75048,
+-87.81677
+],
+"3320 W. Howard Ave|Milwaukee|53221": [
+42.97417,
+-87.95624
+],
+"3321 Market Ln|Kenosha|53144": [
+42.607906,
+-87.879039
+],
+"3347 Kohler Memorial Dr|Sheboygan|53081": [
+43.753723,
+-87.752624
+],
+"3356 County Line Rd Q|Colgate|53107": [
+43.193161,
+-88.205505
+],
+"3400 S. Business Dr|Sheboygan|53081": [
+43.719313,
+-87.737756
+],
+"3430 W. Douglas Ave|Racine|53402": [
+42.7619,
+-87.80229
+],
+"3459 W. Forest Home Ave|Milwaukee|53215": [
+42.99474,
+-87.95767
+],
+"3595 N. 124th St|Brookfield|53005": [
+43.083505,
+-88.067196
+],
+"360 E. Howard Ave|Milwaukee|53207": [
+42.97412,
+-87.90594
+],
+"3633 W. Burnham St|Milwaukee|53215": [
+43.009962,
+-87.960038
+],
+"3667 S. Taylor Dr|Sheboygan|53081": [
+43.715832,
+-87.757607
+],
+"3700 N. Holton St|Milwaukee|53212": [
+43.08399,
+-87.90492
+],
+"3700 W. Washington St|West Bend|53095": [
+43.428193,
+-88.235659
+],
+"3701 Durand Ave Ste 440|Racine|53405": [
+42.696339,
+-87.822746
+],
+"3804 S. 27th St|Milwaukee|53221": [
+42.975548,
+-87.947405
+],
+"3890 S. Moorland Rd|New Berlin|53151": [
+42.9738,
+-88.108
+],
+"400 E. Industrial Dr|Hartland|53029": [
+43.0993,
+-88.34873
+],
+"4004 S. Kinnickinnic Ave|Saint Francis|53235": [
+42.97165,
+-87.87352
+],
+"401 E. Oklahoma Ave|Milwaukee|53207": [
+42.988346,
+-87.902069
+],
+"4100 W. Orchard St|Milwaukee|53215": [
+43.01622,
+-87.96501
+],
+"4106 78th St|Kenosha|53142": [
+42.563024,
+-87.858485
+],
+"411 Pewaukee Rd|Pewaukee|53072": [
+43.087318,
+-88.227921
+],
+"420 Wisconsin St.|Adell|53001": [
+43.618936,
+-87.95137
+],
+"4266 S. 60th St|Milwaukee|53220": [
+42.966931,
+-87.987773
+],
+"4315 Byrd Ave|Racine|53405": [
+42.70965,
+-87.831607
+],
+"4357 N. 60th St.|Milwaukee|53216": [
+43.096766,
+-87.987309
+],
+"449 Hickory St|Pewaukee|53072": [
+43.08198,
+-88.256067
+],
+"457 Falcon Ridge Dr|Burlington|53105": [
+42.69319,
+-88.2669
+],
+"4722 S. 13th St|Milwaukee|53221": [
+42.95853,
+-87.92868
+],
+"4730 W. Bradley Rd|Brown Deer|53223": [
+43.163148,
+-87.970443
+],
+"4830 N. 125th St|Butler|53007": [
+43.10545,
+-88.06692
+],
+"4870 N. Teutonia Ave.|Milwaukee|53209": [
+43.10588,
+-87.94687
+],
+"4926 W. North Ave|Milwaukee|53208": [
+43.060923,
+-87.975802
+],
+"496 S. Pine St|Burlington|53105": [
+42.66849,
+-88.26664
+],
+"5025 W. Villard Ave|Milwaukee|53218": [
+43.111958,
+-87.975307
+],
+"5110 W. Lincoln Ave|West Allis|53219": [
+43.003076,
+-87.977669
+],
+"5147 W. Forest Home Ave|Greenfield|53219": [
+42.98207,
+-87.97859
+],
+"5150 60th St|Kenosha|53144": [
+42.58171,
+-87.87063
+],
+"5200 52nd St|Kenosha|53144": [
+42.589038,
+-87.870957
+],
+"5240 S. 27th St|Milwaukee|53221": [
+42.94958,
+-87.94838
+],
+"529 E. Main Street|Waukesha|53186": [
+43.014463,
+-88.221416
+],
+"542 S Taylor Drive|Sheboygan|53081": [
+43.75163,
+-87.74963
+],
+"5424 W. State St|Milwaukee|53208": [
+43.044037,
+-87.981482
+],
+"5506 S. Packard Ave|Cudahy|53110": [
+42.94413,
+-87.85954
+],
+"551 N. Cogswell Dr|Silver Lake|53170": [
+42.553178,
+-88.163949
+],
+"5519 W. Vliet St|Milwaukee|53208": [
+43.04925,
+-87.98292
+],
+"5538 W. National Ave|Milwaukee|53214": [
+43.018576,
+-87.982716
+],
+"5606 W. Burnham St|West Allis|53219": [
+43.01023,
+-87.98289
+],
+"5630 W. Mobile St|West Allis|53219": [
+43.00641,
+-87.98308
+],
+"5811 W. Capitol Dr|Milwaukee|53216": [
+43.089663,
+-87.986004
+],
+"5814 W. Center St|Milwaukee|53210": [
+43.068239,
+-87.985746
+],
+"6005 W. Howard Ave|Milwaukee|53220": [
+42.973353,
+-87.988562
+],
+"6006 21st St|Racine|53406": [
+42.70555,
+-87.8538
+],
+"610 Wisconsin St|Adell|53001": [
+43.620275,
+-87.951161
+],
+"6121 W. Mequon Rd|Mequon|53092": [
+43.221162,
+-87.985298
+],
+"6156 Douglas Ave|Racine|53402": [
+42.80211,
+-87.82476
+],
+"6205 W. Lincoln Ave|West Allis|53219": [
+43.002616,
+-87.990389
+],
+"6230 N. 76th St|Milwaukee|53218": [
+43.13133,
+-88.004242
+],
+"6272 S. Packard Ave|Cudahy|53110": [
+42.930843,
+-87.860862
+],
+"6418 28th Ave|Kenosha|53143": [
+42.57421,
+-87.84296
+],
+"6441 W. Howard Ave|Milwaukee|53220": [
+42.9785,
+-88.0039
+],
+"667 W. State St|Burlington|53105": [
+42.673152,
+-88.295889
+],
+"6767 N. Teutonia Ave|Milwaukee|53209": [
+43.14077,
+-87.95504
+],
+"6930 39th Ave|Kenosha|53142": [
+42.570979,
+-87.855267
+],
+"7007 State Rd 60|Cedarburg|53012": [
+43.32202,
+-87.99778
+],
+"7016 N 76th St|Milwaukee|53223": [
+43.145019,
+-88.005009
+],
+"704 Bluemound Rd|Waukesha|53188": [
+43.046973,
+-88.233619
+],
+"7110 74th Pl|Kenosha|53142": [
+42.568882,
+-87.893903
+],
+"7169 W. Fond Du Lac Ave|Milwaukee|53218": [
+43.109454,
+-88.001142
+],
+"721 W. Windlake Ave|Milwaukee|53204": [
+43.01128,
+-87.92009
+],
+"7400 W. National Ave|West Allis|53214": [
+43.012174,
+-88.005077
+],
+"7520 W. Stevenson St|Milwaukee|53213": [
+43.03233,
+-88.00679
+],
+"7533 F & W Ct|Lannon|53046": [
+43.156568,
+-88.153767
+],
+"7948 S. 27th St|Oak Creek|53154": [
+42.900772,
+-87.950293
+],
+"8008 N. Sherman Blvd|Brown Deer|53209": [
+43.163329,
+-87.964939
+],
+"805 E. Green Bay Ave|Saukville|53080": [
+43.383923,
+-87.926094
+],
+"817 44th St|Kenosha|53140": [
+42.596004,
+-87.822549
+],
+"8313 22nd Ave|Kenosha|53143": [
+42.554344,
+-87.835043
+],
+"8341 S. 27th St.|Franklin|53132": [
+42.89356,
+-87.95145
+],
+"8380 N. 76th St|Milwaukee|53233": [
+43.16989,
+-88.00347
+],
+"8511 S. Howell Ave|Oak Creek|53154": [
+42.889763,
+-87.912178
+],
+"8517 Antioch Rd|Salem|53168": [
+42.553439,
+-88.110108
+],
+"8601 75th St|Kenosha|53142": [
+42.566097,
+-87.912111
+],
+"8718 W Brown Deer Rd|Milwaukee|53224": [
+43.17824,
+-88.01984
+],
+"902 W. Bruce St|Milwaukee|53204": [
+43.027029,
+-87.923404
+],
+"926 Silvernail Rd|Pewaukee|53072": [
+43.045981,
+-88.23954
+],
+"9300 S. 27th St|Oak Creek|53154": [
+42.87637,
+-87.95032
+],
+"9334 N. 107th St.|Milwaukee|53224": [
+43.188614,
+-88.043553
+],
+"N120W21350 Freistadt Road|Germantown|53022": [
+43.23604,
+-88.173565
+],
+"N64W23876 Main St|Sussex|53089": [
+43.134063,
+-88.221748
+],
+"N7451 Werthmann Ln|Sheboygan|53083": [
+43.810051,
+-87.784721
+],
+"N7822 Willow Rd|Plymouth|53073": [
+43.80819,
+-87.92158
+],
+"N8348 County Rd J|Elkhart Lake|53020": [
+43.844243,
+-88.032477
+],
+"N88 W15176 Main Street|Menomonee Falls|53051": [
+43.177259,
+-88.068795
+],
+"N88 W15220 Main St|Menomonee Falls|53051": [
+43.178661,
+-88.099243
+],
+"N96 W14433 County Line Rd|Menomonee Falls|53051": [
+43.191945,
+-88.088375
+],
+"S64 W15890 Commerce Center Pkwy|Muskego|53150": [
+42.927754,
+-88.113438
+],
+"S73 W16730 W Janesville Rd|Muskego|53150": [
+42.911216,
+-88.123056
+],
+"S83W18576 Saturn Dr|Muskego|53150": [
+42.89377,
+-88.146721
+],
+"S84 W21172 Janesville Rd|Muskego|53150": [
+42.890621,
+-88.179501
+],
+"W140N10455 Fond Du Lac Ave|Germantown|53022": [
+43.2076,
+-88.084574
+],
+"W156 N8390 Pilgrim Rd|Menomonee Falls|53051": [
+43.184852,
+-88.102243
+],
+"W187S7825 Lions Park Dr|Muskego|53150": [
+42.902823,
+-88.148688
+],
+"W190N9855 Appleton Ave|Germantown|53022": [
+43.19606,
+-88.14648
+],
+"W213N16770 Glen Brooke Dr|Jackson|53037": [
+43.32371,
+-88.17263
+],
+"W271S2901 Merrill Hills Rd|Waukesha|53188": [
+42.992166,
+-88.290084
+],
+"W395 N5700 Frontier Rd|Oconomowoc|53066": [
+43.12331,
+-88.53138
+],
+"W5992 Creek Road|Random Lake|53075": [
+43.54664,
+-87.9955
+],
+"W6082 County Rd W.|Cascade|53011": [
+43.631249,
+-87.999863
+],
+"W61 N225 Cardinal Ave|Cedarburg|53012": [
+43.283444,
+-87.984171
+],
+"W68N954 Washington Ave|Cedarburg|53012": [
+43.31017,
+-87.99579
+],
+"W7031 Hwy 28|Cascade|53011": [
+43.63805,
+-88.04582
+]
+}
