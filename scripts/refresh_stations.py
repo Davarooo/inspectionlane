@@ -19,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
 STATES = "ca ny nj md az tx ut ga va nv nc wi ct ma mo ri vt nm pa hi".split()
-LATE = 21  # days
+LATE = 40  # days: Texas and Pennsylvania refuse GitHub's machines and are read once a month from another one
 
 
 def rows(st):

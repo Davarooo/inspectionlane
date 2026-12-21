@@ -457,7 +457,7 @@ def text_pages():
         ("/methodology/", "Our sources and method", "Where Inspection Lane gets its rules and station lists, how often they are checked and what is left out.",
          f"""<p class="short">Every rule comes from a page we read and link. If the official page doesn't say it, we don't either.</p>
 <h2>Rules</h2><p>Each state page lists its sources at the bottom. They are state agencies, statutes and regulations first. Where a change is too new for the official page, we cite the news report and say so. Last full check: {CHECKED_H}.</p>
-<h2>Station lists</h2><p>We publish a list only when the state or county publishes one we can download or read in full. Most are read again every week, and a new version goes up only if it passes our checks. The date next to each list is the last time we read it:</p><ul>{lists}</ul>
+<h2>Station lists</h2><p>We publish a list only when the state or county publishes one we can download or read in full. Most are read again every week, the rest less often, and a new version goes up only if it passes our checks. The date next to each list is the last time we read it:</p><ul>{lists}</ul>
 <p>For other states we link the official finder instead of guessing. We leave out prices, waiting times and reviews because no official list has them. We never publish personal licenses, such as those of individual inspectors.</p>
 <h2>ZIP codes and counties</h2><p>Matching uses the U.S. Census Bureau's 2020 ZIP code areas. They follow mail routes closely, not perfectly, so a home near a county line should go by its registration papers.</p>
 <h2>City and county pages</h2><p>A city gets its own page when it reaches eight stations on the list, or a state-run station. Smaller places appear on their county's page.</p>"""),

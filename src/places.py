@@ -30,7 +30,7 @@ LISTS = {
     "CO": ("Air Care Colorado", "https://aircarecolorado.com/index.php?cID=1202", "Air Care Colorado centers. Diesel stations are separate."),
     "IN": ("Indiana BMV, Clean Air Car Check", "https://www.in.gov/bmv/branch-locations-and-hours/bmv-branch-map/clean-air-car-check-stations/", "All Clean Air Car Check stations."),
     "OR": ("Oregon DEQ, locations and hours", "https://www.oregon.gov/deq/vehicle-inspection/pages/locations-and-hours.aspx", "DEQ stations."),
-    "OH": ("Ohio EPA, E-Check annual report 2023", "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/2023-Annual-Report.pdf", "Full-service stations as listed in the 2023 report. Confirm on ohioecheck.org before you drive."),
+    "OH": ("Ohio EPA, E-Check annual report 2023 (archived copy)", "https://web.archive.org/web/2025/https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/2023-Annual-Report.pdf", "Full-service stations as listed in the 2023 report. Confirm on ohioecheck.org before you drive."),
     "GA": ("Georgia's Clean Air Force", "https://cleanairforce.com/motorists/before-you-test/testing-locations", "Active emissions stations."),
     "VA": ("Virginia's emissions station finder", "https://testing.virginiavip.org/FindATestCenter", "Emissions stations in Northern Virginia. Safety-only shops aren't on this list."),
     "NV": ("Nevada DMV station search", "https://dmvapp.nv.gov/DMV/OBL/Business_Reports/Pages/BusinessLicenses.aspx?LT=EPES", "Licensed emission stations."),

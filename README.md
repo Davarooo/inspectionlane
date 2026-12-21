@@ -27,7 +27,8 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 `.github/workflows/refresh.yml` runs every Monday (09:17 UTC) and by hand from the Actions tab. For each state it runs `fetch_finders.py` and `import_stations.py`, and compares the result with the last list. A list that fails, moves by more than 8%, loses most of a county or loses a column is not used: the last one stays, with its date (`data/checked.json`, shown on the pages). If everything passes the tests, it commits to `main` and starts the publish workflow.
 
 - The run's summary says what changed per state and which outside links are broken.
-- The run turns red, and GitHub emails, when a list hasn't had a good read for 21 days or the tests fail.
+- The run turns red, and GitHub emails, when a list hasn't had a good read for 40 days or the tests fail.
+- Texas and Pennsylvania refuse connections from GitHub (seen Dec 21, 2026), so there they keep the last list. Read them from another machine once a month: `python scripts/refresh_stations.py RAW CACHE tx pa`, then test, commit and open a pull request.
 - To accept a real big change: run it by hand with the state and "accept".
 - A pull request that touches `scripts/` runs the same thing without saving.
 - The lists in `data/hand` (CO, DC, DE, IL, IN, OH, OR) are typed from a page: check them by hand and update their date in `data/checked.json`.
