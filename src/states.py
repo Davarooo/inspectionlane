@@ -140,7 +140,7 @@ STATES = [
       fail=["Your first two retests need no special approval", "Repair waivers need at least $1,176 in emissions repairs (2026 applications), done by a recognized technician",
             "Plates already expired? You'll need a 7-day permit to drive to the test"],
       new=[], ev="Exempt.", diesel="Exempt.", classic="Vehicles registered as antiques are exempt.",
-      find=("Illinois Air Team station locator", "https://illinoisairteam.net/testing-station-locator"),
+      find=("Illinois Air Team station locator", "https://illinoisairteam.net/"),
       src=[("Illinois EPA: vehicle emissions testing", "https://epa.illinois.gov/topics/air-quality/mobile-sources/vehicle-emissions-testing.html"),
            ("Illinois Vehicle Code, chapter 13B (affected areas)", "https://www.epa.gov/sites/default/files/2017-12/documents/vehemissinsplaw_625_ilcs_5-13b.pdf"),
            ("Illinois Air Team: FAQ", "https://illinoisairteam.net/frequently-asked-questions"),

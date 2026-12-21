@@ -28,7 +28,7 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 
 - The run's summary says what changed per state and which outside links are broken.
 - The run turns red, and GitHub emails, when a list hasn't had a good read for 40 days or the tests fail.
-- Texas and Pennsylvania refuse connections from GitHub (seen Dec 21, 2026), so there they keep the last list. Read them from another machine once a month: `python scripts/refresh_stations.py RAW CACHE tx pa`, then test, commit and open a pull request.
+- Texas and Pennsylvania answered GitHub in only one of three runs (Dec 21, 2026). When they don't, they keep the last list. If that lasts, read them from another machine: `python scripts/refresh_stations.py RAW CACHE tx pa`, then test, commit and open a pull request.
 - To accept a real big change: run it by hand with the state and "accept".
 - A pull request that touches `scripts/` runs the same thing without saving.
 - The lists in `data/hand` (CO, DC, DE, IL, IN, OH, OR) are typed from a page: check them by hand and update their date in `data/checked.json`.
