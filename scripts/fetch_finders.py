@@ -170,11 +170,12 @@ def nv():
     def rows(page):
         trs = [[text(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", t, re.S)] for t in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S)]
         return [t for t in trs if len(t) == 9 and re.match(r"\d{5}", t[3])]
-    form = hidden(first) | {"ctl00$ContentPlaceHolder1$dd_station_co": "All", "ctl00$ContentPlaceHolder1$rb_station_ty": "All", "__EVENTTARGET": "ctl00$ContentPlaceHolder1$GV_BusinessLicenses"}
     out = rows(first)
     last = max(int(p) for p in re.findall(r"Page\$(\d+)", first))
     for p in range(2, last + 1):
-        for wait in (3, 10, 20, 40, 60):  # the site now and then answers without the table
+        for wait in (1, 3, 10, 20, 40):
+            # The site mixes up its visitors: when somebody else opens the body shop list, page 5 of that one comes back. Ask for ours again right before.
+            form = hidden(get(NV)) | {"ctl00$ContentPlaceHolder1$dd_station_co": "All", "ctl00$ContentPlaceHolder1$rb_station_ty": "All", "__EVENTTARGET": "ctl00$ContentPlaceHolder1$GV_BusinessLicenses"}
             got = rows(get(NV, form | {"__EVENTARGUMENT": f"Page${p}"}))
             if got:
                 break
