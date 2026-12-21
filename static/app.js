@@ -115,6 +115,7 @@
 
   // Station list: filter and show more
   var list = $("list"), more = $("more"), f = $("f"), count = $("count"), shown = 20;
+  var redraw = function () {};
   if (list && more) {
     var rows = [].map.call(list.children, function (li) { return { li: li, text: norm(li.querySelector("b").textContent + " " + li.querySelector(".a").textContent), type: li.querySelector(".x").textContent }; });
     var pills = [].slice.call(document.querySelectorAll(".pill"));
@@ -125,6 +126,7 @@
         var ok = (!t || r.text.indexOf(t) >= 0) && (!on || r.type.indexOf(on.dataset.type) >= 0);
         if (ok) hit++;
         r.li.classList.toggle("off", !ok || hit > shown);
+        r.li.classList.toggle("miss", !ok);
       });
       more.hidden = hit <= shown;
       count.textContent = t || on ? (hit ? hit + (hit === 1 ? " match" : " matches") : "No matches. Try less text.") : "";
@@ -148,5 +150,71 @@
     };
     window.addEventListener("hashchange", fromHash);
     draw(); fromHash();
+    redraw = function () { shown = 20; rows.sort(function (a, b) { return a.li.km - b.li.km; }); draw(); };
+  }
+
+  // Map: loaded only when it comes into view. Numbered pins for the stations on screen, dots for the rest.
+  var box = $("map"), near = $("near");
+  function far(a, b) {
+    var k = Math.PI / 180, x = (b[1] - a[1]) * k * Math.cos((a[0] + b[0]) / 2 * k), y = (b[0] - a[0]) * k;
+    return Math.sqrt(x * x + y * y) * 3959; // miles
+  }
+  function at(li) { return li.dataset.p ? li.dataset.p.split(",").map(Number) : null; }
+  function add(tag, a) { var x = document.createElement(tag); Object.keys(a).forEach(function (k) { x[k] = a[k]; }); document.head.appendChild(x); return x; }
+  function start() {
+    var L = window.L, items = [].slice.call(document.querySelectorAll(".stations li[data-p]"));
+    var map = L.map(box, { scrollWheelZoom: false, preferCanvas: true });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    var pins = L.layerGroup().addTo(map), wait;
+    function card(li) {
+      var d = el("div"), go = li.querySelector(".x a:last-child").cloneNode(true);
+      d.appendChild(el("b", "", li.querySelector("b").textContent));
+      d.appendChild(el("span", "", li.querySelector(".a").textContent));
+      d.appendChild(go);
+      return d;
+    }
+    function draw(fit) {
+      pins.clearLayers();
+      var seen = [], all = [];
+      items.forEach(function (li) {
+        var p = at(li);
+        if (li.classList.contains("miss")) return;
+        all.push(p);
+        if (li.classList.contains("off")) { L.circleMarker(p, { radius: 5, color: "#1C1B19", weight: 1, fillColor: "#FFD23F", fillOpacity: 1 }).bindPopup(function () { return card(li); }).addTo(pins); return; }
+        seen.push(p);
+        L.marker(p, { icon: L.divIcon({ className: "pin", html: li.querySelector(".n").textContent, iconSize: [30, 30] }), title: li.querySelector("b").textContent, alt: li.querySelector("b").textContent, zIndexOffset: 500 }).bindPopup(function () { return card(li); }).addTo(pins);
+      });
+      if (fit && all.length) map.fitBounds(near.me ? seen.concat([near.me]) : all, { padding: [28, 28], maxZoom: 15 });
+      if (near.me) L.circleMarker(near.me, { radius: 8, color: "#fff", weight: 3, fillColor: "#1769C2", fillOpacity: 1 }).bindPopup("You are here").addTo(pins);
+    }
+    draw(true);
+    box.draw = draw;
+    new MutationObserver(function () { clearTimeout(wait); wait = setTimeout(function () { draw(true); }, 120); }).observe(list, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
+  if (box) {
+    var load = function () {
+      load = function () {};
+      add("link", { rel: "stylesheet", href: "/leaflet/leaflet.css" });
+      add("script", { src: "/leaflet/leaflet.js", onload: start, onerror: function () { box.hidden = true; } });
+    };
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: "150px" }).observe(box); else load();
+    if (!navigator.geolocation) near.hidden = true;
+    near.addEventListener("click", function () {
+      near.textContent = "Finding you\u2026";
+      navigator.geolocation.getCurrentPosition(function (g) {
+        near.me = [g.coords.latitude, g.coords.longitude];
+        near.textContent = "Sorted by distance";
+        var lis = [].slice.call(list.children);
+        lis.forEach(function (li) {
+          var p = at(li), old = li.querySelector(".mi");
+          li.km = p ? far(near.me, p) : 1e9;
+          if (old) old.remove();
+          if (p) li.querySelector("div").insertBefore(el("span", "mi", (li.km < 10 ? li.km.toFixed(1) : Math.round(li.km)) + " miles away"), li.querySelector(".x"));
+        });
+        lis.sort(function (a, b) { return a.km - b.km; }).forEach(function (li, i) { list.appendChild(li); li.querySelector(".n").textContent = i + 1; });
+        redraw();
+        if (box.draw) box.draw(true); else load();
+      }, function () { near.textContent = "We couldn't get your location"; }, { timeout: 10000, maximumAge: 300000 });
+    });
   }
 })();
