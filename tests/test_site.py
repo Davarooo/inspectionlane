@@ -11,7 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import build  # noqa: E402
-from places import METROS, verdict  # noqa: E402
+from places import FULL_COUNTY, METROS, verdict  # noqa: E402
 from states import BY, NONE, STATES  # noqa: E402
 
 DIST = build.DIST
@@ -250,3 +250,28 @@ def test_state_pages_do_not_repeat_the_lead(site):
         if s["kind"] != "ended":
             h = site[build.state_url(s["code"])]
             assert h[h.index("<main"):].count(html.escape(s["lead"])) == 1, s["code"]
+
+
+def test_emissions_counties_have_every_station_and_their_rules(site):
+    """The 56 counties of Texas, Georgia and Pennsylvania that test."""
+    seen = 0
+    for st in FULL_COUNTY:
+        for name in BY[st]["counties"]:
+            c = build.counties[st, name]
+            h = site[c["url"]]
+            items = re.findall(r'<li[^>]*><span class="n".*?</li>', h, flags=re.S)
+            assert len(items) == len(c["rows"]), name
+            assert "rules at a glance" in h and f"Counties next to {name} County" in h, name
+            if st == "PA":
+                both = ["<span>Safety and emissions</span>" in i for i in items]
+                assert both == sorted(both, reverse=True) and any(both), name
+            seen += 1
+    assert seen == 56
+
+
+def test_neighbors_are_mutual():
+    for st, found in build.NEIGHBOR_COUNTIES.items():
+        assert set(found) == set(BY[st]["counties"]), "run scripts/import_neighbors.py"
+        for a, near in found.items():
+            assert near and a not in near
+            assert all(a in found[b] for b in near if b in found), a

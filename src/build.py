@@ -11,7 +11,7 @@ from pathlib import Path
 
 import study
 from guides import GUIDES
-from places import BOROUGH, LISTS, METROS, NETWORK, NOUN, TERM, cname, cost, km, load, slug, state_url, verdict
+from places import FULL_COUNTY, BOROUGH, LISTS, METROS, NETWORK, NOUN, TERM, cname, cost, km, load, slug, state_url, verdict
 from states import BY, CHECKED, NONE, NONE_SRC, STATES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,6 +51,7 @@ SITUATIONS = [
 ILLUSTRATION = (ROOT / "src" / "station.svg").read_text(encoding="utf-8").strip()
 
 zips, stations, cities, counties = load()
+NEIGHBOR_COUNTIES = json.loads((ROOT / "data" / "neighbors.json").read_text(encoding="utf-8"))
 BEACON = f"""<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CLOUDFLARE}"}}'></script>\n""" if CLOUDFLARE else ""
 pages = {}  # url -> (html, index?)
 
@@ -204,6 +205,18 @@ def nearby(c, limit=10, maxkm=60):
     return [(d, o) for d, _, o in near if d <= maxkm][:limit]
 
 
+def zip_block(zc, total):
+    """Links that sort the list by distance to each ZIP code. Long ones fold."""
+    def zip_chips(codes):
+        return chips([(f"#zip-{z}", f"{z} ({k})") for z, k in sorted(codes)])
+
+    if len(zc) < 2 or total <= SHOWN:
+        return ""
+    if len(zc) > 12 and total > BIG:
+        return f"{zip_chips(zc.most_common(9))}<details><summary>All {len(zc)} ZIP codes</summary>{zip_chips(zc.items())}</details>"
+    return zip_chips(zc.items())
+
+
 def city_page(c):
     st, name, s = c["st"], c["name"], BY[c["st"]]
     rows, total = c["rows"], len(c["rows"])
@@ -243,12 +256,7 @@ def city_page(c):
         what = "Car Inspection" if st == "DE" else "VEIP Emissions Testing" if st == "MD" else "Emissions Testing"
         title = f"{what} in {name}, {st}: {'Hours and Address' if rows[0]['hours'] else 'Stations and Rules'}"
     desc = f"{intro} Addresses, {'phones, ' if rows[0]['phone'] else ''}fees, exemptions and what to do if you fail in {name}, {s['name']}."
-    def zip_chips(codes):
-        return chips([(f"#zip-{z}", f"{z} ({k})") for z, k in sorted(codes)])
-
-    by_zip = zip_chips(zc.items()) if len(zc) > 1 and total > SHOWN else ""
-    if len(zc) > 12 and total > BIG:
-        by_zip = f"{zip_chips(zc.most_common(9))}<details><summary>All {len(zc)} ZIP codes</summary>{by_zip}</details>"
+    by_zip = zip_block(zc, total)
     zipsec = f"<div><h3>Closest to a ZIP code</h3>{by_zip}</div>" if by_zip else ""
     if near:
         ns = [(o["url"], o["name"]) for _, o in near]
@@ -261,8 +269,68 @@ def city_page(c):
     page(c["url"], title, desc[:300], body, crumbs)
 
 
+# What the official pages say about timing, about testing away from home and about the office that renews the registration.
+TX_STICKER, GA_FAQ, PA_OTHERS = "https://twostepsonesticker.com", "https://cleanairforce.com/frequently-asked-questions", "http://www.drivecleanpa.state.pa.us/info_non.htm"
+PA_VISUAL = {"Blair", "Cambria", "Centre", "Erie", "Lackawanna", "Luzerne", "Lycoming", "Mercer"}
+
+
+def county_facts(st, name, here):
+    """Rows of (question, answer in HTML) for a county that tests emissions."""
+    s = BY[st]
+    if st == "TX":
+        return [("Which vehicles", "Gasoline vehicles 2 to 24 years old registered in the county."), ("Exempt", "Electric and diesel vehicles, motorcycles, and anything newer than 2 or older than 24 years."),
+                ("Cost", e(cost(st, name))), ("When", f"Every year. Pass no earlier than 90 days before your registration expires ({link(TX_STICKER, 'Two Steps, One Sticker')})."),
+                ("What to bring", "Proof of insurance, and payment for the station's part of the fee."), ("If you fail", "One free retest at the same station within 15 days."),
+                ("Where to renew", f"Online, by mail or at the {link(f'https://www.txdmv.gov/tax-assessor-collectors/county-tax-offices/{slug(name).replace("-", "")}', f'{here} tax office')}. Online works once your passing result shows on MyTXCar.org.")]
+    if st == "GA":
+        return [("Which vehicles", "Gasoline cars and light trucks up to 8,500 lbs. To register in 2027: model years 2003 to 2024."), ("Exempt", "The three newest model years, vehicles 25 model years old or older, diesel, battery electric, natural gas, propane, motorcycles and RVs. Also drivers 65 and over, if the car is at least 10 model years old and driven under 5,000 miles a year."),
+                ("Cost", "Up to $25. The station posts its price on its sign."), ("When", "Every year. The state suggests 4 to 6 weeks before your registration is due."),
+                ("Where", f"Any station in the 13 counties. You don't have to test in {e(here)} ({link(GA_FAQ, 'Georgia Clean Air Force')})."), ("If you fail", "One free retest at the same station within 30 days, counting the day of the first test."),
+                ("Where to renew", f"At the {e(here)} tag office. {link('https://dor.georgia.gov/county-tag-offices', 'Official list of tag offices')}.")]
+    test = "A visual check of the emissions parts and a gas cap test. No plug-in test here." if name in PA_VISUAL else "Most cars from 1996 on get the plug-in (OBD) test."
+    return [("Which vehicles", "Safety: yearly. Emissions: gas vehicles from model year 1975 on, up to 9,000 lbs, registered in the county."), ("Which emissions test", test),
+            ("No emissions test for", "Current model year vehicles, vehicles driven less than 5,000 miles a year, diesel and electric."), ("Cost", "Each shop sets its own price, so compare a few before you book."), ("When", "Every year, safety and emissions together."),
+            ("Where", f"Stations in other counties can also test a car registered in {e(here)} ({link(PA_OTHERS, 'Drive Clean Pennsylvania')})."),
+            ("What to bring", "The registration card or the title, and proof of insurance."), ("If you fail", "One free retest at the same station within 30 days, once the repairs are done.")]
+
+
+def full_county_page(c):
+    """A county with an emissions test: every station, the local rules and the counties around it."""
+    st, name, s = c["st"], c["name"], BY[c["st"]]
+    here, both = cname(st, name), "Safety and emissions"
+    total, zc = len(c["rows"]), Counter(r["zip"] for r in c["rows"] if r["zip"])
+    inside = sorted((o for o in cities.values() if o["st"] == st and o["county"] == name), key=lambda o: (-len(o["rows"]), o["name"]))
+    rows = sorted(c["rows"], key=lambda r: (st == "PA" and r["type"] != both, r["city"], r["name"].lower()))
+    k = sum(r["type"] == both for r in rows)
+    if st == "PA":
+        term, head = "Safety and emissions inspection", "Inspection and Emissions"
+        lead = f"{n(k)} of the {plural(total, 'inspection station')} in {here} also test emissions. They come first in the list."
+        short = f"Yes, {here} needs a yearly safety inspection and an emissions test. {n(k)} of {plural(total, 'station')} do both."
+    else:
+        term, head = "Emissions testing", "Emissions Testing"
+        places = {r["city"] for r in rows}
+        lead = f"{plural(total, 'emissions station')} in {here}, " + (f"in {len(places)} cities and towns." if len(places) > 1 else f"all in {places.pop()}.")
+        short = f"Yes, {here} tests emissions every year: {'gas vehicles 2 to 24 years old' if st == 'TX' else 'model years 2003 to 2024 for 2027'}. Up to ${'25' if st == 'GA' else re.search(r'[0-9.]+[0-9]', cost(st, name))[0]}. {plural(total, 'station')}."
+    big = [o for o in inside if o["page"]]
+    towns = f'<section><h2>Cities in {e(here)}</h2><ul class="links">' + "".join(f"<li>{link(o['url'], o['name'])}<span>{plural(len(o['rows']), 'station')}</span></li>" for o in big) + "</ul></section>" if big else ""
+    facts = "".join(f"<dt>{q}</dt><dd>{a}</dd>" for q, a in county_facts(st, name, here))
+    around = NEIGHBOR_COUNTIES[st][name]
+    test, free = [x for x in around if x in s["counties"]], [x for x in around if x not in s["counties"]]
+    free_urls = [(counties[st, x]["url"] if (st, x) in counties and counties[st, x]["page"] else "", x) for x in free]
+    zone = (f"<div><h3>{'Also need emissions' if st == 'PA' else 'Also test'}</h3>{chips([(counties[st, x]['url'], x) for x in test])}</div>" if test else "") + (f"<div><h3>{'Safety only' if st == 'PA' else 'No emissions test'}</h3>{chips(free_urls)}</div>" if free else "")
+    by_zip = zip_block(zc, total)
+    zipsec = f"<section><h2>Closest to a ZIP code</h2>{by_zip}</section>" if by_zip else ""
+    body = (f'<section class="lede"><div><h1>{e(term)} in {e(here)}</h1><p>{e(lead)}</p></div>{answer(st, name, (state_url(st), f"All {s["name"]} rules"))}</section>{alert(st, name)}{ad()}'
+            f'<section><h2>All stations in {e(here)}</h2>{station_list(rows, st, True)}</section>{zipsec}'
+            f'<section><h2>{e(here)} rules at a glance</h2><dl class="facts">{facts}</dl><p class="src">Checked {CHECKED_H}. Sources are on the {link(state_url(st) + "#sources", s["name"] + " page")}. More help: <a href="/failed-emissions-test/">if you fail</a>, <a href="/check-engine-light/">check engine light</a>.</p></section>{towns}'
+            f'<section><h2>Counties next to {e(here)}</h2><p>What counts is the county where the car is registered.</p><div class="two">{zone}</div></section>')
+    page(c["url"], f"{head} in {here}, {st}: {plural(total, 'Station')} (2026)", short, body, [(state_url(st), s["name"]), ("", here)])
+
+
 def county_page(c):
     st, name, s = c["st"], c["name"], BY[c["st"]]
+    if st in FULL_COUNTY and name in s["counties"]:
+        return full_county_page(c)
     here = cname(st, name)
     label = BOROUGH.get(name, here) if st == "NY" else here
     inside = sorted((o for o in cities.values() if o["st"] == st and o["county"] == name), key=lambda o: (-len(o["rows"]), o["name"]))
@@ -271,8 +339,6 @@ def county_page(c):
     term = TERM.get(st, "Emissions testing")
     total = len(c["rows"])
     lead = f"{plural(total, 'station')} in {plural(len(inside), 'place')} across {label}." if len(inside) > 1 else f"{plural(total, 'station')} in {label}."
-    if st == "PA" and name in s["counties"]:
-        lead += f" {n(sum(r['type'] == 'Safety and emissions' for r in c['rows']))} of them also test emissions."
     table = ""
     if big:
         table = f'<section><h2>Cities in {e(label)}</h2><ul class="links">' + "".join(f"<li>{link(o['url'], o['name'])}<span>{plural(len(o['rows']), 'station')}</span></li>" for o in big) + "</ul></section>"
@@ -477,7 +543,7 @@ def text_pages():
          f"""<p class="short">Inspection Lane answers one question well: does this car need a test, and where do I take it?</p>
 <p>The rules are split across dozens of agencies. Some states test every car, some test a few counties, and several have changed their law in the last two years. We read the official pages, write them in plain English and put the stations next to them.</p>
 <h2>What we are not</h2><p>We are an independent site. We are not a government agency, we don't inspect cars, and we don't sell appointments.</p>
-<h2>How it is paid for</h2><p>The site is free to use and is meant to be supported by advertising. Advertisers have no say in the rules or in the order of the stations. It is alphabetical, or by distance when you give a ZIP code or your location.</p>
+<h2>How it is paid for</h2><p>The site is free to use and is meant to be supported by advertising. Advertisers have no say in the rules or in the order of the stations. It is alphabetical, or by distance when you give a ZIP code or your location. In Pennsylvania's emissions counties, the stations that test emissions come first.</p>
 <h2>Found a mistake?</h2><p>Write to {mail}. See also <a href="/methodology/">our sources and method</a>.</p>"""),
         ("/methodology/", "Our sources and method", "Where Inspection Lane gets its rules and station lists, how often they are checked and what is left out.",
          f"""<p class="short">Every rule comes from a page we read and link. If the official page doesn't say it, we don't either.</p>

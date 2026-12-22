@@ -21,6 +21,8 @@
 
 **Facilidad de uso (21 dic 2026):** al escribir un ZIP salen las 5 estaciones más cercanas aptas para ese condado (`suits()`), y las listas se ordenan por cercanía. El buscador entiende apodos, erratas y pueblos sin página propia. En el móvil hay menú en todas las páginas y el mapa no atrapa el dedo hasta tocarlo.
 
+**Condados con emisiones (22 dic 2026):** los 56 de Texas, Georgia y Pensilvania (`FULL_COUNTY`) tienen página con todas sus estaciones, reglas del condado, oficina donde renovar y condados vecinos que prueban o no (`full_county_page()`, `data/neighbors.json`). En Pensilvania salen primero las que hacen emisiones. Falta: ninguna página oficial dice si en Texas vale probar en otro condado, así que no se afirma.
+
 **Listas:** Sin lista: Luisiana (la única es de 2017), Maine y Virginia Occidental. La de Pensilvania es de seguridad; quién hace emisiones sale de las listas por condado de drivecleanpa.state.pa.us, cruzadas por número de estación y ZIP (6.422 de 11.270).
 
 **Paso 1 de la auditoría (21 dic 2026):** emisiones en Pensilvania, tarifas de Texas, años de Georgia para 2027, ZIP del Censo para Texas, Georgia y Vermont (`data/zip_fill.json`), enlaces a todos los ZIP de cada ciudad y campo `bring` ("qué llevar") en 17 estados, con la guía `/what-to-bring/`. Los demás estados no lo dicen en las páginas leídas. Luisiana queda fuera hasta ver las normas de enero de 2027. En enero de 2028 cambian los años de Georgia.
