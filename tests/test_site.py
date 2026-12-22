@@ -1,4 +1,5 @@
 import csv
+import html
 import json
 import re
 import sys
@@ -100,7 +101,7 @@ def test_texas_stations_can_be_found_by_zip(site):
     assert {r["zip"] for r in rows if r["zip"]} <= known
     for c in ("houston", "san-antonio", "dallas", "austin"):
         h = site[f"/texas/{c}/"]
-        assert h.index("Pick your ZIP code") < h.index('id="list"') and h.count('href="#zip-') > 20
+        assert "Closest to a ZIP code" in h and h.count('href="#zip-') > 20
 
 
 def test_map_points_are_inside_the_country_and_match_the_list(site):
@@ -136,7 +137,7 @@ def test_zip_checker_links_exist(site):
     for f in (DIST / "data").glob("zip*.json"):
         for place in json.loads(f.read_text())["p"]:
             assert all(u in site for _, u in place[2])
-    assert all(u.split("#")[0] in site for _, u, _ in json.loads((DIST / "data" / "search.json").read_text()))
+    assert all(u.split("#")[0] in site for _, u, *_ in json.loads((DIST / "data" / "search.json").read_text()))
 
 
 def test_county_names_match_the_census():
@@ -198,3 +199,41 @@ def test_towns_have_one_spelling(site, monkeypatch):
                                ("East Rochester", "Monroe", "East Rochester"), ("Huntington", "Suffolk", "Huntington"), ("St Albans", "Queens", "St. Albans")]:
         assert official(name, county, TOWNS["NY"]) == want
     assert not [u for u in site if re.search(r"-(sta|fls|hts|hgts|spgs|cty|pk|jct|ctr|twp)/$|/(n|s|e|w|no|so)-", u)]
+
+
+def test_closest_stations(site):
+    """The five stations stored for a ZIP code are really the five closest that can do its test."""
+    for z in ("77002", "19103", "80202", "27601", "63101", "10001", "05401"):
+        st, cs, _, lat, lon = build.zips[z]
+        d = json.loads((DIST / "data" / "near" / f"{z[:3]}.json").read_text())
+        mid, got = d["z"][z][:2], [d["s"][i] for i in d["z"][z][2:]]
+        assert mid == [lat, lon]
+        want = sorted(build.km((lat, lon), r["spot"]) for r in build.stations[st] if r["spot"] and build.suits(st, cs[0], r))[:5]
+        want = [x for x in want if x <= build.FAR]
+        assert [round(build.km((lat, lon), r[7:9]), 6) for r in got] == [round(x, 6) for x in want] and want, z
+
+
+def test_closest_stations_only_where_they_help(site):
+    def near(z):
+        f = DIST / "data" / "near" / f"{z[:3]}.json"
+        d = json.loads(f.read_text()) if f.exists() else {"z": {}}
+        return [d["s"][i] for i in d["z"].get(z, [0, 0])[2:]]
+    assert not near("33101")  # Florida has no test
+    assert not near("23220")  # Virginia's list only covers emissions, and Richmond needs safety only
+    assert not near("79901") or near("79901")[0][2] == "El Paso"
+    assert not near("79401")  # Lubbock is outside the Texas testing area
+    assert all(r[5] != "Safety only" for r in near("28202"))  # Charlotte needs emissions
+    assert all(r[5] == "Safety and emissions" for z in ("63101", "19103") for r in near(z))  # so do St. Louis and Philadelphia
+
+
+def test_every_town_can_be_searched(site):
+    got = {x[0]: x[1] for f in (DIST / "data" / "place").glob("*.json") for x in json.loads(f.read_text())}
+    assert all(build.zips[z][0] == name[-2:] for name, z in got.items())
+    assert {"Bellaire, TX", "Miami, FL", "Springfield, IL"} <= set(got)
+
+
+def test_state_pages_do_not_repeat_the_lead(site):
+    for s in build.STATES:
+        if s["kind"] != "ended":
+            h = site[build.state_url(s["code"])]
+            assert h[h.index("<main"):].count(html.escape(s["lead"])) == 1, s["code"]
