@@ -32,6 +32,8 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 - Texas and Pennsylvania answered GitHub in only one of three runs (Dec 21, 2026). When they don't, they keep the last list. If that lasts, read them from another machine: `python scripts/refresh_stations.py RAW CACHE tx pa`, then test, commit and open a pull request.
 - To accept a real big change: run it by hand with the state and "accept".
 - A pull request that touches `scripts/` runs the same thing without saving.
+- `places.tidy()` cleans spacing and stray punctuation in names and addresses when the site is built. The files keep the text of the state, because `coords.json` and `zip_fill.json` use it as a key.
+- `places.price()` is the "Cost" line of the answer box and the ZIP checker. Only Oregon publishes a price per shop: don't estimate the others.
 - The lists in `data/hand` (CO, DC, DE, IL, IN, OH, OR) are typed from a page: check them by hand and update their date in `data/checked.json`.
 - Town names are corrected on import with `data/towns.json` (Census spellings, made by `import_towns.py`): "Prt Jffrsn Sta" and "Port Jeff Sta" are one town. Names without a sure match stay as the state wrote them.
 - A city page appears at 8 stations and stays down to 5. A page that disappears goes to `data/gone.json` and sends people to the page written next to it.
@@ -63,7 +65,7 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 | data/neighbors.json | Counties that touch each emissions county of TX, GA and PA, written by `import_neighbors.py` from https://www2.census.gov/geo/docs/reference/county_adjacency/county_adjacency2025.txt |
 | nm.json | The Google map embedded in https://cabq.gov/airquality/vehicle-emissions-testing |
 | hi.json | https://hidot.hawaii.gov/highways/ PDF of August 2025 |
-| data/hand | DE (four DMV locations), IL (13 Air Team stations, Illinois EPA release of March 2025), CO, IN, OR, OH, DC: links in `LISTS` in `src/places.py` |
+| data/hand | DE (four DMV locations), IL (the 31 sites of the Air Team locator, airteam.app/forms/locator.cfm, December 22, 2026), OR (7 DEQ stations, plus the "Hosts" table of deqtoo.org/Home/ParticipantList with each shop's fee, December 22, 2026; not the dealership, provider or fleet tables), CO, IN, OH, DC: links in `LISTS` in `src/places.py` |
 | zips | Census 2020 ZCTA relationship files and 2024 ZCTA gazetteer |
 
 North Carolina marks each station S, O or E without a legend. "Safety only" for S is our reading: S is 2,205 of the 2,759 stations outside the 19 emissions counties and only a few percent inside them.

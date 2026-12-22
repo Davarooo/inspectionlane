@@ -11,7 +11,7 @@ from pathlib import Path
 
 import study
 from guides import GUIDES
-from places import FULL_COUNTY, BOROUGH, LISTS, METROS, NETWORK, NOUN, TERM, cname, cost, km, load, slug, state_url, verdict
+from places import FULL_COUNTY, BOROUGH, LISTS, METROS, NETWORK, NOUN, PARTNER, TERM, cname, cost, km, load, price, slug, state_url, tidy, verdict
 from states import BY, CHECKED, NONE, NONE_SRC, STATES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -140,13 +140,18 @@ LOCATE = '<button type="button" id="locate" class="near" hidden>Use my location<
 ICON = {"yes": '<path d="M12 20.5l5 5 11-11"/>', "part": '<path d="M20 11v11M20 28v.5"/>', "no": '<path d="M13 13l14 14M27 13L13 27"/>'}
 
 
-def answer(st, county=None, more=None, text=None):
+def fee_line(fee):
+    return f'<p class="fee"><b>Cost</b> {e(fee.rstrip(".") + ".")}</p>' if fee else ""
+
+
+def answer(st, county=None, more=None, text=None, fee=None):
     v, head, said = verdict(st, county)
+    fee = "" if v == "no" else price(st, county or "") if fee is None else fee
     text = said if text is None else text
     src = BY[st]["src"][0] if st in BY else NONE_SRC
     m = f" {link(*more)}" if more else ""
     return (f'<div class="answer {v}"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1C1B19"/><g fill="none" stroke="#FFD23F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">{ICON[v]}</g></svg>'
-            f'<div><b class="v">{e(head)}</b><p>{e(text)}{m}</p><p class="src">From {link(src[1], src[0])} · checked {CHECKED_H}</p></div></div>')
+            f'<div><b class="v">{e(head)}</b><p>{e(text)}{m}</p>{fee_line(fee)}<p class="src">From {link(src[1], src[0])} · checked {CHECKED_H}</p></div></div>')
 
 
 def row(i, r, st, show_city=False):
@@ -174,7 +179,7 @@ def station_list(rows, st, show_city=False):
     chart = f'<div class="mapbox"><div id="map" role="region" aria-label="Map of the stations in this list"></div><p class="src" id="mapnote">Pin numbers match the list.{note}</p></div>' if placed else ""
     button = f'<button type="button" id="more" class="wide">Show {SHOWN} more stations</button>' if len(rows) > SHOWN else ""
     src = LISTS[st]
-    return f'{bar}<div class="{"withmap" if chart else "nomap"}">{chart}<div><ol class="stations" id="list">{lst}</ol>{button}</div></div><p class="src">List from {link(src[1], src[0])}, checked {day(READ[st])}. {e(src[2])} Call ahead: hours and services change.</p>'
+    return f'{bar}<div class="{"withmap" if chart else "nomap"}">{chart}<div><ol class="stations" id="list">{lst}</ol>{button}</div></div><p class="src">List from {link(src[1], src[0])}, checked {day(READ[st])}. {e(src[2])} {"Call ahead: hours and services change." if st in NETWORK or st == "DC" else "The state doesn't publish each shop's price, so ask when you call."}</p>'
 
 
 def know(st, where, county=""):
@@ -224,9 +229,13 @@ def city_page(c):
     near = nearby(c)
     zc = Counter(r["zip"] for r in rows if r["zip"])
     if st in NETWORK:
-        hours = " with official hours" if rows[0]["hours"] else ""
-        intro = f"{plural(total, 'official station')} in {name}{hours}, plus the closest ones around it."
-        others = [r for _, o in near for r in o["rows"]][:5]
+        extra = Counter(r["type"] for r in rows if r["type"] in PARTNER)
+        own = total - extra.total()
+        hours = " with official hours" if not extra and rows[0]["hours"] else ""
+        parts = ([plural(own, "official station") + hours] if own else []) + [plural(k, t.lower() if t == "Partner shop" else t) for t, k in extra.most_common()]
+        intro = f"{' and '.join(filter(None, [', '.join(parts[:-1]), parts[-1]]))} in {name}, plus the closest ones around it."
+        around = [(km(c["pos"], p), r["name"], r) for r in stations[st] if r["city"] != name and (p := r["pos"] or (zips[r["zip"]][3:] if r["zip"] in zips else None))] if c["pos"] else []
+        others = [r for d, _, r in sorted(around, key=lambda x: x[:2])[:5] if d <= 60]
         lst = station_list(rows, st)
         if others:
             lst = lst.replace('<p class="src">', f'<h2 class="gap">Other stations near {e(name)}</h2><ol class="stations">' + "".join(row(total + i + 1, r, st, True) for i, r in enumerate(others)) + '</ol><p class="src">', 1)
@@ -255,6 +264,8 @@ def city_page(c):
     if st in NETWORK:
         what = "Car Inspection" if st == "DE" else "VEIP Emissions Testing" if st == "MD" else "Emissions Testing"
         title = f"{what} in {name}, {st}: {'Hours and Address' if rows[0]['hours'] else 'Stations and Rules'}"
+        if extra:
+            title = f"Emissions Testing in {name}, {st}: {total} Places and What They Cost"
     desc = f"{intro} Addresses, {'phones, ' if rows[0]['phone'] else ''}fees, exemptions and what to do if you fail in {name}, {s['name']}."
     by_zip = zip_block(zc, total)
     zipsec = f"<div><h3>Closest to a ZIP code</h3>{by_zip}</div>" if by_zip else ""
@@ -372,7 +383,7 @@ def metro_page(st, name, yes, part, no):
     find = s["find"]
     h1 = f"Emissions testing in {name}"
     ans = (f'<div class="answer yes"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1C1B19"/><g fill="none" stroke="#FFD23F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">{ICON["yes"]}</g></svg>'
-           f'<div><b class="v">Yes, in {len(yes)} {dict(VA="localities", LA="parishes").get(st, "counties")} around {e(name)}.</b><p>It depends on where the car is registered. {e(s["freq"])}</p><p class="src">From {link(s["src"][0][1], s["src"][0][0])} · checked {CHECKED_H}</p></div></div>')
+           f'<div><b class="v">Yes, in {len(yes)} {dict(VA="localities", LA="parishes").get(st, "counties")} around {e(name)}.</b><p>It depends on where the car is registered. {e(s["freq"])}</p>{fee_line(price(st))}<p class="src">From {link(s["src"][0][1], s["src"][0][0])} · checked {CHECKED_H}</p></div></div>')
     if len(yes) == 1:
         ans = answer(st, yes[0])
     band = (f'<section class="band"><div><h2>Find a station</h2><p>{e(s["name"])} keeps its own live station finder{", handy to confirm a station is still active" if st in stations else ", so we send you straight there"}.</p></div>{link(find[1], find[0], "btn y")}</section>'
@@ -416,7 +427,7 @@ def state_page(s):
              ("new", "Just moved or just bought the car", ul(s["new"])), ("types", "Electric, diesel and classic cars", f"<dl>{types}</dl>" if types else "")]
     secs = [x for x in secs if x[2]]
     where_ = verdict(st)[2].replace(s["lead"], "").strip()
-    short = None if s["kind"] == "ended" else " ".join(x for x in (where_, s["freq"], f"Cost: {s['cost_short'][0].lower() + s['cost_short'][1:]}." if s["cost_short"] else "") if x)  # the lead is right next to it
+    short = None if s["kind"] == "ended" else " ".join(x for x in (where_, s["freq"]) if x)  # the lead is right next to it
     toc = "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in ([("stations", "Stations")] if mine or metros or st == "DC" else []) + [x[:2] for x in secs]) if len(secs) > 2 else ""
     rules = "".join(f'<section id="{i}"><h2>{e(t)}</h2>{b}</section>' for i, t, b in secs)
     st_sec = ""
@@ -426,6 +437,9 @@ def state_page(s):
         items += "".join(f"<li>{link(f'{u}{slug(m[1])}/', m[1])}<span>Counties and rules</span></li>" for m in metros)
         more = f'<details><summary>All {len(top)} cities</summary>{chips([(c["url"], c["name"]) for c in sorted(top, key=lambda c: c["name"])])}</details>' if len(top) > 30 else ""
         st_sec += f'<section id="stations"><h2>{"Stations by city" if mine else "By area"}</h2>{f"<p>{n(total)} stations on the official list.</p>" if mine else ""}<ul class="links">{items}</ul>{more}</section>'
+    small = sorted((r for r in stations.get(st, []) if not cities[st, r["city"]]["page"]), key=lambda r: (r["city"], r["name"])) if st in NETWORK else []
+    if small:
+        st_sec += f"<section><h2>In smaller places</h2>{station_list(small, st, True)}</section>"
     if cty and not {c["name"] for c in cty} <= set(s["counties"]):
         st_sec += f"<section><h2>Stations by county</h2>{chips([(c['url'], cname(st, c['name'])) for c in cty])}</section>"
     if st == "DC":
@@ -433,7 +447,7 @@ def state_page(s):
     if s["find"]:
         st_sec += f'<section class="band"{"" if mine or metros else " id=stations"}><div><h2>Find a station</h2><p>{e(where)} keeps its own live station finder.</p></div>{link(s["find"][1], s["find"][0], "btn y")}</section>'
     srcs = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in s["src"]) + "</ul>"
-    body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>{e(s["lead"])}</p></div>{answer(st, text=short)}</section>{alert(st)}{f"<nav class=toc aria-label=Sections>{toc}</nav>" if toc else ""}{ad()}'
+    body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>{e(s["lead"])}</p></div>{answer(st, text=short, fee="" if s["kind"] == "ended" else s["cost_short"] or price(st))}</section>{alert(st)}{f"<nav class=toc aria-label=Sections>{toc}</nav>" if toc else ""}{ad()}'
             f'{st_sec if mine and total > 100 else ""}<div class="rules">{rules}</div>{"" if mine and total > 100 else st_sec}<section id="sources"><h2>Sources</h2><p>Checked {CHECKED_H}. If a detail isn\'t here, the official pages didn\'t state it.</p>{srcs}</section>')
     desc = f"{s['ans']}. {s['lead']}"
     if s["cost_short"]:
@@ -614,7 +628,14 @@ def near_files(d):
                         kinds[k] = suits(st, cs[0], r)
                     if kinds[k]:
                         best.append((km((lat, lon), r["spot"]), r["name"], id(r), r))
-            best = sorted(best)[:5]
+            if st == "OR":  # DEQ Too shops can't take every car, so one of the five is always a DEQ station
+                best = sorted(best, key=lambda b: b[:3])
+                own = [b for b in best if b[3]["type"] not in PARTNER][:1]
+                best = sorted([b for b in best if b not in own][:5 - len(own)] + own, key=lambda b: b[:3])
+                if not own:
+                    continue
+            else:
+                best = sorted(best)[:5]
             if len(best) == 5 and best[4][0] < ring * 111 / CELL * math.cos(math.radians(lat)):
                 break  # nothing further out can be closer
         ids = []
@@ -685,6 +706,7 @@ def data_files():
         cards = []
         for c in cs:
             v = list(verdict(st, c if st in BY and BY[st]["counties"] else None))
+            v.append("" if v[0] == "no" else price(st, c))
             if v not in [x[1] for x in cards]:
                 cards.append((cname(st, c) if st != "DC" else "Washington, D.C.", v))
         key = json.dumps([st, cs, pl, links])
@@ -702,6 +724,10 @@ def data_files():
                     seen[t] = len(texts)
                     texts.append(t)
                 card[3] = seen[t]
+                if card[4] not in seen:
+                    seen[card[4]] = len(texts)
+                    texts.append(card[4])
+                card[4] = seen[card[4]]
         (d / f"zip{k}.json").write_text(json.dumps({"t": texts, "p": order, "z": zz}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 

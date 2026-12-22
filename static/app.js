@@ -191,6 +191,7 @@
       p[1].forEach(function (c) {
         var box = el("div", "answer " + c[1]), t = el("div");
         box.appendChild(icon(c[1])); t.appendChild(el("b", "v", c[2])); t.appendChild(el("p", "", d.t[c[3]]));
+        if (d.t[c[4]]) { var fee = el("p", "fee", " " + d.t[c[4]]); fee.insertBefore(el("b", "", "Cost"), fee.firstChild); t.appendChild(fee); }
         box.appendChild(t); out.appendChild(box);
       });
       var next = el("div", "next");
