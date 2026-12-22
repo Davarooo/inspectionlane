@@ -218,7 +218,7 @@
       var t = f && !from ? norm(f.value) : "", on = pills.filter(function (p) { return p.getAttribute("aria-pressed") === "true"; })[0], hit = 0;
       rows.forEach(function (r) {
         var ok = (!t || r.text.indexOf(t) >= 0) && (!on || r.type.indexOf(on.dataset.type) >= 0);
-        if (ok) hit++;
+        if (ok) r.li.querySelector(".n").textContent = ++hit; // the first one on screen is always 1, and its pin says the same
         r.li.classList.toggle("off", !ok || hit > shown);
         r.li.classList.toggle("miss", !ok);
       });
@@ -233,7 +233,7 @@
         if (old) old.remove();
         if (to && p) r.li.querySelector("div").insertBefore(el("span", "mi", miles(r.km)), r.li.querySelector(".x"));
       });
-      rows.sort(function (a, b) { return a.km - b.km || a.i - b.i; }).forEach(function (r, i) { list.appendChild(r.li); r.li.querySelector(".n").textContent = i + 1; });
+      rows.sort(function (a, b) { return a.km - b.km || a.i - b.i; }).forEach(function (r) { list.appendChild(r.li); });
       if (near) near.textContent = to && !to.zip ? "Closest to you first" : "Closest to me";
       draw();
       if (box && box.draw) box.draw();
