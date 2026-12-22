@@ -23,7 +23,7 @@ LISTS = {
     "CA": ("California Department of Consumer Affairs", "https://www.dca.ca.gov/consumers/public_info/index.html", "Active Smog Check stations."),
     "NY": ("New York Open Data, DMV facilities", "https://data.ny.gov/d/nhjr-rpi2", "Active public inspection stations."),
     "NJ": ("NJ Open Data, inspection facilities", "https://data.nj.gov/d/t6tk-mr48", "State stations and licensed private garages."),
-    "TX": ("Texas DPS station locator", "https://www.dps.texas.gov/apps/rsd/vi/VIactiveStationLocator/default.aspx", "Active stations in the 18 emissions counties."),
+    "TX": ("Texas DPS station locator", "https://www.dps.texas.gov/apps/rsd/vi/VIactiveStationLocator/default.aspx", "Active stations in the 18 emissions counties. The state gives no ZIP codes: we add them from Census Bureau street files where the address matches."),
     "UT": ("Salt Lake County Health Department", "https://www.saltlakecounty.gov/health/air-quality/vehicle/", "Salt Lake County stations only."),
     "MD": ("Maryland Open Data, VEIP locations", "https://opendata.maryland.gov/d/7wvg-ezcw", "All VEIP stations."),
     "AZ": ("Arizona Department of Environmental Quality", "https://azdeq.gov/node/231", "State emissions stations in the Phoenix and Tucson areas."),
@@ -31,15 +31,15 @@ LISTS = {
     "IN": ("Indiana BMV, Clean Air Car Check", "https://www.in.gov/bmv/branch-locations-and-hours/bmv-branch-map/clean-air-car-check-stations/", "All Clean Air Car Check stations."),
     "OR": ("Oregon DEQ, locations and hours", "https://www.oregon.gov/deq/vehicle-inspection/pages/locations-and-hours.aspx", "DEQ stations."),
     "OH": ("Ohio EPA, E-Check annual report 2023 (archived copy)", "https://web.archive.org/web/2025/https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/2023-Annual-Report.pdf", "Full-service stations as listed in the 2023 report. Confirm on ohioecheck.org before you drive."),
-    "GA": ("Georgia's Clean Air Force", "https://cleanairforce.com/motorists/before-you-test/testing-locations", "Active emissions stations."),
+    "GA": ("Georgia's Clean Air Force", "https://cleanairforce.com/motorists/before-you-test/testing-locations", "Active emissions stations. ZIP codes come from Census Bureau street files."),
     "VA": ("Virginia's emissions station finder", "https://testing.virginiavip.org/FindATestCenter", "Emissions stations in Northern Virginia. Safety-only shops aren't on this list."),
     "NV": ("Nevada DMV station search", "https://dmvapp.nv.gov/DMV/OBL/Business_Reports/Pages/BusinessLicenses.aspx?LT=EPES", "Licensed emission stations."),
     "NC": ("NCDMV inspection station search", "https://www.ncdot.gov/dmv/title-registration/emissions-safety/pages/inspection-stations.aspx", "Licensed inspection stations statewide."),
     "IL": ("Illinois EPA, station announcement", "https://ltgov.illinois.gov/news/press-release.31043.html", "The Air Team's 13 main stations, as announced in March 2025. Smaller partner shops and kiosks are on its own locator."),
-    "PA": ("PennDOT, safety station list by county", "https://docs.penndot.pa.gov/Public/DVSPubsForms/New%20Safety%20Station.pdf", "Licensed safety inspection stations that take cars and light trucks. The list doesn't say which ones also test emissions, so ask when you call."),
+    "PA": ("PennDOT, safety station list by county", "https://docs.penndot.pa.gov/Public/DVSPubsForms/New%20Safety%20Station.pdf", "Licensed safety inspection stations that take cars and light trucks. The ones marked \u201cSafety and emissions\u201d are also on the state's list of emissions stations, at drivecleanpa.state.pa.us."),
     "MO": ("Missouri State Highway Patrol station search", "https://apps.mshp.dps.mo.gov/HP81Web/stationLocations.jsp", "Authorized safety inspection stations that take cars. The ones marked \u201cSafety and emissions\u201d do both."),
     "MA": ("Massachusetts Vehicle Check station locator", "https://www.mavehiclecheck.com/apps/station-locator", "Class A, B and D stations, the ones that inspect ordinary cars."),
-    "VT": ("Vermont AVIP station locator", "https://www.vt-avip.com/VTPublicWeb/stationLocator", "Inspection stations that take cars and trucks."),
+    "VT": ("Vermont AVIP station locator", "https://www.vt-avip.com/VTPublicWeb/stationLocator", "Inspection stations that take cars and trucks. ZIP codes come from Census Bureau street files."),
     "RI": ("Rhode Island Vehicle Inspection Program", "https://www.riinspection.org/Pages/InspectionStations.aspx", "Authorized inspection stations."),
     "HI": ("Hawaii DOT, active station listing", "https://hidot.hawaii.gov/highways/files/2025/08/Cars-and-Trucks-Active-Station-Listing.pdf", "Cars and trucks list of August 2025. It includes some rental and fleet shops, so call first."),
     "CT": ("Connecticut Emissions Program, test centers", "https://ctemissions.com/FindATestCenter", "All test centers."),
@@ -115,11 +115,8 @@ def verdict(st, county=None):
 def cost(st, county=""):
     s = BY[st]
     if st == "TX" and county:
-        if county == "El Paso":
-            return "Up to $11.50 for the test, plus a $7.50 state fee when you register."
-        if county in ("Travis", "Williamson"):
-            return "The station posts its price. Add a $7.50 state fee when you register."
-        return "Up to $18.50 for the plug-in (OBD) test, plus a $7.50 state fee when you register."
+        most = "11.50" if county in ("El Paso", "Travis", "Williamson") else "18.50"
+        return f"Up to ${most} at the station. When you register, the state adds $2.75 for emissions and $7.50 that every car pays."
     if st == "NY" and county:
         metro = county in ("Bronx", "Kings", "New York", "Queens", "Richmond", "Nassau", "Suffolk", "Westchester", "Rockland")
         return "$37 at most for a 1996 or newer car: $10 safety plus $27 emissions." if metro else "$21 at most for a 1996 or newer car: $10 safety plus $11 emissions."
@@ -143,7 +140,8 @@ def county_worth(st, rows, cities):
     return len(rows) >= MIN_COUNTY and (len(big) != 1 or small >= MIN_COUNTY)
 
 
-def load():
+def load(fill=True):
+    """`fill` adds the ZIP codes of data/zip_fill.json to the stations whose list gives none."""
     zips = json.loads((ROOT / "data" / "zips.json").read_text(encoding="utf-8"))
     by_place = defaultdict(list)
     for z, (st, _, pl, lat, lon) in zips.items():
@@ -152,9 +150,12 @@ def load():
     published = json.loads((ROOT / "data" / "lastmod.json").read_text(encoding="utf-8"))
     stations = {f.stem.upper(): list(csv.DictReader(open(f, encoding="utf-8"))) for f in sorted((ROOT / "data" / "stations").glob("*.csv"))}
     coords = json.loads((ROOT / "data" / "coords.json").read_text(encoding="utf-8"))
+    extra = json.loads((ROOT / "data" / "zip_fill.json").read_text(encoding="utf-8")) if fill else {}
     for st, rows in stations.items():
         for r in rows:
-            r["pos"] = coords.get(st, {}).get(f"{r['address']}|{r['city']}|{r['zip']}")
+            k = f"{r['address']}|{r['city']}|{r['zip']}"
+            r["pos"] = coords.get(st, {}).get(k)
+            r["zip"] = r["zip"] or extra.get(st, {}).get(k, "")
     cities, counties = {}, {}
     for st, rows in stations.items():
         groups, cgroups = defaultdict(list), defaultdict(list)

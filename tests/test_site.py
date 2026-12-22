@@ -30,7 +30,7 @@ def test_every_state_has_a_page(site):
 def test_every_rule_has_an_official_source():
     for s in STATES:
         assert s["src"] and s["lead"] and s["ans"], s["code"]
-        assert all(u.startswith("https://") for _, u in s["src"])
+        assert all(u.startswith(("https://", "http://www.drivecleanpa.state.pa.us/")) for _, u in s["src"])  # that one has no https
 
 
 def test_internal_links_and_anchors_work(site):
@@ -83,6 +83,24 @@ def test_lists_cover_the_whole_state_program():
     assert n["PA"] > 10000 and n["MO"] > 2500 and n["MA"] > 1000 and n["VT"] > 700 and n["HI"] > 500 and n["RI"] > 330 and n["CT"] > 150 and n["WI"] > 150 and n["NM"] > 70 and n["DE"] == 4
     assert {r["county"] for r in build.stations["GA"]} >= set(BY["GA"]["counties"])
     assert {r["county"] for r in build.stations["TX"]} == set(BY["TX"]["counties"])
+
+
+def test_pennsylvania_says_who_tests_emissions(site):
+    rows = build.stations["PA"]
+    for c in BY["PA"]["counties"]:
+        mine = [r["type"] == "Safety and emissions" for r in rows if r["county"] == c]
+        assert .5 < sum(mine) / len(mine) < .97, c
+    assert "also test emissions" in site["/pennsylvania/pittsburgh/"] and 'data-type="Safety and emissions"' in site["/pennsylvania/pittsburgh/"]
+
+
+def test_texas_stations_can_be_found_by_zip(site):
+    rows = build.stations["TX"]
+    assert sum(bool(r["zip"]) for r in rows) / len(rows) > .7
+    known = {z for z, v in build.zips.items() if v[0] == "TX"}
+    assert {r["zip"] for r in rows if r["zip"]} <= known
+    for c in ("houston", "san-antonio", "dallas", "austin"):
+        h = site[f"/texas/{c}/"]
+        assert h.index("Pick your ZIP code") < h.index('id="list"') and h.count('href="#zip-') > 20
 
 
 def test_map_points_are_inside_the_country_and_match_the_list(site):
