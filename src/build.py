@@ -2,6 +2,7 @@
 import hashlib
 import html
 import json
+import math
 import re
 import shutil
 from collections import Counter, defaultdict
@@ -79,11 +80,14 @@ def ul(items, cls=""):
     return f'<ul{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>' + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>" if items else ""
 
 
+SEARCH = '<span class="long">Search</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 20.5l-5-5M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg>'
+
+
 def search(big=False):
     label = "Where's your car registered?" if big else "City, county or ZIP"
     return (f'<form class="search{" big" if big else ""}" action="/do-i-need-an-emissions-test/" role="search"><label for="q">{label}</label>'
             f'<input id="q" name="q" autocomplete="off" placeholder="{"ZIP code, city or county" if big else label}" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">'
-            f'<button>{"Show me" if big else "Search"}</button><ul id="sug" role="listbox" aria-label="Suggestions" hidden></ul></form>')
+            f'<button>{"Show me" if big else SEARCH}</button><ul id="sug" role="listbox" aria-label="Suggestions" hidden></ul></form>')
 
 
 def page(url, title, desc, body, crumbs=(), hero="", index=True):
@@ -117,8 +121,8 @@ def page(url, title, desc, body, crumbs=(), hero="", index=True):
 <a class="skip" href="#main">Skip to content</a>
 """
     brand = f'<a class="brand" href="/">{LOGO}{NAME}</a>'
-    menu = ('<nav class="menu" aria-label="Main"><a href="/do-i-need-an-emissions-test/">Do I need a test?</a><a href="/states/">Rules by state</a><a href="/guides/">Help</a><a class="btn" href="/for-stations/">For stations</a></nav>')
-    header = f'<header class="top{" home" if hero else ""}"><div class="bar">{brand}{"" if hero else search()}{menu}</div>{hero}</header>'
+    menu = ('<nav class="menu" id="menu" aria-label="Main"><a href="/do-i-need-an-emissions-test/">Do I need a test?</a><a href="/states/">Rules by state</a><a href="/guides/">Help</a><a class="btn" href="/for-stations/">For stations</a></nav>')
+    header = f'<header class="top{" home" if hero else ""}"><div class="bar">{brand}{"" if hero else search() + BURGER}{menu}</div>{hero}</header>'
     foot = f"""<footer><div class="wrap"><b>{NAME}</b><span>Independent guide. Not a government site.</span><a href="/states/">Rules by state</a><a href="/guides/">Help</a><a href="/methodology/">Our sources</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/for-stations/">For stations</a></div></footer>
 {BEACON}</body>
 </html>
@@ -126,11 +130,16 @@ def page(url, title, desc, body, crumbs=(), hero="", index=True):
     pages[url] = (head + header + f'<main id="main" class="wrap">{nav}{body}</main>' + foot, index)
 
 
+BURGER = '<button type="button" id="burger" class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>'
+LOCATE = '<button type="button" id="locate" class="near" hidden>Use my location</button>'
+
+
 ICON = {"yes": '<path d="M12 20.5l5 5 11-11"/>', "part": '<path d="M20 11v11M20 28v.5"/>', "no": '<path d="M13 13l14 14M27 13L13 27"/>'}
 
 
-def answer(st, county=None, more=None):
-    v, head, text = verdict(st, county)
+def answer(st, county=None, more=None, text=None):
+    v, head, said = verdict(st, county)
+    text = said if text is None else text
     src = BY[st]["src"][0] if st in BY else NONE_SRC
     m = f" {link(*more)}" if more else ""
     return (f'<div class="answer {v}"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1C1B19"/><g fill="none" stroke="#FFD23F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">{ICON[v]}</g></svg>'
@@ -144,23 +153,25 @@ def row(i, r, st, show_city=False):
     bits = [f'<a href="tel:+1{re.sub(r"[^0-9]", "", r["phone"])}">{e(r["phone"])}</a>' if r["phone"] else "", f"<span>{e(r['type'])}</span>" if r["type"] else "",
             f'<a href="https://www.google.com/maps/search/?api=1&amp;query={e(q)}" rel="noopener nofollow">Directions<span class="sr"> to {e(r["name"])}</span></a>']
     hours = f'<span class="h">{e(r["hours"])}</span>' if r["hours"] else ""
-    at = f' data-p="{r["pos"][0]},{r["pos"][1]}"' if r["pos"] else ""
+    mid = zips[r["zip"]][3:] if not r["pos"] and r["zip"] in zips else None  # no exact spot: good enough to sort by, not to show
+    at = f' data-p="{r["pos"][0]},{r["pos"][1]}"' if r["pos"] else f' data-z="{mid[0]},{mid[1]}"' if mid else ""
     return f'<li{at}><span class="n" aria-hidden="true">{i}</span><div><b>{e(r["name"])}</b><span class="a">{e(where.strip())}</span>{hours}<span class="x">{"".join(b for b in bits if b)}</span></div></li>'
 
 
 def station_list(rows, st, show_city=False):
     types = Counter(t for r in rows if r["type"] for t in r["type"].split(", "))
-    pills = ""
-    if len(rows) > SHOWN:
-        chips = "".join(f'<button type="button" class="pill" data-type="{e(t)}" aria-pressed="false">{e(t)} <span>{n(c)}</span></button>' for t, c in types.most_common(3) if c < len(rows))
-        pills = f'<div class="filters"><label class="sr" for="f">Filter this list</label><input id="f" type="search" placeholder="Filter by {"ZIP, street or name" if any(r["zip"] for r in rows) else "street or name"}">{chips}<span id="count" role="status"></span></div>'
-    lst = "".join(row(i + 1, r, st, show_city) for i, r in enumerate(rows))
     placed = sum(bool(r["pos"]) for r in rows)
-    note = "" if placed == len(rows) else f" {n(placed)} of {n(len(rows))} stations are on the map. We couldn't place the rest exactly, so go by the address."
-    chart = f'<div class="mapbox"><div id="map" role="region" aria-label="Map of the stations in this list"></div><button type="button" id="near" class="near">Sort by distance from me</button><p class="src" id="mapnote">Pin numbers match the list.{note}</p></div>' if placed else ""
+    long = len(rows) > SHOWN
+    pills = "".join(f'<button type="button" class="pill" data-type="{e(t)}" aria-pressed="false">{e(t)} <span>{n(c)}</span></button>' for t, c in types.most_common(3) if c < len(rows)) if long else ""
+    box = '<label class="sr" for="f">Your ZIP code, or a street or station name</label><input id="f" type="search" placeholder="ZIP, street or name">' if long else ""
+    near = '<button type="button" id="near" class="near">Closest to me</button>' if placed and len(rows) > 1 else ""
+    bar = f'<div class="filters">{box}{near}{pills}<span id="count" role="status"></span></div>' if box or near else ""
+    lst = "".join(row(i + 1, r, st, show_city) for i, r in enumerate(rows))
+    note = "" if placed == len(rows) else f" {n(placed)} of {n(len(rows))} stations are on the map. We couldn't place the rest exactly: go by the address."
+    chart = f'<div class="mapbox"><div id="map" role="region" aria-label="Map of the stations in this list"></div><p class="src" id="mapnote">Pin numbers match the list.{note}</p></div>' if placed else ""
     button = f'<button type="button" id="more" class="wide">Show {SHOWN} more stations</button>' if len(rows) > SHOWN else ""
     src = LISTS[st]
-    return f'{pills}<div class="{"withmap" if chart else "nomap"}">{chart}<div><ol class="stations" id="list">{lst}</ol>{button}</div></div><p class="src">List from {link(src[1], src[0])}, checked {day(READ[st])}. {e(src[2])} Call ahead: hours and services change.</p>'
+    return f'{bar}<div class="{"withmap" if chart else "nomap"}">{chart}<div><ol class="stations" id="list">{lst}</ol>{button}</div></div><p class="src">List from {link(src[1], src[0])}, checked {day(READ[st])}. {e(src[2])} Call ahead: hours and services change.</p>'
 
 
 def know(st, where, county=""):
@@ -230,7 +241,7 @@ def city_page(c):
         what = "Car Inspection" if st == "DE" else "VEIP Emissions Testing" if st == "MD" else "Emissions Testing"
         title = f"{what} in {name}, {st}: {'Hours and Address' if rows[0]['hours'] else 'Stations and Rules'}"
     desc = f"{intro} Addresses, {'phones, ' if rows[0]['phone'] else ''}fees, exemptions and what to do if you fail in {name}, {s['name']}."
-    zipsec = f'<div><h3>Search by ZIP</h3>{chips([(f"#zip-{z}", z) for z, _ in sorted(zc.most_common(24))])}</div>' if len(zc) > 1 and total > SHOWN else ""
+    zipsec = f'<div><h3>Closest to a ZIP code</h3>{chips([(f"#zip-{z}", z) for z, _ in sorted(zc.most_common(24))])}</div>' if len(zc) > 1 and total > SHOWN else ""
     if near:
         ns = [(o["url"], o["name"]) for _, o in near]
     else:
@@ -282,15 +293,17 @@ def metro_page(st, name, yes, part, no):
     towns = sorted((c for c in cities.values() if c["st"] == st and c["page"] and c["county"] in [*yes, *part]), key=lambda c: (-len(c["rows"]), c["name"]))
     if towns:
         table = '<section><h2>Stations by city</h2><ul class="links">' + "".join(f"<li>{link(c['url'], c['name'])}<span>{plural(len(c['rows']), 'station')}</span></li>" for c in towns) + "</ul></section>" + table
-    find = s["find"] or s["src"][0]
+    find = s["find"]
     h1 = f"Emissions testing in {name}"
     ans = (f'<div class="answer yes"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1C1B19"/><g fill="none" stroke="#FFD23F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">{ICON["yes"]}</g></svg>'
            f'<div><b class="v">Yes, in {len(yes)} {dict(VA="localities", LA="parishes").get(st, "counties")} around {e(name)}.</b><p>It depends on where the car is registered. {e(s["freq"])}</p><p class="src">From {link(s["src"][0][1], s["src"][0][0])} · checked {CHECKED_H}</p></div></div>')
     if len(yes) == 1:
         ans = answer(st, yes[0])
+    band = (f'<section class="band"><div><h2>Find a station</h2><p>{e(s["name"])} keeps its own live station finder{", handy to confirm a station is still active" if st in stations else ", so we send you straight there"}.</p></div>{link(find[1], find[0], "btn y")}</section>'
+            if find else f'<section><h2>Find a station</h2><p>We haven\'t found an official list of stations for {e(s["name"])}. Call a local inspection shop and ask if it does the emissions test before you go.</p></section>')
     body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>Which counties need the test, what it costs and where to book it.</p></div>{ans}</section>{alert(st)}{ad()}'
             f'{table}'
-            f'<section class="band"><div><h2>Find a station</h2><p>{e(s["name"])} keeps its own live station finder{", handy to confirm a station is still active" if st in stations else ", so we send you straight there"}.</p></div>{link(find[1], find[0], "btn y")}</section>{know(st, name, yes[0] if len(yes) == 1 else "")}')
+            f'{band}{know(st, name, yes[0] if len(yes) == 1 else "")}')
     page(f"{state_url(st)}{slug(name)}/", f"Emissions Testing in {name}: Counties, Cost, Rules (2026)", f"Which counties around {name} need an emissions test, what it costs, who is exempt and the official {s['name']} station finder.", body,
          [(state_url(st), s["name"]), ("", name)])
 
@@ -326,7 +339,9 @@ def state_page(s):
              ("cost", "What it costs", ul(s["cost"])), ("fail", "If you fail", ul(s["fail"]) + ('<p><a href="/failed-emissions-test/">What to do after a failed test, step by step</a></p>' if s["fail"] else "")),
              ("new", "Just moved or just bought the car", ul(s["new"])), ("types", "Electric, diesel and classic cars", f"<dl>{types}</dl>" if types else "")]
     secs = [x for x in secs if x[2]]
-    toc = "".join(f'<a href="#{i}">{e(t)}</a>' for i, t, _ in secs) if len(secs) > 2 else ""
+    where_ = verdict(st)[2].replace(s["lead"], "").strip()
+    short = None if s["kind"] == "ended" else " ".join(x for x in (where_, s["freq"], f"Cost: {s['cost_short'][0].lower() + s['cost_short'][1:]}." if s["cost_short"] else "") if x)  # the lead is right next to it
+    toc = "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in ([("stations", "Stations")] if mine or metros or st == "DC" else []) + [x[:2] for x in secs]) if len(secs) > 2 else ""
     rules = "".join(f'<section id="{i}"><h2>{e(t)}</h2>{b}</section>' for i, t, b in secs)
     st_sec = ""
     if mine or metros:
@@ -340,9 +355,9 @@ def state_page(s):
     if st == "DC":
         st_sec += f'<section id="stations"><h2>Inspection station and kiosks</h2>{station_list(stations["DC"], "DC")}</section>'
     if s["find"]:
-        st_sec += f'<section class="band"><div><h2>Find a station</h2><p>{e(where)} keeps its own live station finder.</p></div>{link(s["find"][1], s["find"][0], "btn y")}</section>'
+        st_sec += f'<section class="band"{"" if mine or metros else " id=stations"}><div><h2>Find a station</h2><p>{e(where)} keeps its own live station finder.</p></div>{link(s["find"][1], s["find"][0], "btn y")}</section>'
     srcs = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in s["src"]) + "</ul>"
-    body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>{e(s["lead"])}</p></div>{answer(st)}</section>{alert(st)}{f"<nav class=toc aria-label=Sections>{toc}</nav>" if toc else ""}{ad()}'
+    body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>{e(s["lead"])}</p></div>{answer(st, text=short)}</section>{alert(st)}{f"<nav class=toc aria-label=Sections>{toc}</nav>" if toc else ""}{ad()}'
             f'{st_sec if mine and total > 100 else ""}<div class="rules">{rules}</div>{"" if mine and total > 100 else st_sec}<section id="sources"><h2>Sources</h2><p>Checked {CHECKED_H}. If a detail isn\'t here, the official pages didn\'t state it.</p>{srcs}</section>')
     desc = f"{s['ans']}. {s['lead']}"
     if s["cost_short"]:
@@ -380,7 +395,7 @@ NSTATES = len(ACTIVE) - 1  # D.C. is counted apart
 
 def home():
     hero = (f'<div class="hero"><div><h1>Get your car tested, without the guesswork.</h1><p>Find out if your county requires a test, what it costs, and which stations are near you.</p>{search(True)}'
-            f'<p class="hint">Works with any U.S. ZIP code.</p></div><figure>{ILLUSTRATION}</figure></div>')
+            f'<div class="hint">{LOCATE}<span id="where" role="status">Works with any U.S. ZIP code.</span></div></div><figure>{ILLUSTRATION}</figure></div>')
     sits = "".join(f'<a href="{u}"><i class="{c}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg></i><span><b>{e(t)}</b>{e(d)}</span></a>' for t, d, c, p, u in SITUATIONS)
     pop = ""
     for st, name in POPULAR:
@@ -424,7 +439,7 @@ def guide_pages():
     page("/guides/", "Emissions Test and Car Inspection Help", "Short, sourced answers about emissions tests: cost, failing, exemptions, moving, check engine lights, electric, diesel and classic cars.",
          f'<h1>Help</h1><p class="short">Short answers, with the official rule for each state.</p><div class="cards"><a href="/do-i-need-an-emissions-test/"><b>Do I need a test?</b><span>Type your ZIP code and see.</span></a>{cards}</div>', [("", "Help")])
     page("/do-i-need-an-emissions-test/", "Do I Need an Emissions Test? Check by ZIP Code", f"Type your ZIP code to see if your county requires an emissions test or car inspection. Covers all 50 states and D.C.",
-         f'<section class="lede"><div><h1>Do I need an emissions test?</h1><p>Type the ZIP code where your car is registered. That address usually decides it.</p></div></section><div id="result" role="status"></div>'
+         f'<section class="lede"><div><h1>Do I need an emissions test?</h1><p>Type the ZIP code where your car is registered. That address usually decides it.</p><div class="hint">{LOCATE}<span id="where" role="status"></span></div></div></section><div id="result" role="status"></div>'
          f'<noscript><p>The ZIP checker needs JavaScript. <a href="/states/">Pick your state instead</a>.</p></noscript><section><h2>Or pick your state</h2>{tiles()}</section>'
          f'<section><h2>What usually decides it</h2><ul><li><b>Where the car is registered.</b> Many states test only around their big cities.</li><li><b>Its model year.</b> The newest cars and the oldest ones are often <a href="/emissions-exemptions/">exempt</a>.</li>'
          f'<li><b>What it runs on.</b> <a href="/electric-cars/">Electric cars</a> skip the emissions test, and <a href="/diesel-cars/">diesels</a> depend on the state.</li></ul><p class="src">ZIP to county matching uses U.S. Census Bureau 2020 ZIP code areas. A ZIP can cross county lines; when it does, we show each county.</p></section>', [("", "Do I need a test?")])
@@ -452,7 +467,7 @@ def text_pages():
          f"""<p class="short">Inspection Lane answers one question well: does this car need a test, and where do I take it?</p>
 <p>The rules are split across dozens of agencies. Some states test every car, some test a few counties, and several have changed their law in the last two years. We read the official pages, write them in plain English and put the stations next to them.</p>
 <h2>What we are not</h2><p>We are an independent site. We are not a government agency, we don't inspect cars, and we don't sell appointments.</p>
-<h2>How it is paid for</h2><p>The site is free to use and is meant to be supported by advertising. Advertisers have no say in the rules or in the order of the stations, which is alphabetical.</p>
+<h2>How it is paid for</h2><p>The site is free to use and is meant to be supported by advertising. Advertisers have no say in the rules or in the order of the stations. It is alphabetical, or by distance when you give a ZIP code or your location.</p>
 <h2>Found a mistake?</h2><p>Write to {mail}. See also <a href="/methodology/">our sources and method</a>.</p>"""),
         ("/methodology/", "Our sources and method", "Where Inspection Lane gets its rules and station lists, how often they are checked and what is left out.",
          f"""<p class="short">Every rule comes from a page we read and link. If the official page doesn't say it, we don't either.</p>
@@ -470,14 +485,85 @@ def text_pages():
 <h2>Closed or not on the list?</h2><p>We show stations with an active license on the official list. If yours is new, tell us and we'll look for it in the next update.</p>"""),
         ("/privacy/", "Privacy", "What Inspection Lane does and doesn't collect.",
          f"""<p class="short">There are no accounts, and we don't ask for your name or email.</p>
-<h2>What you type</h2><p>ZIP codes and cities are looked up inside your browser. They are not sent to us.</p>
+<h2>What you type</h2><p>ZIP codes and cities are looked up inside your browser. They are not sent to us: your browser downloads the file for that part of the country and does the rest.</p>
 <h2>Hosting</h2><p>The site is hosted on GitHub Pages, which may log technical data such as IP addresses for security.</p>{COUNTING}
 <h2>Advertising</h2><p>We load Google AdSense. Google and its partners may use cookies to show and measure ads, including ads based on your visits to this and other sites. You can turn off personalized ads in <a href="https://adssettings.google.com/" rel="noopener">Google's Ads Settings</a> or at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>. More on <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses this data</a>.</p>
-<h2>Links</h2><p>Directions open Google Maps, which has its own privacy policy.</p><h2>Maps and your location</h2><p>Station maps load their images from OpenStreetMap when the map comes into view, so its servers see your IP address (<a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">their privacy policy</a>). “Sort by distance from me” asks your browser for your location. It's used on your device and never sent to us.</p><h2>Questions</h2><p>{mail}. Last updated {CHECKED_H}.</p>"""),
+<h2>Links</h2><p>Directions open Google Maps, which has its own privacy policy.</p><h2>Maps and your location</h2><p>Station maps load their images from OpenStreetMap when the map comes into view, so its servers see your IP address (<a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">their privacy policy</a>). “Use my location” and “Closest to me” ask your browser for your location. It's used on your device and never sent to us.</p><h2>Questions</h2><p>{mail}. Last updated {CHECKED_H}.</p>"""),
     ]
     for u, h, d, b in T:
         page(u, h, d, f'<article class="guide"><h1>{e(h)}</h1>{b}</article>', [("", h)])
     page("/404.html", "Page not found", "This page doesn't exist.", '<article class="guide"><h1>That page isn\'t here.</h1><p class="short">Try the search above, or <a href="/states/">pick your state</a>.</p></article>', index=False)
+
+
+ALIAS = {"NYC": "New York, NY", "Manhattan": "New York, NY", "LA": "Los Angeles, CA", "Philly": "Philadelphia, PA", "Vegas": "Las Vegas, NV", "SLC": "Salt Lake City, UT", "ATL": "Atlanta, GA", "STL": "St. Louis, MO", "Washington DC": "Washington, D.C.",
+         "San Fran": "San Francisco, CA", "Queens": "Queens County, NY"}
+CELL, FAR = 4, 80  # quarter-degree squares, and how many km away a station is still worth showing
+
+
+def suits(st, county, r):
+    """Can this station give a car from this county the test it needs?"""
+    s = BY[st]
+    if (st == "VA" and county not in s["counties"]) or (st == "UT" and county != "Salt Lake"):
+        return False  # those lists only cover part of the state
+    if verdict(st, county if s["counties"] else None)[0] == "no":
+        return False
+    if county in s["counties"]:
+        return r["type"] != "Safety only" if st == "NC" else r["type"] == "Safety and emissions" if st == "MO" else True
+    return True
+
+
+def near_files(d):
+    """data/near/770.json: the middle of each ZIP code that starts with 770 and the five stations closest to it."""
+    grid = defaultdict(list)
+    for st, rows in stations.items():
+        for r in rows:
+            # Where the state runs a handful of stations, leaving one out would mislead: use the middle of its ZIP code.
+            r["spot"] = r["pos"] or (zips[r["zip"]][3:] if st in NETWORK and r["zip"] in zips else None)
+            if r["spot"]:
+                grid[st, int(r["spot"][0] * CELL), int(r["spot"][1] * CELL)].append(r)
+    shards = defaultdict(lambda: ({}, [], {}))
+    kinds = {}
+    for z, (st, cs, _, lat, lon) in zips.items():
+        if st not in stations:
+            continue
+        zz, rows, seen = shards[z[:3]]
+        y, x, best = int(lat * CELL), int(lon * CELL), []
+        for ring in range(6):
+            cells = [(y + i, x + j) for i in range(-ring, ring + 1) for j in range(-ring, ring + 1) if max(abs(i), abs(j)) == ring]
+            for c in cells:
+                for r in grid.get((st, *c), ()):
+                    k = st, cs[0], r["type"]
+                    if k not in kinds:
+                        kinds[k] = suits(st, cs[0], r)
+                    if kinds[k]:
+                        best.append((km((lat, lon), r["spot"]), r["name"], id(r), r))
+            best = sorted(best)[:5]
+            if len(best) == 5 and best[4][0] < ring * 111 / CELL * math.cos(math.radians(lat)):
+                break  # nothing further out can be closer
+        ids = []
+        for dist, _, i, r in best:
+            if dist > FAR:
+                break
+            if i not in seen:
+                seen[i] = len(rows)
+                rows.append([r["name"], r["address"], r["city"], r["zip"], r["phone"], r["type"], r["hours"], *r["spot"], *([] if r["pos"] else [1])])
+            ids.append(seen[i])
+        zz[z] = [lat, lon, *ids]
+    (d / "near").mkdir()
+    for k, (zz, rows, _) in shards.items():
+        (d / "near" / f"{k}.json").write_text(json.dumps({"z": zz, "s": rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def place_files(d):
+    """data/place/h.json: every town in the country that starts with h, with one of its ZIP codes, the biggest towns first. For towns without a page of their own."""
+    by = defaultdict(dict)
+    for z, (st, _, pl, _, _) in sorted(zips.items()):
+        if pl:
+            by[re.sub(r"[^a-z]", "", slug(pl))[:1] or "0"].setdefault(f"{pl}, {st}", []).append(z)
+    (d / "place").mkdir()
+    for k, v in by.items():
+        (d / "place" / f"{k}.json").write_text(json.dumps([[name, zs[0]] for name, zs in sorted(v.items(), key=lambda x: (-len(x[1]), x[0]))], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (d / "middles.json").write_text(json.dumps([[z, round(v[3], 3), round(v[4], 3)] for z, v in zips.items()], separators=(",", ":")), encoding="utf-8")
 
 
 def data_files():
@@ -495,7 +581,10 @@ def data_files():
                 m = next((m for m in METROS if m[0] == s["code"] and c in [*m[2], *m[3]]), None)
                 index.append([label, f"{state_url(m[0])}{slug(m[1])}/" if m else f"{state_url(s['code'])}#counties", 0])
     index += [[nm, state_url(k), 0] for k, nm in sorted({**{s["code"]: s["name"] for s in STATES}, **NONE}.items())]
+    index += [[k, next(x[1] for x in index if x[0] == v), 0, v] for k, v in ALIAS.items()]
     (d / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    near_files(d)
+    place_files(d)
     by_zip = defaultdict(Counter)
     for st, rows in stations.items():
         for r in rows:
@@ -509,7 +598,7 @@ def data_files():
             city = cities[by_zip[z].most_common(1)[0][0]]
         else:
             city = cities.get((st, pl))
-        links = [[f"Stations in {city['name']}", city["url"]]] if city and city["page"] else []
+        links = [[f"All {plural(len(city['rows']), 'station')} in {city['name']}" if len(city["rows"]) > 5 else f"Stations in {city['name']}", city["url"]]] if city and city["page"] else []
         if not links and (st, cs[0]) in counties and counties[st, cs[0]]["page"]:
             links = [[f"Stations in {cname(st, cs[0])}", counties[st, cs[0]]["url"]]]
         if not links and (st, cs[0]) in metro:

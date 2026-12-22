@@ -20,3 +20,5 @@
 **Medición de visitas:** `CLOUDFLARE` en `src/build.py` (vacío = no se mide). Al llenarlo aparece también el apartado de la página de privacidad.
 
 **Listas:** Sin lista: Luisiana (la única es de 2017), Maine y Virginia Occidental. La de Pensilvania es de seguridad y no indica quién hace emisiones.
+
+**Facilidad de uso (21 dic 2026):** al escribir un ZIP salen las 5 estaciones más cercanas aptas para ese condado (`suits()`), y las listas se ordenan por cercanía. El buscador entiende apodos, erratas y pueblos sin página propia. En el móvil hay menú en todas las páginas y el mapa no atrapa el dedo hasta tocarlo.

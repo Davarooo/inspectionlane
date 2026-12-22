@@ -71,6 +71,8 @@ No list for Louisiana (the only one is from 2017), Maine and West Virginia (thei
 
 `data/coords.json` holds one point per station address. `geocode_stations.py` matches the address to the street and house number range in Census TIGER/Line files, so no address is sent to a geocoding service. The station finders' own points (`data/points/`) and New York's file fill gaps and check the result: the median difference is under 100 m. An address without a sure match gets no pin and the page says how many are missing.
 
-City pages load Leaflet (in `static/leaflet/`) and OpenStreetMap tiles only when the map scrolls into view. Pin numbers match the list. "Sort by distance from me" uses the location on the device only.
+City pages load Leaflet (in `static/leaflet/`) and OpenStreetMap tiles only when the map scrolls into view. Pin numbers match the list. "Closest to me" and "Use my location" use the location on the device only.
+
+A five-digit number in a list's box, or `#zip-77002` in the address, puts the stations closest to that ZIP code first. The build writes `data/near/770.json` (the middle of each ZIP code and its five closest stations, chosen by `suits()` in `src/build.py`) and `data/place/h.json` (every U.S. town, for the search box). If a list starts to say who does what, teach `suits()` about it.
 
 Only businesses are published. Never import personal licenses (inspectors, technicians).
