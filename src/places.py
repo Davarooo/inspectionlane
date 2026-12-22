@@ -14,6 +14,7 @@ MIN_CITY, MIN_COUNTY = 8, 3
 FULL_COUNTY = ("TX", "GA", "PA")  # their counties with an emissions test get a page with every station and the local rules
 KEEP_CITY = 5  # a city page that is already published stays while it has this many
 # State-run networks: a handful of stations with official hours, so every town with one gets a page.
+PARTNER = {"DEQ Too shop", "Partner shop", "Air Team kiosk"}  # extra places next to the stations the state program runs
 NETWORK = {"CO", "MD", "AZ", "OH", "IN", "OR", "IL", "WI", "CT", "DE"}
 CITY_COUNTIES = {"Baltimore City", "St. Louis City", "District of Columbia"}
 BOROUGH = {"Kings": "Brooklyn (Kings County)", "New York": "Manhattan (New York County)", "Richmond": "Staten Island (Richmond County)",
@@ -30,13 +31,13 @@ LISTS = {
     "AZ": ("Arizona Department of Environmental Quality", "https://azdeq.gov/node/231", "State emissions stations in the Phoenix and Tucson areas."),
     "CO": ("Air Care Colorado", "https://aircarecolorado.com/index.php?cID=1202", "Air Care Colorado centers. Diesel stations are separate."),
     "IN": ("Indiana BMV, Clean Air Car Check", "https://www.in.gov/bmv/branch-locations-and-hours/bmv-branch-map/clean-air-car-check-stations/", "All Clean Air Car Check stations."),
-    "OR": ("Oregon DEQ, locations and hours", "https://www.oregon.gov/deq/vehicle-inspection/pages/locations-and-hours.aspx", "DEQ stations."),
+    "OR": ("Oregon DEQ, DEQ Too participant list", "https://deqtoo.org/Home/ParticipantList", "DEQ stations take every car. DEQ Too shops are self-service: 2005 and newer cars only, and not for a first Oregon registration. Each shop sets its own fee, shown as published on December 22, 2026."),
     "OH": ("Ohio EPA, E-Check annual report 2023 (archived copy)", "https://web.archive.org/web/2025/https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/2023-Annual-Report.pdf", "Full-service stations as listed in the 2023 report. Confirm on ohioecheck.org before you drive."),
     "GA": ("Georgia's Clean Air Force", "https://cleanairforce.com/motorists/before-you-test/testing-locations", "Active emissions stations. ZIP codes come from Census Bureau street files."),
     "VA": ("Virginia's emissions station finder", "https://testing.virginiavip.org/FindATestCenter", "Emissions stations in Northern Virginia. Safety-only shops aren't on this list."),
     "NV": ("Nevada DMV station search", "https://dmvapp.nv.gov/DMV/OBL/Business_Reports/Pages/BusinessLicenses.aspx?LT=EPES", "Licensed emission stations."),
     "NC": ("NCDMV inspection station search", "https://www.ncdot.gov/dmv/title-registration/emissions-safety/pages/inspection-stations.aspx", "Licensed inspection stations statewide."),
-    "IL": ("Illinois EPA, station announcement", "https://ltgov.illinois.gov/news/press-release.31043.html", "The Air Team's 13 main stations, as announced in March 2025. Smaller partner shops and kiosks are on its own locator."),
+    "IL": ("Illinois Air Team, testing site locator", "https://airteam.app/forms/locator.cfm", "All 31 testing sites: 13 full-service stations, 4 kiosks and 14 partner shops. The locator doesn't give hours for the partner shops, so call or check it first."),
     "PA": ("PennDOT, safety station list by county", "https://docs.penndot.pa.gov/Public/DVSPubsForms/New%20Safety%20Station.pdf", "Licensed safety inspection stations that take cars and light trucks. The ones marked \u201cSafety and emissions\u201d are also on the state's list of emissions stations, at drivecleanpa.state.pa.us."),
     "MO": ("Missouri State Highway Patrol station search", "https://apps.mshp.dps.mo.gov/HP81Web/stationLocations.jsp", "Authorized safety inspection stations that take cars. The ones marked \u201cSafety and emissions\u201d do both."),
     "MA": ("Massachusetts Vehicle Check station locator", "https://www.mavehiclecheck.com/apps/station-locator", "Class A, B and D stations, the ones that inspect ordinary cars."),
@@ -125,7 +126,28 @@ def cost(st, county=""):
         return "Up to $30 where the emissions test is included. Your county only needs the safety part, so ask the station for that price"
     if st == "NV" and county in ("Clark", "Washoe"):
         return f"Up to ${'84.50' if county == 'Clark' else '77.00'} for a gas car or light truck in 2027, certificate included."
+    if st == "OR" and county:
+        fee = {"Jackson": "$20 for the DEQ test", "Multnomah": "$25 for the DEQ test", "Washington": "$25 for the DEQ test", "Clackamas": "$25 for the DEQ test"}.get(county, "$25 for the DEQ test in the Portland area, $20 around Medford")
+        return f"{fee}. A DEQ Too shop adds its own fee, shown next to each one."
     return ". ".join(s["cost"][:2]) + "." if s["cost"] else ""
+
+
+def price(st, county=""):
+    """The cost line for the answer box. Where no official page gives a price, it says so."""
+    return cost(st, county) or "No official page gives a price. Ask the station before you go."
+
+
+def tidy(s):
+    """Official lists typed in a hurry: 'Smith Auto , Inc.', 'Main St_suite 3', 'Unit# c'. Only spacing and stray punctuation change."""
+    s = re.sub(r"_(?!dba\b)([a-z])", lambda m: " " + m[1].upper(), s)
+    s = re.sub(r"[*_]", " ", s)
+    s = re.sub(r"\bLlc\b", "LLC", re.sub(r"\bPo Box\b", "PO Box", s))
+    s = re.sub(r"(?i)\b(ste|suite|unit)\.?\s*#\s*", r"\1 ", s)
+    s = re.sub(r"(?<=\w)#", " #", re.sub(r"#\s+", "#", s))
+    s = re.sub(r"(?i)(#|\b(?:ste|suite|unit) )([a-z])\b(?!')", lambda m: m[1] + m[2].upper(), s)
+    s = re.sub(r",+", ",", re.sub(r"\s+(?=[,.;])", "", s))
+    s = re.sub(r"[,;](?=[^\s\d])|(?<=\w)\.(?=[A-Z][a-z]{2})(?!Com\b)", lambda m: m[0] + " ", s)
+    return re.sub(r"^[^\w#(]+|[\s.,;-]+$", "", re.sub(r"\s+", " ", s)) or s
 
 
 def km(a, b):
@@ -159,6 +181,8 @@ def load(fill=True):
             k = f"{r['address']}|{r['city']}|{r['zip']}"
             r["pos"] = coords.get(st, {}).get(k)
             r["zip"] = r["zip"] or extra.get(st, {}).get(k, "")
+            if fill:  # the keys of coords.json and zip_fill.json need the text as the state wrote it
+                r["name"], r["address"] = tidy(r["name"]), tidy(r["address"])
     cities, counties = {}, {}
     for st, rows in stations.items():
         groups, cgroups = defaultdict(list), defaultdict(list)
@@ -168,9 +192,9 @@ def load(fill=True):
         for name, rs in groups.items():
             pts = [zips[r["zip"]][3:] for r in rs if r["zip"] in zips and zips[r["zip"]][3] is not None] or by_place.get((st, name)) or [r["pos"] for r in rs if r["pos"]]
             pos = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
-            c = dict(st=st, name=name, county="St. Louis City" if (st, name) == ("MO", "St. Louis") else Counter(r["county"] for r in rs).most_common(1)[0][0], rows=sorted(rs, key=lambda r: r["name"].lower()),
+            c = dict(st=st, name=name, county="St. Louis City" if (st, name) == ("MO", "St. Louis") else Counter(r["county"] for r in rs).most_common(1)[0][0], rows=sorted(rs, key=lambda r: (r["type"] in PARTNER, not r["name"][0].isalpha(), r["name"].lower())),
                      pos=pos, url=f"{state_url(st)}{slug(name)}/")
-            c["page"] = len(rs) >= (KEEP_CITY if c["url"] in published else MIN_CITY) or st in NETWORK
+            c["page"] = len(rs) >= (KEEP_CITY if c["url"] in published else MIN_CITY) or st in NETWORK and any(r["type"] not in PARTNER for r in rs)
             cities[st, name] = c
         for name, rs in cgroups.items():
             if st == "DC":

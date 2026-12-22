@@ -80,7 +80,7 @@ def test_station_data_is_complete():
 def test_lists_cover_the_whole_state_program():
     n = {k: len(v) for k, v in build.stations.items()}
     assert n["TX"] > 4500 and n["CA"] > 5000 and n["NY"] > 7000 and n["NJ"] > 600
-    assert n["GA"] > 600 and n["VA"] > 450 and n["NV"] > 400 and n["NC"] > 5000 and n["IL"] == 13
+    assert n["GA"] > 600 and n["VA"] > 450 and n["NV"] > 400 and n["NC"] > 5000 and n["IL"] == 31 and n["OR"] == 160
     assert n["PA"] > 10000 and n["MO"] > 2500 and n["MA"] > 1000 and n["VT"] > 700 and n["HI"] > 500 and n["RI"] > 330 and n["CT"] > 150 and n["WI"] > 150 and n["NM"] > 70 and n["DE"] == 4
     assert {r["county"] for r in build.stations["GA"]} >= set(BY["GA"]["counties"])
     assert {r["county"] for r in build.stations["TX"]} == set(BY["TX"]["counties"])
@@ -275,3 +275,26 @@ def test_neighbors_are_mutual():
         for a, near in found.items():
             assert near and a not in near
             assert all(a in found[b] for b in near if b in found), a
+
+
+def test_price_is_in_sight():
+    """Every city, county, metro and state page that needs a test shows a price line in the answer box, and so does the ZIP checker."""
+    for f in ("texas/houston", "illinois/chicago", "oregon/portland", "pennsylvania/philadelphia", "georgia/cobb-county", "wisconsin", "indiana"):
+        page = (build.DIST / f / "index.html").read_text(encoding="utf-8")
+        assert '<p class="fee">' in page.split("</section>")[0], f
+    d = json.loads((build.DIST / "data" / "zip6.json").read_text(encoding="utf-8"))
+    assert d["t"][d["p"][d["z"]["60601"]][1][0][4]].startswith("Free")
+
+
+def test_partner_shops_dont_hide_the_official_stations():
+    d = json.loads((build.DIST / "data" / "near" / "972.json").read_text(encoding="utf-8"))
+    assert "DEQ station" in [d["s"][i][5] for i in d["z"]["97214"][2:]]
+    fees = [r["hours"] for r in build.stations["OR"] if r["type"] == "DEQ Too shop"]
+    assert len(fees) == 153 and all(f.startswith(("Shop fee: $", "No shop fee")) for f in fees)
+
+
+def test_names_and_addresses_are_tidy():
+    tidy = build.tidy
+    assert tidy("Joe's Auto , LLC.") == "Joe's Auto, LLC" and tidy("659 Grand Ave_ste A") == "659 Grand Ave Ste A"
+    assert tidy("918 E Armstrong Ave Unit# c") == "918 E Armstrong Ave Unit C" and tidy("#1 Smog # 2") == "#1 Smog #2"
+    assert not [r["name"] for rows in build.stations.values() for r in rows if r["name"][-1] in ".,;*_" or "_" in r["address"]]

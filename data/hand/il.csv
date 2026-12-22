@@ -1,14 +1,32 @@
 name,address,city,zip,county,phone,type,hours
-"Air Team station, Addison",425 S Lombard Rd,Addison,,DuPage,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
-"Air Team station, Bedford Park",5231 W 70th Pl,Bedford Park,,Cook,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
-"Air Team station, Forest Preserve Drive",6959 W Forest Preserve Dr,Chicago,,Cook,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
-"Air Team station, Markham",3824 W 159th Pl,Markham,,Cook,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
-"Air Team station, Schaumburg",1675 Mitchell Blvd,Schaumburg,,Cook,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
-"Air Team station, Skokie",3555 Jarvis Ave,Skokie,,Cook,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
-"Air Team station, Lincolnshire",580 Bond St,Lincolnshire,,Lake,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
-"Air Team station, Waukegan",2161 Northwestern Ave,Waukegan,,Lake,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
-"Air Team station, Naperville",435 Weston Ridge Dr,Naperville,,DuPage,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
-"Air Team station, Crystal Lake",195 Liberty Rd,Crystal Lake,,McHenry,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
-"Air Team station, Joliet",3501 Mall Loop Dr,Joliet,,Will,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
-"Air Team station, Pontoon Beach",1000 E Chain of Rocks Rd,Pontoon Beach,,Madison,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
-"Air Team station, Swansea",4200 Trade Ct,Swansea,,St. Clair,,,"Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed"
+"Air Team station, Addison",425 S Lombard Rd,Addison,,DuPage,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+"Air Team station, Bedford Park",5231 W 70th Pl,Bedford Park,,Cook,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+"Air Team station, Forest Preserve Drive",6959 W Forest Preserve Dr,Chicago,,Cook,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+"Air Team station, Markham",3824 W 159th Pl,Markham,,Cook,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+"Air Team station, Schaumburg",1675 Mitchell Blvd,Schaumburg,,Cook,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+"Air Team station, Skokie",3555 Jarvis Ave,Skokie,,Cook,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+"Air Team station, Lincolnshire",580 Bond St,Lincolnshire,,Lake,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+"Air Team station, Waukegan",2161 Northwestern Ave,Waukegan,,Lake,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+"Air Team station, Naperville",435 Weston Ridge Dr,Naperville,,DuPage,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+"Air Team station, Crystal Lake",195 Liberty Rd,Crystal Lake,,McHenry,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+"Air Team station, Joliet",3501 Mall Loop Dr,Joliet,,Will,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+"Air Team station, Pontoon Beach",1000 E Chain of Rocks Rd,Pontoon Beach,,Madison,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+"Air Team station, Swansea",4200 Trade Ct,Swansea,,St. Clair,,Full-service station,Mon to Fri: 8 am - 6 pm; Sat: 7:30 am - 1 pm; Sun and state holidays: Closed
+Elston ETS LLC,1850 N Elston Ave,Chicago,,Cook,,Partner shop,
+"Air Team kiosk, Cermak Road",2560 W Cermak Rd,Chicago,,Cook,,Air Team kiosk,"Open 24 hours, 7 days a week"
+"Air Team kiosk, South Pulaski",3101 S Pulaski Rd,Chicago,,Cook,,Air Team kiosk,"Open 24 hours, 7 days a week"
+"Air Team kiosk, Forest Preserve Drive",6959 W Forest Preserve Dr,Chicago,,Cook,,Air Team kiosk,"Open 24 hours, 7 days a week. In the station's parking lot"
+"Air Team kiosk, Martin Luther King Drive",9901 S Dr Martin Luther King Jr Dr,Chicago,60628,Cook,,Air Team kiosk,Mon to Fri: 7:30 am - 5 pm; Sat: 7:30 am - 12 pm. At the Secretary of State's South Facility
+Midas,4433 S Kedzie Ave,Chicago,,Cook,,Partner shop,
+Meineke,4621 W Belmont Ave,Chicago,,Cook,,Partner shop,
+CAR-X,5418 S Pulaski Rd,Chicago,,Cook,,Partner shop,
+CAR-X,7424 S Stony Island Ave,Chicago,,Cook,,Partner shop,
+Midas,7137 S Western Ave,Chicago,,Cook,,Partner shop,
+Bellside 7,15829 S Bell Rd,Homer Glen,,Will,,Partner shop,
+Kennedy Auto Center,55 North St,Park Forest,,Cook,,Partner shop,
+De Re Tire & Auto,430 Nelson Rd,New Lenox,60451,Will,,Partner shop,
+Diehl Auto Repair,78 Stonehill Rd,Oswego,,Kendall,,Partner shop,
+Elgin DOT Safety Lane,13N019 Coombs Rd,Elgin,60124,Kane,,Partner shop,
+Antioch Emissions Testing,75 McMillen Rd,Antioch,,Lake,,Partner shop,
+George Weber Chevrolet,701 Old State Route 3,Columbia,,Monroe,,Partner shop,
+Andy's Automotive Group,3001 Washington Ave,Alton,,Madison,,Partner shop,
