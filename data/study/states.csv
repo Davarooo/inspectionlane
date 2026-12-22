@@ -1,0 +1,24 @@
+code,state,area,stations,household_vehicles,population_2025,vehicles_per_station,people_per_station,stations_per_10k_vehicles,median_miles,pct_over_5_miles,pct_over_10_miles,stations_on_map_pct
+VT,Vermont,Whole state,793,482215,644663,608,813,16.44,1.0,3.8,0.1,80
+PA,Pennsylvania,Whole state,11270,9019297,13059432,800,1159,12.5,0.5,0.2,0.0,90
+NY,New York,Whole state,8020,9633438,20002427,1201,2494,8.33,0.4,0.8,0.0,97
+NC,North Carolina,Whole state,5813,8370556,11197968,1440,1926,6.94,1.0,2.4,0.1,90
+MO,Missouri,Whole state,2819,4690950,6270541,1664,2224,6.01,0.8,9.2,1.5,80
+UT,Utah,Salt Lake County,422,863215,1220916,2046,2893,4.89,0.6,0.1,0.0,96
+RI,Rhode Island,Whole state,366,755285,1114521,2064,3045,4.85,0.5,1.5,0.0,95
+TX,Texas,18 counties,5110,13544918,21043184,2651,4118,3.77,0.7,1.2,0.1,79
+MA,Massachusetts,Whole state,1540,4567269,7154084,2966,4646,3.37,0.6,0.6,0.0,100
+VA,Virginia,"Northern Virginia, emissions only",467,1844060,2798807,3949,5993,2.53,0.7,0.5,0.0,100
+CA,California,Whole state,5901,26429642,39355309,4479,6669,2.23,0.7,3.1,1.2,92
+NV,Nevada,2 counties,413,1909091,2916612,4622,7062,2.16,0.7,3.1,2.2,95
+GA,Georgia,13 metro Atlanta counties,653,3725814,5558201,5706,8512,1.75,1.0,1.8,0.0,100
+NM,New Mexico,Bernalillo County (Albuquerque),80,512686,667601,6409,8345,1.56,0.9,3.5,1.6,100
+NJ,New Jersey,Whole state,753,5922479,9548215,7865,12680,1.27,0.9,2.5,0.2,85
+WI,Wisconsin,7 counties,182,1464011,2060424,8044,11321,1.24,1.1,2.7,0.0,99
+CT,Connecticut,Whole state,193,2558666,3688496,13257,19111,0.75,1.4,5.4,0.2,100
+IN,Indiana,2 counties,7,489549,680661,69936,97237,0.14,3.3,21.6,2.9,100
+DC,"Washington, D.C.",Whole state,3,279262,693645,93087,231215,0.11,2.5,0.9,0.0,100
+CO,Colorado,9 counties,18,3104204,4112400,172456,228467,0.06,,,,78
+DE,Delaware,Whole state,4,741713,1059952,185428,264988,0.05,,,,50
+MD,Maryland,13 counties and Baltimore City,18,3878753,5741559,215486,318976,0.05,4.9,49.1,7.8,100
+AZ,Arizona,Phoenix and Tucson areas,18,4341086,6303623,241171,350201,0.04,,,,94

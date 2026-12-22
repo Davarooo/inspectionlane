@@ -20,6 +20,7 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 - `src/places.py`: the yes / part / no verdict for a state or county, station lists, cities, counties, metro areas.
 - `src/guides.py`: national guides. `src/build.py`: page templates, search and ZIP data, sitemap.
 - `data/stations/*.csv`: one list per state. `data/hand/*.csv`: short lists copied from an official page.
+- `src/study.py`, `scripts/study.py`, `data/study/`: the station study. A dated snapshot that the weekly refresh doesn't touch; `scripts/study.py` explains how to make a new edition. `scripts/study_chart.py` draws its chart.
 - `static/`: CSS, JS, font (Schibsted Grotesk, OFL), icons, share image.
 
 ## Automatic refresh

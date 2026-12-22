@@ -24,3 +24,5 @@
 **Listas:** Sin lista: Luisiana (la única es de 2017), Maine y Virginia Occidental. La de Pensilvania es de seguridad; quién hace emisiones sale de las listas por condado de drivecleanpa.state.pa.us, cruzadas por número de estación y ZIP (6.422 de 11.270).
 
 **Paso 1 de la auditoría (21 dic 2026):** emisiones en Pensilvania, tarifas de Texas, años de Georgia para 2027, ZIP del Censo para Texas, Georgia y Vermont (`data/zip_fill.json`), enlaces a todos los ZIP de cada ciudad y campo `bring` ("qué llevar") en 17 estados, con la guía `/what-to-bring/`. Los demás estados no lo dicen en las páginas leídas. Luisiana queda fuera hasta ver las normas de enero de 2027. En enero de 2028 cambian los años de Georgia.
+
+**Estudio de estaciones (21 dic 2026):** `/inspection-station-study/`. Vanegas decidió no escribir a prensa ni a terceros. Es una foto fija en `data/study`; no se mueve con la actualización semanal. Nueva edición: `scripts/study.py`, `scripts/study_chart.py`, cambiar `DATE` en `src/study.py` y releer la página. No afirmar nada sobre tiempos de espera: no hay datos. Massachusetts incluye ahora las licencias Class A, B y D.

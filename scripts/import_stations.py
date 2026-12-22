@@ -193,12 +193,16 @@ def nj():
 
 
 def md():
+    return points("md", md_rows())
+
+
+def md_rows():
     for x in csv.DictReader(open(RAW / "md.csv")):
         m = re.match(r"(.+?),\s*([A-Za-z ]+?),?\s*(?:MD,?)?\s*(\d{5})", x["address"])
         cty = re.sub(r"\s+MD$", "", m[2])
         county = re.sub(r",.*| - VEIP.*", "", x["name"]).replace(" County", "").replace(" East", "")
         hours = x["hours"].replace(" ;", "; ").replace("a.m.", "am").replace("p.m.", "pm").replace("p.m", "pm").replace("am to ", " am - ").replace("00pm", "00 pm").replace("Mon-Thu-Fri", "Mon, Thu, Fri").replace("Tue-Wed", "Tue, Wed")
-        yield row(x["name"].replace(" - VEIP Station", "") + " VEIP station", m[1], cty, m[3], county, x["phone"], "Self-service kiosk" if x["kiosk"] == "Yes" else "", re.sub(r"\s+", " ", hours).strip(), keep=True)
+        yield row(x["name"].replace(" - VEIP Station", "") + " VEIP station", m[1], cty, m[3], county, x["phone"], "Self-service kiosk" if x["kiosk"] == "Yes" else "", re.sub(r"\s+", " ", hours).strip(), keep=True), [float(x["pointy"]), float(x["pointx"])]
 
 
 def az():
