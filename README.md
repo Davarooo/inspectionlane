@@ -72,7 +72,7 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 
 North Carolina marks each station S, O or E without a legend. "Safety only" for S is our reading: S is 2,205 of the 2,759 stations outside the 19 emissions counties and only a few percent inside them.
 
-No list for Louisiana (the only one is from 2017), Maine and West Virginia (their pages don't publish one).
+No list for Louisiana (the only one is from 2017), Maine and West Virginia (their pages don't publish one). Virginia's list is emissions only: the State Police says no list of its ~4,200 safety stations is online (vsp.virginia.gov/bfo/find-a-safety-office/, read Dec 22, 2026), so its page explains how to find one.
 
 ## Map
 

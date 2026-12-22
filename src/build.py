@@ -140,6 +140,20 @@ LOCATE = '<button type="button" id="locate" class="near" hidden>Use my location<
 ICON = {"yes": '<path d="M12 20.5l5 5 11-11"/>', "part": '<path d="M20 11v11M20 28v.5"/>', "no": '<path d="M13 13l14 14M27 13L13 27"/>'}
 
 
+# Virginia State Police, Safety Division: vsp.virginia.gov/bfo/find-a-safety-office/ (read Dec 22, 2026)
+VA_OFFICES = [("Richmond", "(804) 743-2217"), ("Culpeper", "(540) 829-7414"), ("Amherst", "(434) 946-7676"), ("Wytheville", "(276) 228-6220"), ("Waverly", "(804) 834-2368"), ("Roanoke (Salem)", "(540) 387-5437"), ("Fairfax", "(703) 803-2631")]
+
+
+def va_safety():
+    """Virginia has about 4,200 safety stations and says itself that no list of them is online, so this explains how to find one."""
+    calls = "".join(f'<dt>{e(a)}</dt><dd><a href="tel:+1{re.sub("[^0-9]", "", t)}">{t}</a></dd>' for a, t in VA_OFFICES)
+    return ('<section id="safety-stations"><h2>Where to get the safety inspection</h2>'
+            "<p>Virginia has about 4,200 safety inspection stations, but the State Police says no list of them is available online. The stations on this page are the emissions ones in Northern Virginia. For the safety inspection:</p>"
+            "<ul><li>Try a new car dealership. Generally, all of them do inspections.</li><li>Look for a garage with a large white sign with blue lettering. It marks an official inspection station.</li>"
+            "<li>Still stuck? Call the nearest State Police safety office.</li></ul>"
+            f'<dl class="facts">{calls}</dl><p class="src">From {link("https://vsp.virginia.gov/bfo/find-a-safety-office/", "Virginia State Police")} · checked Dec 22, 2026</p></section>')
+
+
 def fee_line(fee):
     return f'<p class="fee"><b>Cost</b> {e(fee.rstrip(".") + ".")}</p>' if fee else ""
 
@@ -428,7 +442,7 @@ def state_page(s):
     secs = [x for x in secs if x[2]]
     where_ = verdict(st)[2].replace(s["lead"], "").strip()
     short = None if s["kind"] == "ended" else " ".join(x for x in (where_, s["freq"]) if x)  # the lead is right next to it
-    toc = "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in ([("stations", "Stations")] if mine or metros or st == "DC" else []) + [x[:2] for x in secs]) if len(secs) > 2 else ""
+    toc = "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in ([("stations", "Stations")] if mine or metros or st == "DC" else []) + ([("safety-stations", "Where to get the safety inspection")] if st == "VA" else []) + [x[:2] for x in secs]) if len(secs) > 2 else ""
     rules = "".join(f'<section id="{i}"><h2>{e(t)}</h2>{b}</section>' for i, t, b in secs)
     st_sec = ""
     if mine or metros:
@@ -436,7 +450,7 @@ def state_page(s):
         items = "".join(f"<li>{link(c['url'], c['name'])}<span>{plural(len(c['rows']), 'station')}</span></li>" for c in top[:30])
         items += "".join(f"<li>{link(f'{u}{slug(m[1])}/', m[1])}<span>Counties and rules</span></li>" for m in metros)
         more = f'<details><summary>All {len(top)} cities</summary>{chips([(c["url"], c["name"]) for c in sorted(top, key=lambda c: c["name"])])}</details>' if len(top) > 30 else ""
-        st_sec += f'<section id="stations"><h2>{"Stations by city" if mine else "By area"}</h2>{f"<p>{n(total)} stations on the official list.</p>" if mine else ""}<ul class="links">{items}</ul>{more}</section>'
+        st_sec += f'<section id="stations"><h2>{"Stations by city" if mine else "By area"}</h2>{f"<p>{n(total)} {"emissions stations" if st == "VA" else "stations"} on the official list.</p>" if mine else ""}<ul class="links">{items}</ul>{more}</section>'
     small = sorted((r for r in stations.get(st, []) if not cities[st, r["city"]]["page"]), key=lambda r: (r["city"], r["name"])) if st in NETWORK else []
     if small:
         st_sec += f"<section><h2>In smaller places</h2>{station_list(small, st, True)}</section>"
@@ -444,8 +458,10 @@ def state_page(s):
         st_sec += f"<section><h2>Stations by county</h2>{chips([(c['url'], cname(st, c['name'])) for c in cty])}</section>"
     if st == "DC":
         st_sec += f'<section id="stations"><h2>Inspection station and kiosks</h2>{station_list(stations["DC"], "DC")}</section>'
+    if st == "VA":
+        st_sec += va_safety()
     if s["find"]:
-        st_sec += f'<section class="band"{"" if mine or metros else " id=stations"}><div><h2>Find a station</h2><p>{e(where)} keeps its own live station finder.</p></div>{link(s["find"][1], s["find"][0], "btn y")}</section>'
+        st_sec += f'<section class="band"{"" if mine or metros else " id=stations"}><div><h2>Find {"an emissions" if st == "VA" else "a"} station</h2><p>{e(where)} keeps its own live {"finder for emissions stations" if st == "VA" else "station finder"}.</p></div>{link(s["find"][1], s["find"][0], "btn y")}</section>'
     srcs = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in s["src"]) + "</ul>"
     body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>{e(s["lead"])}</p></div>{answer(st, text=short, fee="" if s["kind"] == "ended" else s["cost_short"] or price(st))}</section>{alert(st)}{f"<nav class=toc aria-label=Sections>{toc}</nav>" if toc else ""}{ad()}'
             f'{st_sec if mine and total > 100 else ""}<div class="rules">{rules}</div>{"" if mine and total > 100 else st_sec}<section id="sources"><h2>Sources</h2><p>Checked {CHECKED_H}. If a detail isn\'t here, the official pages didn\'t state it.</p>{srcs}</section>')
@@ -696,7 +712,8 @@ def data_files():
             city = cities[by_zip[z].most_common(1)[0][0]]
         else:
             city = cities.get((st, pl))
-        links = [[f"All {plural(len(city['rows']), 'station')} in {city['name']}" if len(city["rows"]) > 5 else f"Stations in {city['name']}", city["url"]]] if city and city["page"] else []
+        links = [["How to find a safety station", f"{state_url('VA')}#safety-stations"]] if st == "VA" and not set(cs) & set(BY["VA"]["counties"]) else []
+        links += [[f"All {plural(len(city['rows']), 'station')} in {city['name']}" if len(city["rows"]) > 5 else f"Stations in {city['name']}", city["url"]]] if city and city["page"] else []
         if not links and (st, cs[0]) in counties and counties[st, cs[0]]["page"]:
             links = [[f"Stations in {cname(st, cs[0])}", counties[st, cs[0]]["url"]]]
         if not links and (st, cs[0]) in metro:

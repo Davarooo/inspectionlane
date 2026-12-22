@@ -195,7 +195,7 @@
         box.appendChild(t); out.appendChild(box);
       });
       var next = el("div", "next");
-      p[2].forEach(function (l, i) { var a = el("a", i ? "btn" : "btn y", l[0]); a.href = l[1] + (i ? "" : "#zip-" + h); next.appendChild(a); });
+      p[2].forEach(function (l, i) { var a = el("a", i ? "btn" : "btn y", l[0]); a.href = l[1] + (i || l[1].indexOf("#") > 0 ? "" : "#zip-" + h); next.appendChild(a); });
       out.appendChild(next);
       middle(h).then(function (m) {
         if (!m || !m.near.length || q.value !== h) return;
