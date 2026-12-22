@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 import study
+from codes import CODES, RULES, RULES_DATE
 from guides import GUIDES
 from places import FULL_COUNTY, BOROUGH, LISTS, METROS, NETWORK, NOUN, PARTNER, TERM, cname, cost, km, load, price, slug, state_url, tidy, verdict
 from states import BY, CHECKED, NONE, NONE_SRC, STATES
@@ -532,6 +533,7 @@ def state_table(label, key):
 
 
 def guide_pages():
+    look = "<h2>Do you have the code?</h2><p>See what it means, whether it fails you in your state and what the repair costs.</p>" + chips([(code_url(c), c) for c in CODES])
     for sl, menu, h1, title, desc, short, before, col, after, src in GUIDES:
         table = state_table(*col) if col else ""
         have = {s["code"] for s in ACTIVE if col and s[col[1]]}
@@ -539,7 +541,7 @@ def guide_pages():
         gap = f'<p class="src">Not listed because the official pages we read don\'t say: {e(", ".join(sorted(missing)))}.</p>' if missing else ""
         s2 = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in src) + "</ul>" if src else ""
         others = chips([(f"/{g[0]}/", g[1]) for g in GUIDES if g[0] != sl] + [("/do-i-need-an-emissions-test/", "Do I need a test?")])
-        body = (f'<article class="guide"><h1>{e(h1)}</h1><p class="short">{e(short)}</p>{ad()}{before}{table}{gap}{after}<h2>Sources</h2><p>{"Each state page lists the official pages behind its row. " if col else ""}Checked {CHECKED_H}.</p>{s2}<h2>More help</h2>{others}</article>')
+        body = (f'<article class="guide"><h1>{e(h1)}</h1><p class="short">{e(short)}</p>{ad()}{before}{table}{gap}{after}{look if sl == "check-engine-light" else ""}<h2>Sources</h2><p>{"Each state page lists the official pages behind its row. " if col else ""}Checked {CHECKED_H}.</p>{s2}<h2>More help</h2>{others}</article>')
         page(f"/{sl}/", title, desc, body, [("/guides/", "Help"), ("", menu)])
     cards = "".join(f'<a href="/{g[0]}/"><b>{e(g[1])}</b><span>{e(g[5])}</span></a>' for g in GUIDES)
     page("/guides/", "Emissions Test and Car Inspection Help", "Short, sourced answers about emissions tests: cost, failing, exemptions, moving, check engine lights, electric, diesel and classic cars.",
@@ -549,6 +551,41 @@ def guide_pages():
          f'<noscript><p>The ZIP checker needs JavaScript. <a href="/states/">Pick your state instead</a>.</p></noscript><section><h2>Or pick your state</h2>{tiles()}</section>'
          f'<section><h2>What usually decides it</h2><ul><li><b>Where the car is registered.</b> Many states test only around their big cities.</li><li><b>Its model year.</b> The newest cars and the oldest ones are often <a href="/emissions-exemptions/">exempt</a>.</li>'
          f'<li><b>What it runs on.</b> <a href="/electric-cars/">Electric cars</a> skip the emissions test, and <a href="/diesel-cars/">diesels</a> depend on the state.</li></ul><p class="src">ZIP to county matching uses U.S. Census Bureau 2020 ZIP code areas. A ZIP can cross county lines; when it does, we show each county.</p></section>', [("", "Do I need a test?")])
+
+
+def code_url(code):
+    return f"/check-engine-light/{code.lower()}/"
+
+
+def code_table(code):
+    """Every program, with what it does about the light. Rows come from codes.RULES; `extra` is what changes with this code."""
+    rows = ""
+    for s in sorted(ACTIVE, key=lambda s: s["name"]):
+        k = s["code"]
+        who, fails, said, retest, src = RULES[k]
+        u = state_url(k)
+        spot = f'<a class="go" href="{u}#stations">Stations<span class="sr"> in {e(s["name"])}</span></a>' if 'id="stations"' in pages[u][0] or "id=stations" in pages[u][0] else ""
+        more = CODES[code]["extra"].get(k, "")
+        rows += (f'<tr id="{k.lower()}"><th scope="row">{link(u, s["name"])}{spot}</th><td data-l="Engine light checked?">{e(who)}</td><td data-l="Does {code} fail you?" class="{fails}">{e(said)}</td>'
+                 f'<td data-l="Retest">{e(retest)}.{f" {e(more)}." if more else ""}<span class="src">Source: {", ".join(link(b, a) for a, b in src)}</span></td></tr>')
+    return (f'<table class="bystate codes"><thead><tr><th scope="col">State</th><th scope="col">Engine light checked?</th><th scope="col">Does {code} fail you?</th><th scope="col">Retest</th></tr></thead><tbody>{rows}</tbody></table>')
+
+
+def code_pages():
+    sure = [k for k, r in RULES.items() if r[1] == "yes" and k != "DC"]
+    unsure = [BY[k]["name"] for k, r in sorted(RULES.items(), key=lambda x: BY[x[0]]["name"]) if r[1] == "unsure"]
+    read = day(RULES_DATE)
+    for code, c in CODES.items():
+        jump = chips([(f"#{s['code'].lower()}", s["code"]) for s in sorted(ACTIVE, key=lambda s: s["code"])])
+        others = chips([(code_url(x), x) for x in CODES if x != code] + [("/check-engine-light/", "Check engine light"), ("/failed-emissions-test/", "If you fail"), ("/emissions-test-cost/", "What the test costs"), ("/do-i-need-an-emissions-test/", "Do I need a test?")])
+        box = (f'<div class="answer no"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1C1B19"/><g fill="none" stroke="#FFD23F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">{ICON["no"]}</g></svg>'
+               f'<div><b class="v">Usually no, not while the check engine light is on</b><p>{code} turns that light on, and a lit light fails the computer (OBD) test in {len(sure)} states and D.C. We couldn\'t confirm it in {", ".join(unsure[:-1])} and {unsure[-1]}. Hawaii doesn\'t test emissions. '
+               f'Many states only test some counties: {link("/do-i-need-an-emissions-test/", "check yours by ZIP code")}.</p>{fee_line(c["cost"]).replace("<b>Cost</b>", "<b>Repair</b>")}<p class="src">Checked {read}. Sources are in each row of the table</p></div></div>')
+        srcs = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in c["src"]) + "</ul>"
+        body = (f'<article class="guide code"><h1>{code}: will your car pass inspection?</h1>{box}<nav class="toc" aria-label="Sections"><a href="#states">Rules by state</a><a href="#meaning">What it means</a><a href="#cost">Repair cost</a></nav>{ad()}'
+                f'{c["body"]}<h2 id="states">{code} and inspection, state by state</h2><p>These are the {NSTATES} states and D.C. that still have an inspection program. The other states don\'t require one. Pick yours:</p>{jump}{code_table(code)}'
+                f'<p class="src">"Not confirmed" means that no official page we read says it either way. Ask the station before you pay. Read {read}.</p>{c["after"]}<h2>Sources</h2><p>Each row of the table links to the state\'s own pages. For the rest:</p>{srcs}<h2>More help</h2>{others}</article>')
+        page(code_url(code), c["title"], c["desc"], body, [("/guides/", "Help"), ("/check-engine-light/", "Check engine light"), ("", code)])
 
 
 def states_index():
@@ -790,6 +827,7 @@ def build():
     for m in AREAS:
         metro_page(*m)
     guide_pages()
+    code_pages()
     text_pages()
     for u, (h, _) in pages.items():
         out = DIST / u.strip("/") / "index.html" if not u.endswith(".html") else DIST / u.strip("/")

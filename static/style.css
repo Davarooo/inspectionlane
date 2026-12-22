@@ -145,3 +145,6 @@ footer{border-top:1px solid var(--line)}footer .wrap{padding-top:24px;padding-bo
 .rank small{display:block;font-size:13px;font-weight:400;color:var(--mute)}.barcell{width:38%}.barcell i{display:inline-block;height:14px;border-radius:0 4px 4px 0;background:var(--ink);vertical-align:middle;min-width:2px}.barcell span{margin-left:8px;font-size:15px}
 .study .links.one{grid-template-columns:1fr}.study .three>div{flex:1 1 320px}.study .links li{padding:8px 0}
 @media(max-width:700px){.rank{font-size:15px}.rank th,.rank td{padding-right:10px}.barcell{width:30%;min-width:110px}.barcell i{height:12px}.rank .count{display:none}}
+.code .answer{margin-top:20px}.code .toc{margin-top:16px}.codes{font-size:15px;line-height:1.45}.codes tbody th{width:128px}.codes td{width:27%}.codes td:last-child{width:auto;padding-right:0}.codes .src{display:block;font-size:13px;margin-top:4px}
+.codes .go{display:block;font-weight:500;font-size:14px;padding:6px 0}.codes td.yes{font-weight:600}.codes tr{scroll-margin-top:90px}.codes tr:target{background:var(--soft)}
+@media(max-width:700px){.codes tbody th{font-size:19px;display:flex!important;justify-content:space-between;align-items:baseline}.codes td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mute)}.codes td{margin-top:8px}}
