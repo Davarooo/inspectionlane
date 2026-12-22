@@ -324,3 +324,15 @@ def test_virginia_says_how_to_find_a_safety_station():
     assert richmond[2][0][1] == "/virginia/#safety-stations"
     assert "list of safety stations" in data["t"][richmond[1][0][3]]
     assert all("safety-stations" not in x[1] for x in arlington[2])
+
+
+def test_code_pages(site):
+    active = {s["code"] for s in STATES if s["kind"] != "ended"}
+    assert set(build.RULES) == active
+    for who, fails, said, retest, src in build.RULES.values():
+        assert who and said and retest and src and all(u.startswith("https://") for _, u in src)
+        assert fails in ("yes", "unsure", "no") and said.startswith({"yes": "Yes", "unsure": "Not confirmed", "no": "No"}[fails])
+    for code, c in build.CODES.items():
+        h = site[build.code_url(code)]
+        assert h.count('<tr id="') == len(active) and set(c["extra"]) <= active
+        assert f'href="{build.code_url(code)}"' in site["/check-engine-light/"]
