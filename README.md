@@ -33,8 +33,8 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 - To accept a real big change: run it by hand with the state and "accept".
 - A pull request that touches `scripts/` runs the same thing without saving.
 - `places.tidy()` cleans spacing and stray punctuation in names and addresses when the site is built. The files keep the text of the state, because `coords.json` and `zip_fill.json` use it as a key.
-- `places.price()` is the "Cost" line of the answer box and the ZIP checker. Only Oregon publishes a price per shop: don't estimate the others.
-- The lists in `data/hand` (CO, DC, DE, IL, IN, OH, OR) are typed from a page: check them by hand and update their date in `data/checked.json`.
+- `places.price()` is the "Cost" line of the answer box and the ZIP checker. Only Oregon and Utah County publish a price per shop: don't estimate the others.
+- The lists in `data/hand` (CO, DC, DE, IL, IN, OR, and Weber and Cache counties in `ut/`) are typed from a page: check them by hand and update their date in `data/checked.json`.
 - Town names are corrected on import with `data/towns.json` (Census spellings, made by `import_towns.py`): "Prt Jffrsn Sta" and "Port Jeff Sta" are one town. Names without a sure match stay as the state wrote them.
 - A city page appears at 8 stations and stays down to 5. A page that disappears goes to `data/gone.json` and sends people to the page written next to it.
 
@@ -50,7 +50,6 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 | md.csv | https://opendata.maryland.gov/resource/7wvg-ezcw.csv |
 | az.json | ADEQ station layer on services.arcgis.com, linked from https://azdeq.gov/node/231 |
 | tx.json | https://www.dps.texas.gov/apps/rsd/vi/VIactiveStationLocator/default.aspx, read county by county |
-| slc.txt | Salt Lake County Health station PDF, as text |
 | ga.json | https://cleanairforce.app station finder, by `fetch_finders.py` |
 | va.json | https://testing.virginiavip.org station finder (its hours are the same default for every station, so they are left out) |
 | nv.json | https://dmvapp.nv.gov emissions station finder |
@@ -65,12 +64,15 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 | data/neighbors.json | Counties that touch each emissions county of TX, GA and PA, written by `import_neighbors.py` from https://www2.census.gov/geo/docs/reference/county_adjacency/county_adjacency2025.txt |
 | nm.json | The Google map embedded in https://cabq.gov/airquality/vehicle-emissions-testing |
 | hi.json | https://hidot.hawaii.gov/highways/ PDF of August 2025 |
-| data/hand | DE (four DMV locations), IL (the 31 sites of the Air Team locator, airteam.app/forms/locator.cfm, December 22, 2026), OR (7 DEQ stations, plus the "Hosts" table of deqtoo.org/Home/ParticipantList with each shop's fee, December 22, 2026; not the dealership, provider or fleet tables), CO, IN, OH, DC: links in `LISTS` in `src/places.py` |
+| oh.json | The map data in https://www.ohioecheck.info/locations: stations, OBD-only shops, kiosks, hours and positions |
+| ut.json, slc.txt | Salt Lake County PDF, https://www.aircheckdavis.org/InspectionStations and https://airquality.utahcounty.gov/station-search (with fees). Names of owners and mailing addresses are left out |
+| data/hand/ut | aircheckweber.org and aircheckcache.org, /InspectionStations, read in a browser on December 22, 2026: the first one sends an incomplete certificate chain |
+| data/hand | DE (four DMV locations), IL (the 31 sites of the Air Team locator, airteam.app/forms/locator.cfm, December 22, 2026), OR (7 DEQ stations, plus the "Hosts" table of deqtoo.org/Home/ParticipantList with each shop's fee, December 22, 2026; not the dealership, provider or fleet tables), CO (18 Air Care Colorado stations, plus the diesel stations of dmv.colorado.gov/licensed-diesel-emissions-testing-stations, without the three for heavy trucks only and one closed), IN, DC: links in `LISTS` in `src/places.py` |
 | zips | Census 2020 ZCTA relationship files and 2024 ZCTA gazetteer |
 
 North Carolina marks each station S, O or E without a legend. "Safety only" for S is our reading: S is 2,205 of the 2,759 stations outside the 19 emissions counties and only a few percent inside them.
 
-No list for Louisiana (the only one is from 2017), Maine and West Virginia (their pages don't publish one).
+No list for Louisiana (the only one is from 2017), Maine and West Virginia (their pages don't publish one). Virginia's list is emissions only: the State Police says no list of its ~4,200 safety stations is online (vsp.virginia.gov/bfo/find-a-safety-office/, read Dec 22, 2026), so its page explains how to find one.
 
 ## Map
 

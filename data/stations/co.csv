@@ -1,19 +1,53 @@
 name,address,city,zip,county,phone,type,hours
-Air Care Colorado Aurora,12042 E 30th Ave,Aurora,80010,Adams,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Northglenn,1950 E 112th Ave,Northglenn,80233,Adams,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Sheridan,2802 W Mansfield Ave,Sheridan,80110,Arapahoe,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Boulder,5655 Airport Blvd,Boulder,80301,Boulder,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Longmont,4040 Rogers Rd,Longmont,80503,Boulder,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Broomfield,11609 Teller St,Broomfield,80020,Broomfield,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Denver Lipan,2300 S Lipan St,Denver,80223,Denver,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Denver Southeast (Warren),10190 E Warren Ave,Denver,80231,Denver,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Castle Rock,541 Topeka Way,Castle Rock,80104,Douglas,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado County Line,8494 S Colorado Blvd,Littleton,80126,Douglas,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Parker,10199 Park Glenn Way,Parker,80134,Douglas,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Arvada,5185 Marshall St,Arvada,80002,Jefferson,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Golden,15335 W 44th Ave,Golden,80401,Jefferson,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Ken Caryl,10727 Centennial Rd,Littleton,80127,Jefferson,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Fort Collins,835 SE Frontage Rd,Fort Collins,80524,Larimer,(970) 247-8378,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Loveland,7001 N Franklin Ave,Loveland,80538,Larimer,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Dacono,5222 Silver Peak Ave,Dacono,80514,Weld,(303) 456-7090,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
-Air Care Colorado Greeley,2844 W 30th St,Greeley,80631,Weld,(970) 247-8378,,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Air Care Colorado Aurora,12042 E 30th Ave,Aurora,80010,Adams,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Chase Automotive Repair and Service,15601 E 6th Ave Suite 60,Aurora,80011,Adams,(303) 344-4670,Diesel only,
+J&J Diesel Dogs,15551 E 6th Ave Unit 70,Aurora,80011,Adams,(303) 364-4244,Diesel only,
+Dynoman Diesel Emissions,10420 E 106th Ave Unit B,Brighton,80601,Adams,(303) 288-4344,Diesel only,
+TransWest Truck Trailer RV,20770 E I-76 Frontage Rd,Brighton,80603,Adams,(303) 289-3161,Diesel only,
+Windway Diesel Emissions,4940 Oneida St,Commerce City,80022,Adams,(303) 385-1711,Diesel only,
+Akisp Diesel Emissions,2531 W 62nd Ct Unit K,Denver,80221,Adams,(720) 434-9343,Diesel only,
+Rocky Mountain Diesel Emissions,9999 Brighton Rd,Henderson,80640,Adams,(303) 288-5500,Diesel only,
+Air Care Colorado Northglenn,1950 E 112th Ave,Northglenn,80233,Adams,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+True Speed,11450 Huron St #R,Northglenn,80234,Adams,(303) 305-3752,Diesel only,
+Lake Arbor Automotive and Truck,9146 Marshall Pl,Westminster,80031,Adams,(303) 429-7700,Diesel only,
+Hannah's Master Tek,786 Dayton Street,Aurora,80010,Arapahoe,(303) 367-0707,Diesel only,
+Hinsdale Automotive,199 W Littleton Blvd,Littleton,80121,Arapahoe,(303) 617-0152,Diesel only,
+Air Care Colorado Sheridan,2802 W Mansfield Ave,Sheridan,80110,Arapahoe,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Air Care Colorado Boulder,5655 Airport Blvd,Boulder,80301,Boulder,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Al's Front Range Diesel,1115 Bowen Cir,Longmont,80501,Boulder,(303) 776-6469,Diesel only,
+Air Care Colorado Longmont,4040 Rogers Rd,Longmont,80503,Boulder,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Air Care Colorado Broomfield,11609 Teller St,Broomfield,80020,Broomfield,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Test My Diesel,11705 Teller St Suite F,Broomfield,80020,Broomfield,(303) 460-7786,Diesel only,
+Straightline Auto & Diesel,2211 E 49th Ave,Denver,80216,Denver,(720) 355-7164,Diesel only,
+Air Care Colorado Denver Lipan,2300 S Lipan St,Denver,80223,Denver,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Central Denver Diesel Emission,1400 W Alameda Ave,Denver,80223,Denver,(303) 525-8490,Diesel only,
+L&N Diesel Emission Testing and Repair,1700 W Mississippi Ave,Denver,80223,Denver,(303) 937-8485,Diesel only,
+Air Care Colorado Denver Southeast (Warren),10190 E Warren Ave,Denver,80231,Denver,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Air Care Colorado Castle Rock,541 Topeka Way,Castle Rock,80104,Douglas,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+H&M Transmission and Automotive,500 2nd St,Castle Rock,80104,Douglas,(303) 663-5578,Diesel only,
+Excel Diesel and SUV,736 Castleton Rd Unit C,Castle Rock,80109,Douglas,(720) 524-6221,Diesel only,
+Branch Automotive and Diesel Emissions,6030 E County Line Rd,Highlands Ranch,80126,Douglas,(303) 771-2224,Diesel only,
+Air Care Colorado County Line,8494 S Colorado Blvd,Littleton,80126,Douglas,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Air Care Colorado Parker,10199 Park Glenn Way,Parker,80134,Douglas,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Excel Diesel and SUV,9078 S Woodman Way Suite D,Parker,80134,Douglas,(303) 400-6040,Diesel only,
+Diesel Repair & Performance,6250 E Pine Lane Unit B,Parker,80138,Douglas,(303) 841-6527,Diesel only,
+Exhaust Readers,4202 N Nevada Ave,Colorado Springs,80907,El Paso,(719) 260-6629,Diesel only,
+Exhaust Readers II,5150 Edison Ave,Colorado Springs,80915,El Paso,(719) 574-7063,Diesel only,
+Premier RV and Trailer Sales,11145 E US Hwy 24,Falcon,80831,El Paso,(719) 425-2284,Diesel only,
+Air Care Colorado Arvada,5185 Marshall St,Arvada,80002,Jefferson,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Air Care Colorado Golden,15335 W 44th Ave,Golden,80401,Jefferson,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Air Care Colorado Ken Caryl,10727 Centennial Rd,Littleton,80127,Jefferson,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Excel Diesel,7591 Shaffer Pkwy Unit A,Littleton,80127,Jefferson,(303) 904-1500,Diesel only,
+Mountain Air Emissions,19356 Goddard Ranch Court,Morrison,80465,Jefferson,(303) 697-6850,Diesel only,
+"Performance Wise, Inc",4395 Xenon St,Wheat Ridge,80033,Jefferson,(720) 898-0808,Diesel only,
+Air Care Colorado Fort Collins,835 SE Frontage Rd,Fort Collins,80524,Larimer,(970) 247-8378,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Houska Automotive Services,899 Riverside Ave,Fort Collins,80524,Larimer,(970) 482-0156,Diesel only,
+"Lundstedt Automotive, Inc",1401 E Lincoln Ave,Fort Collins,80524,Larimer,(970) 221-9400,Diesel only,
+Engle Automotive,808 N Denver Ave,Loveland,80537,Larimer,(970) 635-9760,Diesel only,
+Proformance Diesel & Auto Repair,1119 S Garfield Ave,Loveland,80537,Larimer,(970) 667-7396,Diesel only,
+Air Care Colorado Loveland,7001 N Franklin Ave,Loveland,80538,Larimer,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Air Care Colorado Dacono,5222 Silver Peak Ave,Dacono,80514,Weld,(303) 456-7090,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Air Care Colorado Greeley,2844 W 30th St,Greeley,80631,Weld,(970) 247-8378,Gas vehicles,Mon to Fri: 8 am - 5:30 pm; Sat: 8 am - 1 pm; Sun: Closed
+Greeley Automotive Machine,404 8th Ave,Greeley,80631,Weld,(970) 352-4342,Diesel only,
+"Rocky Mountain Diesel Services, Inc",150 E 18th St,Greeley,80631,Weld,(970) 356-2672,Diesel only,
+JG's Diesel Emissions Testing,13790 E I-25 Frontage Rd Unit D3,Longmont,80504,Weld,(720) 487-8997,Diesel only,

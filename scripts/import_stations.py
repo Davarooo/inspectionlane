@@ -205,6 +205,9 @@ def md_rows():
         yield row(x["name"].replace(" - VEIP Station", "") + " VEIP station", m[1], cty, m[3], county, x["phone"], "Self-service kiosk" if x["kiosk"] == "Yes" else "", re.sub(r"\s+", " ", hours).strip(), keep=True), [float(x["pointy"]), float(x["pointx"])]
 
 
+AZ_ZIP = {"M01": "85306", "M13": "85286", "M14": "85374"}  # as myazcar.com, the station operator, gives them
+
+
 def az():
     for f in json.load(open(RAW / "az.json"))["features"]:
         a = f["attributes"]["ADDRESS"]
@@ -213,7 +216,7 @@ def az():
             print("skip", a)
             continue
         code = f["attributes"]["ID"]
-        yield row(f"{m[2]} emissions station {code}", m[1], m[2], m[3], "Pima" if code.startswith("P") else "Pinal" if m[2] == "Apache Junction" else "Maricopa", keep=True)
+        yield row(f"{m[2]} emissions station {code}", m[1], m[2], AZ_ZIP.get(code, m[3]), "Pima" if code.startswith("P") else "Pinal" if m[2] == "Apache Junction" else "Maricopa", keep=True)
 
 
 def tx():
@@ -223,11 +226,30 @@ def tx():
                 yield row(n, a, c, "", title(county), p, "Commercial inspections too" if "C" in t.replace("OBD", "") else "")
 
 
+ZIPS = json.loads((OUT.parent / "zips.json").read_text(encoding="utf-8"))
+UT_CLOSED = re.compile(r"school district|\bafb\b|hafb|air force|enbridge|closed|\bmobile|on demand|on the spot", re.I)  # fleets, places behind a gate and services that come to you
+
+
+def money(x):
+    return f"${x:g}" if x == int(x) else f"${x:.2f}"
+
+
 def ut():
     for line in open(RAW / "slc.txt"):
         m = re.match(r"(\S.*?)\s{2,}(\S.*?)\s{2,}(\S.*?)\s{2,}(84\d{3})\s+(\(\d{3}\) ?\d{3}-\d{4})?", line)
         if m:
             yield row(m[1], m[2], m[3], m[4], "Salt Lake", m[5])
+    d = json.load(open(RAW / "ut.json"))
+    for name, address, town, z, ph in d["Davis"]:
+        if "Davis" in ZIPS.get(z, ("", []))[1] and not UT_CLOSED.search(f"{name} {town}"):
+            address = re.sub(r"(\bWeb\b|, Kaysville).*", "", address)
+            yield row(name, address, {"HAFB": "Hill AFB", "Farminton": "Farmington"}.get(title(town), town), z, "Davis", ph)
+    for name, address, town, z, ph, fee, old in d["Utah"]:
+        if not UT_CLOSED.search(name):
+            says = f"Test fee: {money(fee)}" + (f" ({money(old)} for 1995 and older)" if old and old != fee else "") if fee else ""
+            yield row(name, address, town, z, "Utah", ph, hours=says)
+    for f in sorted((OUT.parent / "hand" / "ut").glob("*.csv")):
+        yield from csv.DictReader(open(f, encoding="utf-8"))
 
 
 def trade(name):
@@ -438,13 +460,46 @@ def hi():
             yield row(name, address, HI_CITY.get(town, town), z, county, ph)
 
 
+OH_CITY = {"Warrensville": "Warrensville Heights", "Warrensville Hts": "Warrensville Heights", "Cleveland Hts": "Cleveland Heights", "Auburn Twp": "Chagrin Falls", "Rootstown": "Ravenna", "N Olmsted": "North Olmsted", "N Ridgeville": "North Ridgeville", "Olmsted Twp": "Olmsted Township"}
+OH_ZIP = {"10632 Auburn Rd": "44024", "5093 S Prospect St": "44272"}  # the station page and the kiosk page of the same site disagree
+
+
+def oh_hours(s):
+    s = re.sub(r"\*?by appointment only.*", "by appointment only", re.sub(r" - Power Outage[^;]*", "", s))
+    s = re.sub(r"\bM ?- ?Fr?\b", "Mon to Fri:", re.sub(r"\bM ?- ?Sa\b", "Mon to Sat:", re.sub(r"\bM-Th\b", "Mon to Thu:", s)))
+    s = re.sub(r"(?<!to )\bSa\b\.?", "; Sat:", re.sub(r"\bSu\b", "; Sun:", re.sub(r"(?<=\.) F (?=\d)", "; Fri: ", s)))
+    s = re.sub(r"(\d) ?([ap])\.?m\b\.?", r"\1 \2m", re.sub(r"(\d) ?(AM|PM)\b", lambda m: f"{m[1]} {m[2].lower()}", s))
+    s = re.sub(r"(\d) ?([ap])(?=[ ;-])", r"\1 \2m", s).replace(":00", "")
+    s = re.sub(r" ?(?:-| to )(?= ?\d) ?", " - ", s.replace("24 Hours / 7 Days a Week", "Open 24 hours, 7 days a week"))
+    return re.sub(r"\s*;[\s;]*", "; ", re.sub(r"\s+", " ", s)).strip("; ").replace(" by app", ", by app")
+
+
+def oh():
+    def rows():
+        for company, name, where, ph, kind, hours, lat, lon in json.load(open(RAW / "oh.json")):
+            address, town, z = re.match(r"(.+?)\s{2,}(.+?), (?:OH|Ohio) (\d{5})", where).groups()
+            address = title(address.replace("1460W 130th", "1460 W 130th")).replace(".", "")
+            town = OH_CITY.get(town, town)
+            z = OH_ZIP.get(address, z)
+            full, kiosk = "Full-Service" in kind, "Kiosk" in company
+            company = f"E-Check station, {town}" if full else f"E-Check kiosk, {town}" if kiosk else company
+            kind = "Full service and 24-hour kiosk" if full and "Self-Service" in kind else "Full service" if full else "Self-service kiosk" if kiosk else "OBD-only shop"
+            county = next(c for c in [*(ZIPS[z][1] if z in ZIPS else []), *TOWNS["OH"].get(town, [])] if c in OH_COUNTIES)
+            r = row(company, address, town, z, county, ph, kind, oh_hours(hours), keep=True)
+            yield r, [round(lat, 6), round(lon, 6)]
+    return points("oh", rows())
+
+
+OH_COUNTIES = {"Cuyahoga", "Geauga", "Lake", "Lorain", "Medina", "Portage", "Summit"}
+
+
 def hand(code):
     """Short lists typed from an official page (see data/hand/*.csv and the README for the link and date)."""
     return list(csv.DictReader(open(OUT.parent / "hand" / f"{code}.csv", encoding="utf-8")))
 
 
 if __name__ == "__main__":
-    for fn in (ca, ny, nj, md, az, tx, ut, ga, va, nv, nc, wi, ct, ma, mo, ri, vt, nm, pa, hi):
+    for fn in (ca, ny, nj, md, az, tx, ut, ga, va, nv, nc, wi, ct, ma, mo, ri, vt, nm, pa, hi, oh):
         if len(sys.argv) < 3 or fn.__name__ in sys.argv[2:]:
             write(fn.__name__, fn())
     for f in sorted((OUT.parent / "hand").glob("*.csv")):

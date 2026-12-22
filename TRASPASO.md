@@ -15,7 +15,7 @@
 
 **Sin dato oficial verificado:** tarifas por condado en Utah, tarifa de emisiones en Virginia, precio en Indiana y Wisconsin, ZIP exactos de California fuera de los 34 condados de la DMV.
 
-**Actualización automática:** cada lunes (`refresh.yml`, explicado en el README). Lee 20 listas oficiales, conserva la anterior si algo no cuadra y publica sola. CO, DC, DE, IL, IN, OH y OR son listas cortas a mano: revisarlas de vez en cuando.
+**Actualización automática:** cada lunes (`refresh.yml`, explicado en el README). Lee 21 listas oficiales, conserva la anterior si algo no cuadra y publica sola. CO, DC, DE, IL, IN, OR y dos condados de Utah (Weber y Cache) son listas cortas a mano: revisarlas de vez en cuando.
 
 **Medición de visitas:** `CLOUDFLARE` en `src/build.py` (vacío = no se mide). Al llenarlo aparece también el apartado de la página de privacidad.
 
@@ -23,7 +23,7 @@
 
 **Condados con emisiones (22 dic 2026):** los 56 de Texas, Georgia y Pensilvania (`FULL_COUNTY`) tienen página con todas sus estaciones, reglas del condado, oficina donde renovar y condados vecinos que prueban o no (`full_county_page()`, `data/neighbors.json`). En Pensilvania salen primero las que hacen emisiones. Falta: ninguna página oficial dice si en Texas vale probar en otro condado, así que no se afirma.
 
-**Listas:** Sin lista: Luisiana (la única es de 2017), Maine y Virginia Occidental. La de Pensilvania es de seguridad; quién hace emisiones sale de las listas por condado de drivecleanpa.state.pa.us, cruzadas por número de estación y ZIP (6.422 de 11.270).
+**Listas:** Sin lista: Luisiana (la única es de 2017), Maine y Virginia Occidental. Virginia solo tiene la de emisiones: su Policía Estatal dice que no hay lista en línea de los ~4.200 talleres de seguridad, y la página explica cómo encontrar uno y da los 7 teléfonos oficiales. La de Pensilvania es de seguridad; quién hace emisiones sale de las listas por condado de drivecleanpa.state.pa.us, cruzadas por número de estación y ZIP (6.422 de 11.270).
 
 **Paso 1 de la auditoría (21 dic 2026):** emisiones en Pensilvania, tarifas de Texas, años de Georgia para 2027, ZIP del Censo para Texas, Georgia y Vermont (`data/zip_fill.json`), enlaces a todos los ZIP de cada ciudad y campo `bring` ("qué llevar") en 17 estados, con la guía `/what-to-bring/`. Los demás estados no lo dicen en las páginas leídas. Luisiana queda fuera hasta ver las normas de enero de 2027. En enero de 2028 cambian los años de Georgia.
 

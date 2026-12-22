@@ -14,7 +14,7 @@ MIN_CITY, MIN_COUNTY = 8, 3
 FULL_COUNTY = ("TX", "GA", "PA")  # their counties with an emissions test get a page with every station and the local rules
 KEEP_CITY = 5  # a city page that is already published stays while it has this many
 # State-run networks: a handful of stations with official hours, so every town with one gets a page.
-PARTNER = {"DEQ Too shop", "Partner shop", "Air Team kiosk"}  # extra places next to the stations the state program runs
+PARTNER = {"DEQ Too shop": "DEQ Too shop", "Partner shop": "partner shop", "Air Team kiosk": "Air Team kiosk", "OBD-only shop": "OBD-only shop", "Diesel only": "diesel station"}  # extra places next to the stations the state program runs
 NETWORK = {"CO", "MD", "AZ", "OH", "IN", "OR", "IL", "WI", "CT", "DE"}
 CITY_COUNTIES = {"Baltimore City", "St. Louis City", "District of Columbia"}
 BOROUGH = {"Kings": "Brooklyn (Kings County)", "New York": "Manhattan (New York County)", "Richmond": "Staten Island (Richmond County)",
@@ -26,13 +26,13 @@ LISTS = {
     "NY": ("New York Open Data, DMV facilities", "https://data.ny.gov/d/nhjr-rpi2", "Active public inspection stations."),
     "NJ": ("NJ Open Data, inspection facilities", "https://data.nj.gov/d/t6tk-mr48", "State stations and licensed private garages."),
     "TX": ("Texas DPS station locator", "https://www.dps.texas.gov/apps/rsd/vi/VIactiveStationLocator/default.aspx", "Active stations in the 18 emissions counties. The state gives no ZIP codes: we add them from Census Bureau street files where the address matches."),
-    "UT": ("Salt Lake County Health Department", "https://www.saltlakecounty.gov/health/air-quality/vehicle/", "Salt Lake County stations only."),
+    "UT": ("the health department of each county", "https://dmv.utah.gov/register/emission-offices/", "Each county runs its own program and keeps its own list. Services that only come to you aren't shown."),
     "MD": ("Maryland Open Data, VEIP locations", "https://opendata.maryland.gov/d/7wvg-ezcw", "All VEIP stations."),
     "AZ": ("Arizona Department of Environmental Quality", "https://azdeq.gov/node/231", "State emissions stations in the Phoenix and Tucson areas."),
-    "CO": ("Air Care Colorado", "https://aircarecolorado.com/index.php?cID=1202", "Air Care Colorado centers. Diesel stations are separate."),
+    "CO": ("Air Care Colorado", "https://aircarecolorado.com/index.php?cID=1202", "Air Care Colorado tests gas vehicles at 18 stations, and its RapidScreen roadside units change place every week. Diesels go to the stations marked \u201cDiesel only\u201d, from the list of the Colorado DMV (dmv.colorado.gov)."),
     "IN": ("Indiana BMV, Clean Air Car Check", "https://www.in.gov/bmv/branch-locations-and-hours/bmv-branch-map/clean-air-car-check-stations/", "All Clean Air Car Check stations."),
     "OR": ("Oregon DEQ, DEQ Too participant list", "https://deqtoo.org/Home/ParticipantList", "DEQ stations take every car. DEQ Too shops are self-service: 2005 and newer cars only, and not for a first Oregon registration. Each shop sets its own fee, shown as published on December 22, 2026."),
-    "OH": ("Ohio EPA, E-Check annual report 2023 (archived copy)", "https://web.archive.org/web/2025/https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/2023-Annual-Report.pdf", "Full-service stations as listed in the 2023 report. Confirm on ohioecheck.org before you drive."),
+    "OH": ("Ohio E-Check, testing locations", "https://www.ohioecheck.info/locations", "Full-service stations test every vehicle. OBD-only shops and kiosks do the plug-in test, the one most cars from 1996 on get."),
     "GA": ("Georgia's Clean Air Force", "https://cleanairforce.com/motorists/before-you-test/testing-locations", "Active emissions stations. ZIP codes come from Census Bureau street files."),
     "VA": ("Virginia's emissions station finder", "https://testing.virginiavip.org/FindATestCenter", "Emissions stations in Northern Virginia. Safety-only shops aren't on this list."),
     "NV": ("Nevada DMV station search", "https://dmvapp.nv.gov/DMV/OBL/Business_Reports/Pages/BusinessLicenses.aspx?LT=EPES", "Licensed emission stations."),
@@ -107,10 +107,14 @@ def verdict(st, county=None):
     if inside:
         if s["kind"] == "both":
             return "yes", f"Yes. {here} needs safety and emissions.", s["lead"]
+        if st == "UT":
+            return "yes", f"Yes, {here} tests emissions.", "Vehicles six years old and older, every two years." if county == "Cache" else "Vehicles past six years old, every year. Newer ones every two years: even model years in even years, odd in odd years."
         return "yes", f"Yes, {here} tests emissions.", f"{re.sub(' registered in (those counties|Lake or Porter County|the 25 counties|the five parishes)', '', s['needs'][0])}. {s['freq']}"
+    if st == "VA":
+        return "yes", f"Safety yes, emissions no in {here}.", "Every 12 months. The state doesn't publish a list of safety stations: try a new car dealership, or a garage with the large white sign with blue lettering."
     if s["kind"] == "both":
         return "yes", f"Safety yes, emissions no in {here}.", s["lead"]
-    extra = " Commercial vehicles still need a safety inspection." if st == "TX" else ""
+    extra = " Commercial vehicles still need a safety inspection." if st == "TX" else " Diesels are different: parts of this county do test them, at a diesel station." if (st, county) == ("CO", "El Paso") else ""
     return "no", f"No emissions test in {here}.", f"{s['name']} only tests in some areas. {s['where']}{extra}"
 
 
@@ -124,6 +128,10 @@ def cost(st, county=""):
         return "$37 at most for a 1996 or newer car: $10 safety plus $27 emissions." if metro else "$21 at most for a 1996 or newer car: $10 safety plus $11 emissions."
     if st == "NC" and county and county not in s["counties"]:
         return "Up to $30 where the emissions test is included. Your county only needs the safety part, so ask the station for that price"
+    if st == "UT" and county == "Utah":
+        return "Each station sets its own price, most of them $35 to $50. The county publishes it, so you can see it next to each station."
+    if st == "UT" and county:
+        return "Each station sets its own price, so ask before you go."
     if st == "NV" and county in ("Clark", "Washoe"):
         return f"Up to ${'84.50' if county == 'Clark' else '77.00'} for a gas car or light truck in 2027, certificate included."
     if st == "OR" and county:
