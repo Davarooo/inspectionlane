@@ -13,12 +13,14 @@
 
 **Vigilar:** Ohio y Carolina del Norte (posible fin del test si la EPA aprueba), Luisiana (cambio el 1 ene 2027), precio de VEIP en Maryland, máximos de Nevada 2027, lista de Ohio (es de 2023).
 
-**Sin dato oficial verificado:** tarifa en Travis y Williamson (TX), tarifas por condado en Utah, tarifa de emisiones en Virginia, precio en Indiana y Wisconsin, ZIP exactos de California fuera de los 34 condados de la DMV.
+**Sin dato oficial verificado:** tarifas por condado en Utah, tarifa de emisiones en Virginia, precio en Indiana y Wisconsin, ZIP exactos de California fuera de los 34 condados de la DMV.
 
 **Actualización automática:** cada lunes (`refresh.yml`, explicado en el README). Lee 20 listas oficiales, conserva la anterior si algo no cuadra y publica sola. CO, DC, DE, IL, IN, OH y OR son listas cortas a mano: revisarlas de vez en cuando.
 
 **Medición de visitas:** `CLOUDFLARE` en `src/build.py` (vacío = no se mide). Al llenarlo aparece también el apartado de la página de privacidad.
 
-**Listas:** Sin lista: Luisiana (la única es de 2017), Maine y Virginia Occidental. La de Pensilvania es de seguridad y no indica quién hace emisiones.
-
 **Facilidad de uso (21 dic 2026):** al escribir un ZIP salen las 5 estaciones más cercanas aptas para ese condado (`suits()`), y las listas se ordenan por cercanía. El buscador entiende apodos, erratas y pueblos sin página propia. En el móvil hay menú en todas las páginas y el mapa no atrapa el dedo hasta tocarlo.
+
+**Listas:** Sin lista: Luisiana (la única es de 2017), Maine y Virginia Occidental. La de Pensilvania es de seguridad; quién hace emisiones sale de las listas por condado de drivecleanpa.state.pa.us, cruzadas por número de estación y ZIP (6.422 de 11.270).
+
+**Paso 1 de la auditoría (21 dic 2026):** emisiones en Pensilvania, tarifas de Texas, años de Georgia para 2027, ZIP del Censo para Texas, Georgia y Vermont (`data/zip_fill.json`), enlaces a todos los ZIP de cada ciudad y campo `bring` ("qué llevar") en 17 estados, con la guía `/what-to-bring/`. Los demás estados no lo dicen en las páginas leídas. Luisiana queda fuera hasta ver las normas de enero de 2027. En enero de 2028 cambian los años de Georgia.

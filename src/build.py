@@ -23,6 +23,7 @@ ADSENSE = "pub-1997024368338369"
 CLOUDFLARE = "8042707b3f194eb39e8e027441008130"  # public token of Cloudflare Web Analytics; empty = visits are not measured
 INDEXNOW = "3e31deaf075244f19618105730337152"
 SHOWN = 20
+BIG = 100  # from this many stations on, a city page folds its ZIP codes
 TODAY = date.today().isoformat()
 
 
@@ -178,7 +179,7 @@ def know(st, where, county=""):
     """Short cards built only from fields the official pages filled in."""
     s = BY[st]
     u = state_url(st)
-    cards = [("What it costs", cost(st, county), u + "#cost"), ("Who is exempt", "; ".join(s["exempt"][:2]), u + "#exempt"), ("If you fail", s["fail"][0] if s["fail"] else "", u + "#fail"),
+    cards = [("What it costs", cost(st, county), u + "#cost"), ("Who is exempt", "; ".join(s["exempt"][:2]), u + "#exempt"), ("What to bring", ". ".join(x.rstrip(".") for x in s["bring"][:2]), u + "#bring"), ("If you fail", s["fail"][0] if s["fail"] else "", u + "#fail"),
              ("Check engine light on?", "Fix it first. On cars that get the plug-in test, a light that stays on is a fail." if s["kind"] != "safety" else "", "/check-engine-light/"),
              ("Electric or diesel?", " ".join(x for x in ("Electric: " + s["ev"] if s["ev"] else "", "Diesel: " + s["diesel"] if s["diesel"] else "") if x), u + "#types"),
              ("New here, or just bought the car?", s["new"][0] if s["new"] else "", u + "#new"), ("How often", s["freq"], u + "#often")]
@@ -220,7 +221,7 @@ def city_page(c):
         intro = f"{plural(total, noun)} on the official list"
         if len(zc) > 1:
             z, k = zc.most_common(1)[0]
-            intro += f", across {len(zc)} ZIP codes. {z} has the most, with {k}."
+            intro += f", across {len(zc)} ZIP codes." + (f" {z} has the most, with {k}." if zc.total() == total else "")
         else:
             intro += "."
         only = sum(r["type"] == "Test only" for r in rows)
@@ -233,7 +234,7 @@ def city_page(c):
         if st == "MO" and county in s["counties"]:
             intro += f" {n(both)} of them also {'tests' if both == 1 else 'test'} emissions."
         if st == "PA" and county in s["counties"]:
-            intro += " Ask if the shop also tests emissions: you need both here."
+            intro += f" {n(both)} of them also {'tests' if both == 1 else 'test'} emissions, and you need both here."
         lst = station_list(rows, st)
     h1 = f"{term} in {name}"
     title = f"{term} in {name}, {st}: {plural(total, 'Station')} (2026)"
@@ -241,7 +242,13 @@ def city_page(c):
         what = "Car Inspection" if st == "DE" else "VEIP Emissions Testing" if st == "MD" else "Emissions Testing"
         title = f"{what} in {name}, {st}: {'Hours and Address' if rows[0]['hours'] else 'Stations and Rules'}"
     desc = f"{intro} Addresses, {'phones, ' if rows[0]['phone'] else ''}fees, exemptions and what to do if you fail in {name}, {s['name']}."
-    zipsec = f'<div><h3>Closest to a ZIP code</h3>{chips([(f"#zip-{z}", z) for z, _ in sorted(zc.most_common(24))])}</div>' if len(zc) > 1 and total > SHOWN else ""
+    def zip_chips(codes):
+        return chips([(f"#zip-{z}", f"{z} ({k})") for z, k in sorted(codes)])
+
+    by_zip = zip_chips(zc.items()) if len(zc) > 1 and total > SHOWN else ""
+    if len(zc) > 12 and total > BIG:
+        by_zip = f"{zip_chips(zc.most_common(9))}<details><summary>All {len(zc)} ZIP codes</summary>{by_zip}</details>"
+    zipsec = f"<div><h3>Closest to a ZIP code</h3>{by_zip}</div>" if by_zip else ""
     if near:
         ns = [(o["url"], o["name"]) for _, o in near]
     else:
@@ -263,6 +270,8 @@ def county_page(c):
     term = TERM.get(st, "Emissions testing")
     total = len(c["rows"])
     lead = f"{plural(total, 'station')} in {plural(len(inside), 'place')} across {label}." if len(inside) > 1 else f"{plural(total, 'station')} in {label}."
+    if st == "PA" and name in s["counties"]:
+        lead += f" {n(sum(r['type'] == 'Safety and emissions' for r in c['rows']))} of them also test emissions."
     table = ""
     if big:
         table = f'<section><h2>Cities in {e(label)}</h2><ul class="links">' + "".join(f"<li>{link(o['url'], o['name'])}<span>{plural(len(o['rows']), 'station')}</span></li>" for o in big) + "</ul></section>"
@@ -336,7 +345,7 @@ def state_page(s):
         secs.append(("counties", "Where it applies", f"<p>{e(s['where'])}</p>"))
     types = "".join(f"<dt>{t}</dt><dd>{e(s[k])}</dd>" for t, k in (("Electric", "ev"), ("Diesel", "diesel"), ("Classic", "classic")) if s[k])
     secs += [("needs", "Who needs it", ul(s["needs"])), ("exempt", "Who is exempt", ul(s["exempt"])), ("often", "How often", f"<p>{e(s['freq'])}</p>" if s["freq"] else ""),
-             ("cost", "What it costs", ul(s["cost"])), ("fail", "If you fail", ul(s["fail"]) + ('<p><a href="/failed-emissions-test/">What to do after a failed test, step by step</a></p>' if s["fail"] else "")),
+             ("cost", "What it costs", ul(s["cost"])), ("bring", "What to bring", ul(s["bring"]) + ('<p><a href="/what-to-bring/">What other states ask for</a></p>' if s["bring"] else "")), ("fail", "If you fail", ul(s["fail"]) + ('<p><a href="/failed-emissions-test/">What to do after a failed test, step by step</a></p>' if s["fail"] else "")),
              ("new", "Just moved or just bought the car", ul(s["new"])), ("types", "Electric, diesel and classic cars", f"<dl>{types}</dl>" if types else "")]
     secs = [x for x in secs if x[2]]
     where_ = verdict(st)[2].replace(s["lead"], "").strip()
@@ -508,7 +517,7 @@ def suits(st, county, r):
     if verdict(st, county if s["counties"] else None)[0] == "no":
         return False
     if county in s["counties"]:
-        return r["type"] != "Safety only" if st == "NC" else r["type"] == "Safety and emissions" if st == "MO" else True
+        return r["type"] != "Safety only" if st == "NC" else r["type"] == "Safety and emissions" if st in ("MO", "PA") else True
     return True
 
 

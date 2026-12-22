@@ -414,12 +414,12 @@ PA_CITY = {"DU BOIS": "DuBois", "DUBOIS": "DuBois", "PEACHBOTTOM": "Peach Bottom
 
 
 def pa():
-    for county, name, where, ph, cars in json.load(open(RAW / "pa.json")):
+    for county, name, where, ph, cars, emissions in json.load(open(RAW / "pa.json")):
         m = re.match(r"(.+?)\s*(?:P\.? ?O\.? BOX \S+)?\s*,\s+([^,]+) PA (\d{5})", where)
         if cars and m and not re.match(r"P\.? ?O\.? BOX", m[1]):
             town = re.sub(r"^MC (?=[A-Z])", "MC", m[2])
             town = re.sub(r"^([NSEW]) ", lambda d: {"N": "NORTH ", "S": "SOUTH ", "E": "EAST ", "W": "WEST "}[d[1]], town)
-            r = row(trade(name), m[1], town, m[3], {"MCKEAN": "McKean", "NORTHUMBERLAN D": "Northumberland"}.get(county, county.title()), ph)
+            r = row(trade(name), m[1], town, m[3], {"MCKEAN": "McKean", "NORTHUMBERLAN D": "Northumberland"}.get(county, county.title()), ph, "Safety and emissions" if emissions else "")
             r["city"] = PA_CITY.get(town, r["city"])
             yield r
 
