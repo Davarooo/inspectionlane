@@ -35,6 +35,7 @@ RI = "https://www.riinspection.org/Pages/InspectionStations.aspx"
 VT = "https://www.vt-avip.com/VTPublicWeb/stationLocator"
 NM = "https://www.google.com/maps/d/kml?mid=1lvn_nV0OIbTKwUDGaaMi_ULsBz4eMSY&forcekml=1"  # the map embedded in cabq.gov/airquality/vehicle-emissions-testing
 PA = "https://docs.penndot.pa.gov/Public/DVSPubsForms/New%20Safety%20Station.pdf"
+PA_TESTS = "http://www.drivecleanpa.state.pa.us/stations/"  # the site has no https
 VT_TOWNS = "https://www2.census.gov/geo/docs/reference/codes2020/national_cousub2020.txt"
 HI = "https://hidot.hawaii.gov/highways/files/2025/08/Cars-and-Trucks-Active-Station-Listing.pdf"
 HI_PAGE = "https://hidot.hawaii.gov/highways/library/motor-vehicle-safety-office/"
@@ -247,6 +248,25 @@ def pdf(url, *args):
     return subprocess.run(["pdftotext", *args, "-", "-"], input=raw(url), stdout=subprocess.PIPE, check=True).stdout.decode()
 
 
+def pa_tests():
+    """Station number -> (ZIP code, whether it does the emissions test) from the county lists of the emissions program.
+
+    O is the plug-in test, V the visual check. The eight northern counties only ask for the visual check; the others need the plug-in one."""
+    out = {}
+    for region in ("nr", "sc", "se", "sw", "non"):
+        files = sorted(set(re.findall(rf'href="({region}_(?!top)[^"]+\.pdf)"', get(f"{PA_TESTS}stations_{region}.htm"), re.I)))
+        assert files, region
+        for f in files:
+            n = 0
+            for line in pdf(PA_TESTS + f, "-layout").splitlines():
+                m = re.match(r"\s*([A-Z0-9]{1,4})\s{2,}\S.*?\s(\d{5})\s.*?\b([OVT](?:,[OVT])*)\s*$", line)
+                if m:
+                    n += 1
+                    out[m[1]] = m[2], "O" in m[3] or region == "nr"
+            assert n or region == "non", f  # one or two of those have no stations
+    return out
+
+
 def pa():
     """A 560-page table. Each word goes to the column it starts in and to the row whose station number is closest in height."""
     pages = defaultdict(list)
@@ -255,14 +275,20 @@ def pa():
         if f[0] == "5" and 200 < float(f[7]) < 800:  # below the header, above the page number
             pages[int(f[1])].append((round(float(f[7])), float(f[6]), f[11]))
     edges = (130, 270, 305, 488, 660, 740, 790)  # county, name, number, address, mailing address, phone, inspects cars
-    out = []
+    tests, out, found = pa_tests(), [], 0
     for words in pages.values():
         tops = sorted(y for y, x, _ in words if 270 < x < 305)
         table = [[[] for _ in range(8)] for _ in tops]
         for y, x, w in words:
             table[min(range(len(tops)), key=lambda i: abs(tops[i] - y))][sum(x >= e for e in edges)].append((y, x, w))
-        out += [[" ".join(w for _, _, w in sorted(c)) for c in (r[0], r[1], r[3], r[5], r[6])] for r in table]
+        for r in table:
+            county, name, number, address, _, phone, cars, _ = (" ".join(w for _, _, w in sorted(c)) for c in r)
+            z, emissions = tests.get(number, ("", False))
+            same = bool(z) and f" PA {z}" in address  # the same number and the same ZIP code
+            found += same
+            out.append([county, name, address, phone, cars, same and emissions])
     assert all(re.search(r" PA \d{5}", r[2]) for r in out)
+    assert found > len(tests) * .9, (found, len(tests))
     return out
 
 
