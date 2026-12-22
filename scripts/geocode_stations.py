@@ -6,6 +6,7 @@ Matches the street address against the Census Bureau's TIGER/Line address ranges
 A station is placed only when the house number falls inside a range of the same street, in the right ZIP code or close to
 its city, and every match agrees on the spot. The point published in the state's own file or finder
 fills the gaps (NY, GA, VA, NC, MA, WI, CT, NM).
+Texas, Vermont and part of Georgia list no ZIP codes: data/zip_fill.json keeps the one the Census gives to that side of the block.
 Anything doubtful stays off the map: the page lists it without a pin.
 """
 import csv
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from places import km, load  # noqa: E402
 
+ZIP_FILL = ROOT / "data" / "zip_fill.json"
 CACHE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
 TIGER = "https://www2.census.gov/geo/tiger/TIGER2025/ADDRFEAT/tl_2025_{}_addrfeat.zip"
 COUNTIES = "https://www2.census.gov/geo/docs/reference/codes2020/national_county2020.txt"
@@ -138,7 +140,7 @@ def along(line, f):
 
 
 def place(r, near, feats, town):
-    """Position of one station, or None. `near` is the middle of its ZIP code or city; `town` maps a ZIP code to its place."""
+    """(position, ZIP code of the block) of one station, or None. `near` is the middle of its ZIP code or city; `town` maps a ZIP code to its place."""
     nums, rest = split(r["address"])
     a, core, t, b = street(rest)
     for num in nums:
@@ -162,13 +164,14 @@ def place(r, near, feats, town):
                 if near and km(pos, near) > 40:
                     continue
                 rank = town.get(z) != r["city"]
-            hits.append(((gap > 0, other, rank, (a != fa) + (b != fb) + (t != ft)), pos))
+            hits.append(((gap > 0, other, rank, (a != fa) + (b != fb) + (t != ft)), pos, z))
         if hits:
             best = min(h[0] for h in hits)
-            top = [p for h, p in hits if h == best]
-            if best[2] and not r["zip"]:
-                top = [p for _, p in hits]
-            return None if any(km(top[0], x) > .4 for x in top[1:]) else top[0]
+            top = hits if best[2] and not r["zip"] else [h for h in hits if h[0] == best]
+            if any(km(top[0][1], h[1]) > .4 for h in top[1:]):
+                return None
+            codes = {h[2] for h in top}
+            return top[0][1], codes.pop() if len(codes) == 1 else ""
     return None
 
 
@@ -216,7 +219,7 @@ def update(added, ny_file):
 
 
 def main(ny_file=None, wanted=lambda st, r: True, old=None):
-    zips, stations, cities, _ = load()
+    zips, stations, cities, _ = load(fill=False)
     everything = {st: {key(r) for r in rows} for st, rows in stations.items()}
     stations = {st: [r for r in rows if wanted(st, r)] for st, rows in stations.items()}
     fips = {}
@@ -233,14 +236,15 @@ def main(ny_file=None, wanted=lambda st, r: True, old=None):
     for (st, _), rows in jobs.items():
         jobs_near[st] += rows
     town = {z: v[2] for z, v in zips.items()}
-    out = {st: {} for st in stations}
+    out, codes = {st: {} for st in stations}, {st: {} for st in stations}
     failed = defaultdict(list)
     with Pool(4) as pool:
         for (st, c), res in zip(names, pool.imap(county, [(fips[st, c.lower().replace(" (city)", " city")], jobs[st, c], town) for st, c in names])):
             if res is None:
                 failed[st] += [key(r) for r, _ in jobs[st, c]]
                 continue
-            out[st].update({k: p for k, p in res if p})
+            out[st].update({k: p[0] for k, p in res if p})
+            codes[st].update({k: p[1] for k, p in res if p and p[1] in zips and k.endswith("|")})
     for f in (ROOT / "data" / "points").glob("*.json"):
         st, mine = f.stem.upper(), json.loads(f.read_text(encoding="utf-8"))
         gaps = sorted(km(out[st][k], p) for k, p in mine.items() if k in out[st])
@@ -266,12 +270,15 @@ def main(ny_file=None, wanted=lambda st, r: True, old=None):
             print("NY, state point vs ours, km: median", round(gaps[len(gaps) // 2], 3), "p90", round(gaps[len(gaps) * 9 // 10], 3), "p97", round(gaps[len(gaps) * 97 // 100], 3), "of", len(gaps))
     if old is not None:
         out = {st: {k: p for k, p in (old.get(st, {}) | out[st]).items() if k in everything[st]} for st in stations}
+        was = json.loads(ZIP_FILL.read_text(encoding="utf-8"))
+        codes = {st: {k: z for k, z in (was.get(st, {}) | codes[st]).items() if k in everything[st]} for st in stations}
     elif failed:
         sys.exit(f"Street files missing for {sorted(failed)}: nothing was written. Run it again.")
     for st, rows in stations.items():
         print(st, sum(key(r) in out[st] for r in rows), "of", len(rows))
     lines = [json.dumps(st) + ": {\n" + ",\n".join(f"{json.dumps(k)}: [{p[0]:.5f}, {p[1]:.5f}]" for k, p in sorted(d.items())) + "\n}" for st, d in sorted(out.items())]
     (ROOT / "data" / "coords.json").write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+    ZIP_FILL.write_text(json.dumps({st: d for st, d in sorted(codes.items()) if d}, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     return failed
 
 

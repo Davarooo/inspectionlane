@@ -18,6 +18,13 @@ GUIDES = [
      "Free in Ohio and Delaware, about $20 to $37 in many states, and up to $84.50 in Las Vegas.",
      "<p>Some states set one price. Others set a maximum and let stations charge less. A few let each shop decide, so calling two or three pays off.</p>", ("Cost", "cost"),
      "<h2>Two ways to pay less</h2><ul><li><b>Go back to the same station.</b> Many states give a free retest only where you first tested.</li><li><b>Don't be late.</b> D.C. adds $20 right away and again every 30 days, Connecticut adds $20, and Delaware adds $20 to a late renewal.</li></ul>", []),
+    ("what-to-bring", "What to bring", "What do you need to bring to a car inspection?", "What to Bring to an Emissions Test or Car Inspection",
+     "Registration, insurance card, renewal notice or nothing at all: what each state asks you to bring to an emissions test or car inspection, from official pages.",
+     "Take your registration, your insurance card and a way to pay. Colorado and Virginia ask for no paperwork, and New Jersey wants the originals.",
+     """<ul><li><b>Registration and insurance card.</b> Keep both in the car. Texas, Pennsylvania, New Jersey, Hawaii, Vermont and West Virginia ask for proof of insurance.</li>
+<li><b>Your renewal notice.</b> It says if a test is due. Wisconsin accepts it as the only paper, and in California it helps the station.</li>
+<li><b>A way to pay.</b> Some shops only take cash, so ask when you call.</li>
+<li><b>For a retest, the first report</b> and your repair receipts.</li></ul><h2>What each state asks for</h2>""", ("What to bring", "bring"), "", []),
     ("failed-emissions-test", "If you fail", "You failed the emissions test. Now what?", "Failed Emissions Test: Free Retests and Waivers by State",
      "What to do after a failed emissions or smog test: free retest deadlines, repair waivers and state help, plus the federal warranty that can cover the repair.",
      "Keep the report, check your warranty, repair, and go back to the same station before the free retest runs out.",
