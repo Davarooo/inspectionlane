@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
-STATES = "ca ny nj md az tx ut ga va nv nc wi ct ma mo ri vt nm pa hi".split()
+STATES = "ca ny nj md az tx ut ga va nv nc wi ct ma mo ri vt nm pa hi oh".split()
 LATE = 40  # days: Texas and Pennsylvania often don't answer GitHub's machines
 
 

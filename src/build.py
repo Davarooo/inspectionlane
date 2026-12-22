@@ -179,7 +179,7 @@ def station_list(rows, st, show_city=False):
     chart = f'<div class="mapbox"><div id="map" role="region" aria-label="Map of the stations in this list"></div><p class="src" id="mapnote">Pin numbers match the list.{note}</p></div>' if placed else ""
     button = f'<button type="button" id="more" class="wide">Show {SHOWN} more stations</button>' if len(rows) > SHOWN else ""
     src = LISTS[st]
-    return f'{bar}<div class="{"withmap" if chart else "nomap"}">{chart}<div><ol class="stations" id="list">{lst}</ol>{button}</div></div><p class="src">List from {link(src[1], src[0])}, checked {day(READ[st])}. {e(src[2])} {"Call ahead: hours and services change." if st in NETWORK or st == "DC" else "The state doesn't publish each shop's price, so ask when you call."}</p>'
+    return f'{bar}<div class="{"withmap" if chart else "nomap"}">{chart}<div><ol class="stations" id="list">{lst}</ol>{button}</div></div><p class="src">List from {link(src[1], src[0])}, checked {day(READ[st])}. {e(src[2])} {"Call ahead: hours and services change." if st in NETWORK or st == "DC" else "Call ahead: fees change." if any(r["hours"].startswith("Test fee") for r in rows) else "The state doesn't publish each shop's price, so ask when you call."}</p>'
 
 
 def know(st, where, county=""):
@@ -232,9 +232,9 @@ def city_page(c):
         extra = Counter(r["type"] for r in rows if r["type"] in PARTNER)
         own = total - extra.total()
         hours = " with official hours" if not extra and rows[0]["hours"] else ""
-        parts = ([plural(own, "official station") + hours] if own else []) + [plural(k, t.lower() if t == "Partner shop" else t) for t, k in extra.most_common()]
+        parts = ([plural(own, "official station") + hours] if own else []) + [plural(k, PARTNER[t]) for t, k in extra.most_common()]
         intro = f"{' and '.join(filter(None, [', '.join(parts[:-1]), parts[-1]]))} in {name}, plus the closest ones around it."
-        around = [(km(c["pos"], p), r["name"], r) for r in stations[st] if r["city"] != name and (p := r["pos"] or (zips[r["zip"]][3:] if r["zip"] in zips else None))] if c["pos"] else []
+        around = [(km(c["pos"], p), r["name"], r) for r in stations[st] if r["city"] != name and r["type"] != "Diesel only" and (p := r["pos"] or (zips[r["zip"]][3:] if r["zip"] in zips else None))] if c["pos"] else []
         others = [r for d, _, r in sorted(around, key=lambda x: x[:2])[:5] if d <= 60]
         lst = station_list(rows, st)
         if others:
@@ -264,7 +264,7 @@ def city_page(c):
     if st in NETWORK:
         what = "Car Inspection" if st == "DE" else "VEIP Emissions Testing" if st == "MD" else "Emissions Testing"
         title = f"{what} in {name}, {st}: {'Hours and Address' if rows[0]['hours'] else 'Stations and Rules'}"
-        if extra:
+        if extra and "Diesel only" not in extra:
             title = f"Emissions Testing in {name}, {st}: {total} Places and What They Cost"
     desc = f"{intro} Addresses, {'phones, ' if rows[0]['phone'] else ''}fees, exemptions and what to do if you fail in {name}, {s['name']}."
     by_zip = zip_block(zc, total)
@@ -594,8 +594,8 @@ CELL, FAR = 4, 80  # quarter-degree squares, and how many km away a station is s
 def suits(st, county, r):
     """Can this station give a car from this county the test it needs?"""
     s = BY[st]
-    if (st == "VA" and county not in s["counties"]) or (st == "UT" and county != "Salt Lake"):
-        return False  # those lists only cover part of the state
+    if (st == "VA" and county not in s["counties"]) or (st == "UT" and county != r["county"]) or r["type"] == "Diesel only":
+        return False  # Virginia's list covers part of the state; each Utah county runs its own program; most cars run on gas
     if verdict(st, county if s["counties"] else None)[0] == "no":
         return False
     if county in s["counties"]:
@@ -623,7 +623,7 @@ def near_files(d):
             cells = [(y + i, x + j) for i in range(-ring, ring + 1) for j in range(-ring, ring + 1) if max(abs(i), abs(j)) == ring]
             for c in cells:
                 for r in grid.get((st, *c), ()):
-                    k = st, cs[0], r["type"]
+                    k = st, cs[0], r["type"], r["county"] if st == "UT" else ""
                     if k not in kinds:
                         kinds[k] = suits(st, cs[0], r)
                     if kinds[k]:

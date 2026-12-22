@@ -1,4 +1,192 @@
 name,address,city,zip,county,phone,type,hours
+Mountain West Motor,3735 N Hwy 91,Hyde Park,84318,Cache,(435) 752-5960,,
+Steve's Tire and Automotive,652 W 200 N,Hyde Park,84318,Cache,(435) 563-0400,,
+Car Service,40 W 300 N,Hyrum,84319,Cache,(435) 770-9054,,
+Carsmart Hyrum,45 S 800 E,Hyrum,84319,Cache,(435) 512-1333,,
+DC Motorz,305 E 100 S,Hyrum,84319,Cache,(435) 999-3353,,
+Hyrum Tire,150 N 800 E,Hyrum,84319,Cache,(435) 245-0468,,
+Jensen Motor,19 E Main,Hyrum,84319,Cache,(435) 245-6507,,
+A1 Automotive,1065 W 600 N,Logan,84321,Cache,(435) 752-9636,,
+Aaron's Elite Auto Service,1110 W 130 S,Logan,84321,Cache,(435) 754-7474,,
+Accurate Automotive,461 N 1000 W,Logan,84321,Cache,(435) 750-0066,,
+Autobahn Performance,212 N 1375 W,Logan,84321,Cache,(435) 752-6868,,
+Big-O Tires Logan,240 E 1400 N,Logan,84321,Cache,(435) 752-4622,,
+Brian's Carsmart,1704 S 800 W #11,Logan,84321,Cache,(435) 752-9257,,
+Carsmart Logan,58 1/2 W 400 N,Logan,84321,Cache,(435) 787-9458,,
+Discount Tire Logan,885 N Main,Logan,84321,Cache,(435) 753-2412,,
+General Repair,405 S Main,Logan,84321,Cache,(435) 753-5222,,
+Grease Monkey 971,1175 S 100 W,Logan,84321,Cache,(435) 213-9632,,
+Jiffy Lube Providence,1152 S Main,Logan,84321,Cache,(435) 753-3999,,
+Martinez,2929 S 450 W,Logan,84321,Cache,(435) 890-6300,,
+Master Auto Tech Logan,601 N Main,Logan,84321,Cache,(435) 932-2355,,
+Reginalds Auto Repair,1117 W 200 S,Logan,84321,Cache,(862) 232-3181,,
+Ted's Service,3180 S Hwy 89,Logan,84321,Cache,(435) 753-2792,,
+Transportation Repair,924 W 400 N,Logan,84321,Cache,(435) 752-0488,,
+Truck Ranch Logan,25 W 1200 S,Logan,84321,Cache,(435) 554-1685,,
+Valvoline Instant Oil Change,695 N Main,Logan,84321,Cache,(435) 514-1349,,
+Wilson Motor,328 N Main,Logan,84321,Cache,(435) 753-2950,,
+Cache Valley Autocare,1175 N 200 E,Logan,84341,Cache,(435) 752-1797,,
+Deals on Wheels,2055 N Main St,Logan,84341,Cache,(435) 760-8868,,
+Economy Auto Repair,1456 N 300 W,Logan,84341,Cache,(435) 554-3179,,
+Ethan's Honest Automotive,2440 N 500 W,Logan,84341,Cache,(435) 752-0140,,
+Express Auto,3200 N Main,Logan,84341,Cache,(435) 563-4095,,
+Grease Monkey 991,1525 N Main,Logan,84341,Cache,(435) 764-2361,,
+Import Auto,502 W 1400 N,Logan,84341,Cache,(435) 752-1246,,
+Jiffy Lube Logan,30 E 1400 N,Logan,84341,Cache,(435) 753-8276,,
+Leavitt Automotive,2016 N Main,Logan,84341,Cache,(435) 799-3590,,
+M & M Auto Care,1650 N 100 W,Logan,84341,Cache,(435) 753-0211,,
+Murdock GM,1955 N Main,Logan,84341,Cache,(435) 752-6801,,
+Murdock Hyundai,3131 N Main,Logan,84341,Cache,(435) 787-0040,,
+Purcell Tire and Rubber,1795 N Main St,Logan,84341,Cache,(435) 752-7811,,
+Wilson Motor Co,1140 N Main,Logan,84341,Cache,(435) 752-7356,,
+Young Auto Mall,1945 N Main,Logan,84341,Cache,(435) 752-5636,,
+Mountain West Motors,2828 N Main St,North Logan,84321,Cache,(435) 932-6702,,
+Auto Evolution,347 W 2500 N,North Logan,84341,Cache,(435) 753-2521,,
+Brent Allen Auto,255 W 2500 N,North Logan,84341,Cache,(435) 753-7749,,
+Heritage Chrysler Dodge,2900 N Main,North Logan,84341,Cache,(435) 752-0050,,
+Moonlight Diesel,3280 N Main,North Logan,84341,Cache,(435) 563-0643,,
+Rich's Cars N Credit,2570 N Main,North Logan,84341,Cache,(435) 752-7424,,
+Ridgeline Automotive,1200 E 2100 N,North Logan,84341,Cache,(435) 770-8729,,
+Sound and Travel,1735 N 1600 E,North Logan,84341,Cache,(435) 770-7495,,
+Big-O Tires of Providence,218 S Hwy 165,Providence,84332,Cache,(435) 754-7528,,
+Discount Tire Providence,110 S Highway 165,Providence,84332,Cache,(435) 787-1844,,
+Master Mechanic,142 N Gateway Dr,Providence,84332,Cache,(435) 752-6000,,
+Bair Auto,57 S 100 E,Richmond,84333,Cache,(435) 258-5535,,
+Itty Bitty Equipment Co,530 S 400 W,Richmond,84333,Cache,(435) 258-1175,,
+CJ Automotive,60 E 800 S,Smithfield,84335,Cache,(435) 494-9281,,
+Carsmart Smithfield,110 N Main,Smithfield,84335,Cache,(435) 563-3777,,
+Discount Tire and Automotive of Smithfield,728 S Main,Smithfield,84335,Cache,(435) 563-8473,,
+Jiffy Lube Smithfield,1095 S Main Street,Smithfield,84335,Cache,(801) 367-1916,,
+Rocking X Repair and Performance,390 E Main,Wellsville,84339,Cache,(435) 213-9421,,
+Tom's Service,26 South 300 East,Wellsville,84339,Cache,(435) 245-6677,,
+Aaron's Auto Pro,845 S 500 W,Bountiful,84010,Davis,(801) 295-6891,,
+Andy's Lube and Service,1309 S 500 W,Bountiful,84010,Davis,(801) 298-2592,,
+Big Brand Tire & Service,620 S 500 W,Bountiful,84010,Davis,(801) 397-2707,,
+Big O Tires Bountiful,25 S 500 W,Bountiful,84010,Davis,(801) 575-8730,,
+Bountiful Chrysler Jeep Dodge,755 N 500 W,Bountiful,84010,Davis,(385) 399-2936,,
+Bountiful Emissions,416 West 500 South,Bountiful,84010,Davis,(385) 243-8649,,
+Bountiful Mazda,2815 S Main St,Bountiful,84010,Davis,(801) 397-2277,,
+Burt Brothers Tire & Service Bountiful,2885 S Hwy 89,Bountiful,84010,Davis,(801) 299-1142,,
+Easy Emissions Bountiful,1545 S Main St,Bountiful,84010,Davis,(801) 693-9071,,
+Egan Lifetime Automotive,385 S Main St,Bountiful,84010,Davis,(801) 298-1448,,
+Gills Point S Bountiful,400 W 500 S,Bountiful,84010,Davis,(801) 294-2559,,
+Jenkins Tire Co,2048 S Orchard Dr,Bountiful,84010,Davis,(801) 292-1684,,
+Jiffy Lube Bountiful,327 W 500 S,Bountiful,84010,Davis,(801) 292-5061,,
+Lodder Automotive,520 W 600 S,Bountiful,84010,Davis,(801) 292-0261,,
+Murdock Chrysler Dodge Jeep Ram of Bountiful,"755 N 500 W, West Bountiful, Ut 84010",Bountiful,84010,Davis,(801) 234-0791,,
+Our Guys Auto,600 N 500 W Ste G,Bountiful,84010,Davis,(385) 399-7633,,
+Performance Ford Bountiful,1800 S Main St,Bountiful,84010,Davis,(801) 292-4433,,
+Performance Honda Bountiful,2215 S 500 W,Bountiful,84010,Davis,(801) 295-4477,,
+Performance Toyota Bountiful,2380 S Highway 89,Bountiful,84010,Davis,(801) 294-2217,,
+Quick Emissions Bountiful,3819 S Hwy 89,Bountiful,84010,Davis,(801) 294-2404,,
+Ray's Muffler,792 S 500 W,Bountiful,84010,Davis,(801) 292-4731,,
+The Garage,390 S 200 W,Bountiful,84010,Davis,(801) 296-2126,,
+Tunex Bountiful,2494 Hwy 89,Bountiful,84010,Davis,(801) 295-5551,,
+Valvoline Instant Oil Change Bountiful,460 W 400 N,Bountiful,84010,Davis,(385) 243-1427,,
+Baker Automotive,1287 W 75 N,Centerville,84014,Davis,(801) 292-5694,,
+Burt Brothers Centerville,220 W Parrish Lane,Centerville,84014,Davis,(801) 295-0532,,
+Dave's Complete Auto,335 S Frontage Rd,Centerville,84014,Davis,(801) 295-5020,,
+Extreme Auto,606 N 1000 W,Centerville,84014,Davis,(801) 296-8630,,
+Grease Monkey Centerville,55 W Parrish Lane,Centerville,84014,Davis,(801) 294-8701,,
+Jiffy Lube Centerville,300 W Parrish Lane,Centerville,84014,Davis,(801) 298-3277,,
+Summit Trucks,155 S Frontage Rd,Centerville,84014,Davis,(801) 721-1453,,
+Bd Automotive Services,210 East 200 South,Clearfield,84015,Davis,(385) 326-9915,,
+C & M Tires,548 N Main,Clearfield,84015,Davis,(801) 773-8159,,
+Chamo King Auto Care,"210 E 200 S, Unit# 1",Clearfield,84015,Davis,(801) 577-4825,,
+Cutting Edge Auto Care,405 N 1000 W,Clearfield,84015,Davis,(801) 217-3395,,
+El Chamo,325 W Antelope Dr #7,Clearfield,84015,Davis,(801) 499-1415,,
+Elmer's Auto Clinic,385 E 450 S,Clearfield,84015,Davis,(801) 773-0270,,
+Fowers Point S Tire and Auto Service,1275 S 1000 E,Clearfield,84015,Davis,(801) 773-9140,,
+Jd Special Services,442 N Main #D,Clearfield,84015,Davis,(801) 200-1914,,
+Jones Complete Car Care,869 W 1600 S,Clearfield,84015,Davis,(801) 776-8800,,
+Jr's Service Center,196 N Main St,Clearfield,84015,Davis,(801) 728-9717,,
+Kings Auto Repair,1181 S State St,Clearfield,84015,Davis,(801) 546-6460,,
+Master Auto Tech Clearfield,239 E 200 S,Clearfield,84015,Davis,(801) 776-1100,,
+Motomend Auto Repair,730 State Street Unit A,Clearfield,84015,Davis,(435) 999-5388,,
+Redd's Quick Lube,490 E 1700 S,Clearfield,84015,Davis,(801) 614-0444,,
+Steve & Walts,133 N Main,Clearfield,84015,Davis,(801) 776-4435,,
+Steve's Automotive Specialists,975 E 700 S,Clearfield,84015,Davis,(801) 820-2015,,
+Valvoline Instant Oil Change Clearfield,"856 W Antelope Dr, Clearfield, Ut 84015",Clearfield,84015,Davis,(385) 558-5455,,
+Gills Point S Clinton,1078 W 1800 N,Clinton,84015,Davis,(801) 728-0525,,
+Grease Monkey Clinton,2142 W 1800 N,Clinton,84015,Davis,(801) 728-3456,,
+Jiffy Lube Clinton,1953 N 2000 W,Clinton,84015,Davis,(801) 784-7952,,
+Kapp Auto Care,2067 W 2300 N,Clinton,84015,Davis,(801) 784-7646,,
+L&B Pro Auto,1248 N 2430 W #unit 4B,Clinton,84015,Davis,(909) 588-9412,,
+Lynn Wood Service Center,1803 W 1800 N #E-1,Clinton,84015,Davis,(801) 776-2886,,
+Wilson's Auto Repair,1248 N 2430 W,Clinton,84015,Davis,(385) 519-3109,,
+Burt Brothers Tire & Service Farmington,976 W 1275 N,Farmington,84025,Davis,(385) 231-1642,,
+Farmington Service and Towing,92 N Main Street,Farmington,84025,Davis,(801) 451-2352,,
+Mercedes Benz of Farmington,555 N W Bourne Cir,Farmington,84025,Davis,(801) 557-3706,,
+Davis County Technical Center,520 W Old Mill Lane,Kaysville,84015,Davis,(801) 525-4975,,
+Big O Tires Kaysville,320 N Main Street,Kaysville,84037,Davis,(801) 546-1326,,
+Egan Automotive Inc.,320 N Flint St,Kaysville,84037,Davis,(801) 444-0880,,
+Experienced Automotive,602 Old Mill Lane,Kaysville,84037,Davis,(801) 444-7142,,
+First Response Auto Repair,647 S Sunset Dr,Kaysville,84037,Davis,(801) 698-7458,,
+First Response Auto Service,107 N Main St,Kaysville,84037,Davis,(801) 698-7458,,
+Gp Motor Company,652 N Kays Dr,Kaysville,84037,Davis,(801) 897-4257,,
+Jiffy Lube Kaysville,215 W 200 N,Kaysville,84037,Davis,(801) 593-0117,,
+Valvoline Instant Oil Change Kaysville,14 W 200 N,Kaysville,84037,Davis,(385) 239-6874,,
+Lynn Wood Layton,256 N Fairfield Rd,Layton,84040,Davis,(801) 544-3336,,
+Rogers Car Care LLC,236 N Fairfield Rd,Layton,84040,Davis,(801) 544-5636,,
+All Repair Auto Care L.L.C.,196 N Sugar Street #5,Layton,84041,Davis,(801) 444-9995,,
+All Star Auto Brokers,556 N Marshall Way,Layton,84041,Davis,(801) 668-8736,,
+Angels Automotive & Auto Spa,2068 N Hillfirld Road,Layton,84041,Davis,(801) 792-9897,,
+Axio Auto Layton,859 W Hill Field Rd,Layton,84041,Davis,(385) 253-8583,,
+B&R Rides LLC,2046 N Fort Lane,Layton,84041,Davis,(801) 771-1155,,
+Bj's Car Care,685 S Main,Layton,84041,Davis,(801) 593-1800,,
+Burt Brothers Layton,2020 W Antelope Dr,Layton,84041,Davis,(385) 442-3700,,
+Chesty's Auto,687 N Main Street,Layton,84041,Davis,(801) 513-5227,,
+Easy Emissions,1530 N Hill Field Rd,Layton,84041,Davis,(801) 693-9081,,
+Ed Kenley Ford,1888 N Main St,Layton,84041,Davis,(801) 776-4201,,
+Emissionsgo,1706 N 1200 W #4,Layton,84041,Davis,(385) 513-7664,,
+Garrett's Point S,2085 N Hill Field Rd,Layton,84041,Davis,(801) 896-0185,,
+H & L Auto Repair,1339 N Main St,Layton,84041,Davis,(801) 525-0322,,
+Hatch Auto Repair,330 S Fort Lane,Layton,84041,Davis,(801) 544-1272,,
+Import Auto Clinic,1564 W Hill Field Rd Suite 6,Layton,84041,Davis,(801) 546-1229,,
+Jed's Tire Pros,235 N Main,Layton,84041,Davis,(801) 544-2442,,
+Jiffy Lube Layton,1370 N Main St,Layton,84041,Davis,(801) 546-6760,,
+Jiffy Lube Layton,236 N Fairfield Rd,Layton,84041,Davis,(801) 544-5041,,
+Master Autotech Layton,1591 N Main St,Layton,84041,Davis,(801) 825-2281,,
+Quick Emissions Layton,505 N Main St,Layton,84041,Davis,(801) 682-8799,,
+Ras's Automotive Inc,1375 N Main,Layton,84041,Davis,(801) 544-8263,,
+Shadetree Automotive-Gordon Ave,1681 West Gordon Ave,Layton,84041,Davis,(801) 444-3787,,
+Shadetree Automotive-Hwy 193,757 East UT-193,Layton,84041,Davis,(801) 771-6711,,
+Take 5 Oil Change and Emissions,2022 N Main St,Layton,84041,Davis,(385) 533-6060,,
+Tech 100,1449 N Angel St Ste #5,Layton,84041,Davis,(801) 949-3459,,
+Tony Divino Used Cars & Trucks,1573 N Main St,Layton,84041,Davis,(801) 721-8281,,
+Tunex Complete Car Care and Tire,1159 Antelope Dr,Layton,84041,Davis,(801) 776-5560,,
+Tunex of Layton,1141 W Antelope Dr,Layton,84041,Davis,(801) 776-1786,,
+Valvoline Instant Oil Change Layton,1125 W Midtown Crossing,Layton,84041,Davis,(801) 823-7818,,
+Young Buick GMC Layton,570 N Main St,Layton,84041,Davis,(801) 544-3445,,
+Young Chevrolet Layton,645 N Main St,Layton,84041,Davis,(801) 544-0404,,
+Young Dodge Layton Young Cdjr of Layton,1234 N Main St,Layton,84041,Davis,(801) 544-5800,,
+Young Kia/First Choice Layton,308 N Main St,Layton,84041,Davis,(801) 444-2277,,
+Young VW Audi Layton,1230 N Main St,Layton,84041,Davis,(801) 544-5878,,
+Evans Automotive Inc.,35 N 700 W,North Salt Lake,84054,Davis,(801) 292-2105,,
+Jerry Seiner Buick/Gmc,957 N 400 E,North Salt Lake,84054,Davis,(801) 693-7066,,
+Jiffy Lube North Salt Lake,989 N Hwy 89,North Salt Lake,84054,Davis,(801) 296-1921,,
+Lance Paul Automotive,561 N 700 W Ste 100,North Salt Lake,84054,Davis,(801) 928-6325,,
+Master Autotech Nsl,1025 N Hwy 89,North Salt Lake,84054,Davis,(801) 513-5135,,
+Menlove Auto,401 N 400 W,North Salt Lake,84054,Davis,(801) 294-2859,,
+Polendo Auto Sales,873 Robinson Dr,North Salt Lake,84054,Davis,(435) 828-0994,,
+Tim Dahle Nissan Bountiful,955 N 400 E,North Salt Lake,84054,Davis,(801) 693-7100,,
+Charlie's Service,1901 N Main,Sunset,84015,Davis,(801) 773-1193,,
+Barragan Tires,1790 S 750 W,Syracuse,84075,Davis,(801) 668-7611,,
+Jer's Elite Automotive,1448 W 300 S,Syracuse,84075,Davis,(801) 546-6360,,
+Jiffy Lube Syracuse,1129 W 1700 S,Syracuse,84075,Davis,(801) 825-9300,,
+Paul's Automotive,3938 W 1700 S,Syracuse,84075,Davis,(801) 825-2600,,
+Pearson Auto,1586 W 1700 S,Syracuse,84075,Davis,(801) 773-7710,,
+Take 5 Oil Change Syracuse,3062 W 1700 S,Syracuse,84075,Davis,(385) 580-5340,,
+Force Automotive,1110 W 500 S,West Bountiful,84087,Davis,(801) 682-0441,,
+Big O Tires West Point,19 South 2000 West,West Point,84015,Davis,(801) 896-1880,,
+Oil Changers West Point,340 North 2000 West,West Point,84015,Davis,(707) 334-0353,,
+Mercenary Automotive,550 West 1400 South,Woods Cross,84010,Davis,(801) 292-6372,,
+Truspeed Performance,555 W 600 S,Woods Cross,84010,Davis,(801) 948-0877,,
+Autosavvy,2023 S 625 W,Woods Cross,84087,Davis,(801) 683-0821,,
+Cole's Auto Repair & Service,715 West 500 South,Woods Cross,84087,Davis,(801) 294-2914,,
+Murdock Chevrolet,2375 S 625 W,Woods Cross,84087,Davis,(801) 298-8090,,
+Performance Ford Truck Country,1877 W 2425 S,Woods Cross,84087,Davis,(801) 683-0585,,
+Woods Cross Tire and Service,1398 S 500 W,Woods Cross,84087,Davis,(801) 292-1430,,
 Parry's Service,14250 So. 1700 West,Bluffdale,84065,Salt Lake,(801) 254-9971,,
 "Autosource Motors, LLC",14403 S Minuteman Dr,Draper,84020,Salt Lake,(801) 683-3982,,
 Burt Brothers Tire & Serv,263 E 12300 S,Draper,84020,Salt Lake,(801) 553-3434,,
@@ -421,3 +609,306 @@ Ten Minute Emissions,4735 W 3500 So #B,West Valley City,84120,Salt Lake,(801) 96
 Tunex of Hunter,3549 South 5600 West,West Valley City,84120,Salt Lake,(801) 982-9476,,
 Unitech Automotive,4671 W 3500 So #C,West Valley City,84120,Salt Lake,(801) 413-4079,,
 Hunter Cash Saver,6809 W 3500 S,West Valley City,84128,Salt Lake,(801) 250-5861,,
+J & L,80 S Main,Alpine,84004,Utah,(801) 642-2466,,Test fee: $50
+Big O Tires - Am Fork,748 E State,American Fork,84003,Utah,(801) 756-6000,,Test fee: $48
+Burt Brothers Af #3429,338 N West State,American Fork,84003,Utah,(801) 763-9060,,Test fee: $45
+Clegg Auto Af LLC,668 S 500 East,American Fork,84003,Utah,(801) 756-5070,,Test fee: $35
+Doug Smith Dodge,523 W Main,American Fork,84003,Utah,(801) 492-0100,,Test fee: $40
+Doug Smith Subaru,501 W Main,American Fork,84003,Utah,(801) 492-0100,,Test fee: $50
+Emissions & Safety of Af,162 S 400 East,American Fork,84003,Utah,(801) 692-5178,,Test fee: $45
+Family Tire Pros and Auto Repair,95 W Main,American Fork,84003,Utah,(801) 940-4241,,Test fee: $55
+Grease Monkey #803 Af,589 W 130 North,American Fork,84003,Utah,(801) 763-7572,,Test fee: $45 ($55 for 1995 and older)
+Grease N Go,274 S 740 East,American Fork,84003,Utah,(801) 763-9400,,Test fee: $45 ($65 for 1995 and older)
+Greenwood Service,202 E State,American Fork,84003,Utah,(801) 756-2851,,Test fee: $40
+Jc Auto Cover & Emissions,70 S 300 East,American Fork,84003,Utah,(801) 404-0267,,Test fee: $40
+Jiffy Lube - Af,562 E State,American Fork,84003,Utah,(801) 756-5333,,Test fee: $47
+Jiffy Lube - Highland,5248 W 11000 North,American Fork,84003,Utah,(801) 772-0808,,Test fee: $47
+Ken Garff Chevrolet,548 E Auto Mall,American Fork,84003,Utah,(801) 756-9641,,Test fee: $45
+Ken Garff Ford,597 E 1000 South Po Box 976,American Fork,84003,Utah,(801) 763-6800,,Test fee: $49
+Ken Garff Ford Pro Elite Commercial Serv,581 E 1100 South,American Fork,84003,Utah,(801) 847-0000,,Test fee: $49
+Main Street Mechanic,337 W Main,American Fork,84003,Utah,(801) 756-9427,,Test fee: $60
+National Buick GMC,629 E 1000 South,American Fork,84003,Utah,(801) 756-3533,,Test fee: $40
+Precision Auto Experts,329 S 860 East,American Fork,84003,Utah,(801) 225-0600,,Test fee: $45
+T & C Tire Factory,109 E 100 North,American Fork,84003,Utah,(801) 756-7601,,Test fee: $47.50
+Tunex - Af,142 N West State,American Fork,84003,Utah,(801) 492-8111,,Test fee: $39
+Burt Brothers Eagle Mtn #3430,4078 Pony Express,Eagle Mountain,84005,Utah,(801) 901-3100,,Test fee: $49.95
+Jeppson Automotive & Repair,9303 N Sunset,Eagle Mountain,84005,Utah,(801) 879-1254,,Test fee: $45
+Action Auto Lehi,170 W State,Lehi,84043,Utah,(385) 230-3168,,Test fee: $45
+Big O Tires - Lehi,144 N 850 East,Lehi,84043,Utah,(801) 766-1806,,Test fee: $50
+Checker Flag Service,1400 E State,Lehi,84043,Utah,(801) 766-8370,,Test fee: $48
+Fast Lane Emissions,2322 W Main,Lehi,84043,Utah,(801) 787-0938,,Test fee: $45
+Garrins Automotive,266 E Main,Lehi,84043,Utah,(801) 772-0436,,Test fee: $56
+Grease Monkey #967 Lehi,1362 E Timp,Lehi,84043,Utah,(801) 766-6655,,Test fee: $45
+Grease Monkey Pioneer,1027 S 1100 West,Lehi,84043,Utah,(801) 940-9439,,Test fee: $45
+Jiffy Lube - Lehi,116 S 850 East,Lehi,84043,Utah,(801) 766-1914,,Test fee: $47
+K & S Auto,20 N 500 West,Lehi,84043,Utah,(801) 768-0703,,Test fee: $49
+Ken Garff Audi,3425 N Digital,Lehi,84043,Utah,(801) 852-5400,,Test fee: $60
+Ken Garff Rover Jaguar,2302 Ashton,Lehi,84043,Utah,(801) 298-5300,,Test fee: $60
+Mm Repair,255 E State,Lehi,84043,Utah,(801) 376-4829,,Test fee: $50
+Oil Changers Lehi #985,2840 Club House,Lehi,84043,Utah,(801) 512-3082,,Test fee: $45
+Porsche Lehi,2252 N Auto,Lehi,84043,Utah,(801) 852-5430,,Test fee: $60
+Powells Automotive,11 E Main,Lehi,84043,Utah,(801) 768-4426,,Test fee: $50
+Rexs Diesel and Auto,2501 N 1200 West,Lehi,84043,Utah,(801) 756-7397,,Test fee: $40
+Rogers Automotive,198 W State,Lehi,84043,Utah,(801) 768-2590,,Test fee: $39
+Valvoline Inst Oil Lehi,1195 E Main,Lehi,84043,Utah,(385) 484-7470,,Test fee: $34.99
+Verns Inc,514 E State,Lehi,84043,Utah,(801) 768-3587,,Test fee: $45
+Victors Tires,1 E State,Lehi,84043,Utah,(801) 766-5521,,Test fee: $45
+Dastrup Auto Inc,475 N State,Lindon,84042,Utah,(801) 787-6711,,Test fee: $45
+Doug Smith Kia,499 Lindon Park,Lindon,84042,Utah,(877) 467-6828,,Test fee: $40
+Elite Repairs & Specialized Serv,465 N 1030 West,Lindon,84042,Utah,(801) 420-0256,,Test fee: $45
+Genesis of Lindon,452 S Lindon Park,Lindon,84042,Utah,(385) 440-1770,,Test fee: $55
+Jiffy Lube - Lindon,625 N State,Lindon,84042,Utah,(801) 785-8097,,Test fee: $47
+Lexus of Lindon,544 S Lindon,Lindon,84042,Utah,(801) 932-0200,,Test fee: $50
+Murdock Hyund Lindn West,844 W 600 South,Lindon,84042,Utah,(801) 221-7738,,Test fee: $45
+Murdock Hyundai Lindon,432 S Lindon Park,Lindon,84042,Utah,(801) 226-8194,,Test fee: $55
+Natural Solutions LLC,945 W Center,Lindon,84042,Utah,(801) 785-6225,,Test fee: $40 ($50 for 1995 and older)
+Nexgen Motors,590 N State,Lindon,84042,Utah,(385) 567-1011,,Test fee: $50
+Sterling Automotive Group,345 N State,Lindon,84042,Utah,(801) 701-0049,,Test fee: $42
+Emissions Spot Inc,1821 W Alvey,Mapleton,84664,Utah,(385) 685-5048,,Test fee: $40
+Sorensens Prof. Auto Care,1420 W 1600 North,Mapleton,84664,Utah,(801) 489-6141,,Test fee: $45
+Absolute Auto & Accessories,558 N 100 West,Orem,84057,Utah,(801) 471-0404,,Test fee: $50
+Ace Auto Utah Automotive Services,1135 N State,Orem,84057,Utah,(801) 900-3379,,Test fee: $125
+Advanced Automotive,1026 N 1200 West,Orem,84057,Utah,(801) 762-0071,,Test fee: $45 ($65 for 1995 and older)
+All Tec Auto,944 N State,Orem,84057,Utah,(801) 224-6060,,Test fee: $40
+Big Brand Tire & Serv Orem,397 N State,Orem,84057,Utah,(801) 609-1542,,Test fee: $49.95
+Big O Tires - Orem,703 N State,Orem,84057,Utah,(801) 224-1177,,Test fee: $65
+Car Doctors of Orem West,771 W 400 North,Orem,84057,Utah,(801) 717-9373,,Test fee: $45
+Certified Tire & Serv - Orem,1549 N State,Orem,84057,Utah,(801) 426-5535,,Test fee: $40
+Clementes Tire Shop,1138 N State,Orem,84057,Utah,(385) 450-6085,,Test fee: $40
+Complete Automotive Solutions,348 N State,Orem,84057,Utah,(801) 830-8975,,Test fee: $45
+Daves Canyon Auto,27 W 800 North,Orem,84057,Utah,(801) 226-1702,,Test fee: $45
+E P Auto,820 W 400 North,Orem,84057,Utah,(801) 221-9477,,Test fee: $40
+Eds Automotive Service,1599 W Center,Orem,84057,Utah,(801) 226-3400,,Test fee: $45
+Gar Car Automotive,980 Industrial Park,Orem,84057,Utah,(801) 226-2985,,Test fee: $45
+Grizzly Tire,270 N Geneva,Orem,84057,Utah,(801) 895-4749,,Test fee: $45
+Gs Auto Repair,1169 N State,Orem,84057,Utah,(801) 224-1788,,Test fee: $50
+Hermano Automotive Group,1340 W 1200 North,Orem,84057,Utah,(801) 602-6510,,
+Jiffy Lube - 8th N Orem,809 N State,Orem,84057,Utah,(801) 764-9500,,Test fee: $47
+Jiffy Lube - 91 N. Orem,91 N State,Orem,84057,Utah,(801) 226-1150,,Test fee: $47
+Master Autotech North Orem,1795 N State,Orem,84057,Utah,(801) 224-1847,,Test fee: $50 ($60 for 1995 and older)
+Nexgen Motors Orem,1369 N State,Orem,84057,Utah,(385) 563-1011,,
+Oil Rig Orem,1140 N State,Orem,84057,Utah,(801) 765-4333,,Test fee: $35
+Roys Auto Service,1031 N State,Orem,84057,Utah,(801) 224-7940,,Test fee: $55
+Sav Mor Auto Clinic,780 N 400 West,Orem,84057,Utah,(801) 224-2221,,Test fee: $30
+Steves Automotive Specialists Orem,925 N State,Orem,84057,Utah,(801) 406-7422,,Test fee: $39.95 ($49.95 for 1995 and older)
+Valvoline Inst Oil Orem,55 W 800 North,Orem,84057,Utah,(801) 225-0010,,Test fee: $36.99
+Action Auto Sales & Finance,273 S State,Orem,84058,Utah,(801) 766-6137,,Test fee: $45
+Ag Tire and Orem Service,365 S State,Orem,84058,Utah,(801) 225-7788,,Test fee: $35 ($55 for 1995 and older)
+Autobahn Service Center,1358 W 400 South,Orem,84058,Utah,(801) 374-0012,,Test fee: $38.50
+Axio Automotive Orem,690 State,Orem,84058,Utah,(801) 221-8200,,Test fee: $35
+Foreign Aid,341 S State,Orem,84058,Utah,(801) 225-5105,,Test fee: $65
+Jiffy Lube - Eagle Mtn,4019 E Pony Express,Orem,84058,Utah,(801) 789-4166,,Test fee: $47
+Ken Garff Honda,195 E University,Orem,84058,Utah,(801) 714-2200,,Test fee: $45
+Ken Garff Nissan,285 W University,Orem,84058,Utah,(801) 225-1300,,Test fee: $60
+Ken Garff Volkswagon,195 E 1300 South,Orem,84058,Utah,(801) 228-0482,,Test fee: $45
+Kims Auto Service,172 S State,Orem,84058,Utah,(801) 691-0743,,Test fee: $36
+Lube Doc,131 S State,Orem,84058,Utah,(801) 224-3010,,Test fee: $40
+Master Autotech South Orem,184 S State,Orem,84058,Utah,(801) 224-2151,,Test fee: $45 ($60 for 1995 and older)
+Master Tech Auto Services,102 S State,Orem,84058,Utah,(801) 228-1688,,Test fee: $42
+Meineke Orem,260 S State,Orem,84058,Utah,(801) 607-2591,,
+Orem Mazda,55 E Unv,Orem,84058,Utah,(801) 226-8555,,Test fee: $49
+Orem Toyota,1400 S Sandhill,Orem,84058,Utah,(801) 224-1320,,Test fee: $50
+Valvoline Inst Oil Uvu,870 W 1250 South,Orem,84058,Utah,(385) 666-6805,,Test fee: $36.99
+Versus Automotive,112 E 400 South,Orem,84058,Utah,(385) 371-3879,,Test fee: $46
+West Side Auto Repair,1401 W 400 South,Orem,84058,Utah,(801) 229-9076,,Test fee: $50
+Emissions Plus,1594 S State,Orem,84059,Utah,(801) 554-3516,,Test fee: $45
+Jiffy Lube - Vineyard #4186,199 N Geneva,Orem,84059,Utah,(385) 537-0500,,Test fee: $47
+Automaxx,1633 S State,Orem,84097,Utah,(801) 224-3933,,Test fee: $100
+Big O Tires - Univ Mall,620 E 800 South,Orem,84097,Utah,(801) 802-0541,,Test fee: $65
+Dougs Auto Inc - Orem,673 E 1775 South,Orem,84097,Utah,(801) 224-4055,,Test fee: $40
+Flips Car Care,1445 S State,Orem,84097,Utah,(801) 377-1333,,Test fee: $45
+Jiffy Lube - South State Orem,991 S State,Orem,84097,Utah,(801) 225-0703,,Test fee: $47
+McFarland Automotive,1533 S State,Orem,84097,Utah,(801) 225-0205,,Test fee: $50
+The Inspection Station,946 S State,Orem,84097,Utah,(801) 225-9595,,Test fee: $39.95
+Autoworks Car Care,484 E 100 North,Payson,84651,Utah,(801) 465-9096,,Test fee: $40
+Big Brand Tire Ok Service,80 S 100 West,Payson,84651,Utah,(801) 465-2953,,Test fee: $40
+Big Brand Tire Payson,318 E 100 North,Payson,84651,Utah,(801) 465-9935,,Test fee: $40
+Big O Tires - Payson,921 S Turf Farm,Payson,84651,Utah,(801) 465-9934,,Test fee: $52
+Burt Brothers Payson #3432,1146 W 800 South,Payson,84651,Utah,(801) 923-8473,,Test fee: $40
+J & E Garage,938 W Utah,Payson,84651,Utah,(801) 465-9484,,Test fee: $40
+Jiffy Lube Payson,1094 W 800 South,Payson,84651,Utah,(801) 658-5539,,Test fee: $47
+McKell Automotive,808 E 100 North,Payson,84651,Utah,(801) 465-8212,,Test fee: $40
+Oil Changers Payson #938,170 S 100 West,Payson,84651,Utah,(801) 465-1535,,Test fee: $45
+Payson Auto Care,208 E 100 North,Payson,84651,Utah,(801) 465-0222,,Test fee: $40
+BMW of Pleasant Grove,2111 W Grove,Pleasant Grove,84062,Utah,(801) 892-6924,,Test fee: $45
+Bernys Tires Service,426 W State,Pleasant Grove,84062,Utah,(801) 785-9100,,Test fee: $40 ($45 for 1995 and older)
+Big O Tires - Pg,945 S State,Pleasant Grove,84062,Utah,(801) 785-6555,,Test fee: $65 ($48 for 1995 and older)
+Carters Auto Repair,681 W State,Pleasant Grove,84062,Utah,(801) 785-3941,,Test fee: $40
+Emissions & Inspections,524 W State,Pleasant Grove,84062,Utah,(385) 250-9795,,Test fee: $40 ($60 for 1995 and older)
+Grease Monkey #790 Pg,919 W State,Pleasant Grove,84062,Utah,(801) 785-7272,,Test fee: $47
+Jakes Automotive,215 N 600 West,Pleasant Grove,84062,Utah,(801) 785-0337,,Test fee: $40
+Kapps European Service Center LLC,175 S Pleasant Grove,Pleasant Grove,84062,Utah,(801) 221-2741,,Test fee: $50
+Lkc Automotive,184 E State,Pleasant Grove,84062,Utah,(801) 796-7007,,Test fee: $53 ($69 for 1995 and older)
+Major League Auto Repair,1983 W 680 North,Pleasant Grove,84062,Utah,(801) 701-8891,,Test fee: $50
+Pleasant Grove Express Oil,1405 W State,Pleasant Grove,84062,Utah,(385) 330-0552,,Test fee: $41
+Take 5 Oil Pg,958 S State,Pleasant Grove,84062,Utah,(801) 701-0339,,Test fee: $34.99
+Valvoline Inst Oil Cedar Hills,10012 N 4800 West,Pleasant Grove,84062,Utah,(385) 595-4567,,Test fee: $36.99 ($44.99 for 1995 and older)
+Valvoline Inst Oil Pg,1975 W State,Pleasant Grove,84062,Utah,(385) 233-3979,,Test fee: $36.99
+Wrenches Auto,445 E State,Pleasant Grove,84062,Utah,(801) 785-6769,,Test fee: $45 ($55 for 1995 and older)
+Auto Performance,763 S Unversity,Provo,84601,Utah,(801) 373-7984,,Test fee: $65
+Burt Brothers Provo #3431,241 W 500 South,Provo,84601,Utah,(801) 373-8830,,Test fee: $45
+Car Doctors - Provo,151 N 300 West,Provo,84601,Utah,(801) 373-2800,,Test fee: $50
+Daniels Auto Repair,52 W 500 South,Provo,84601,Utah,(801) 830-2655,,Test fee: $35
+Jiffy Lube - East Bay,836 S University,Provo,84601,Utah,(801) 370-0303,,Test fee: $47
+Jims Auto Accessories,907 W Center,Provo,84601,Utah,(801) 373-0154,,Test fee: $29.75
+Knight Motor Company,2020 W 820 North,Provo,84601,Utah,(435) 250-3838,,Test fee: $25
+Marcos Tires LLC,447 S Freedom,Provo,84601,Utah,(801) 623-1596,,Test fee: $35
+Master Muffler - Provo,825 W Center,Provo,84601,Utah,(801) 374-1191,,Test fee: $45
+Mitchell Garage,33 N 800 West,Provo,84601,Utah,(801) 373-3253,,Test fee: $51
+Nicos Auto,515 S University,Provo,84601,Utah,(801) 426-4344,,Test fee: $40
+Oil Rig Provo,353 N Freedom,Provo,84601,Utah,(801) 377-8400,,Test fee: $35
+Provo Buick GMC Cadillac,470 W 100 North,Provo,84601,Utah,(801) 373-3031,,Test fee: $45
+Tyacke Motors,1690 W Center,Provo,84601,Utah,(801) 373-4445,,Test fee: $89.99
+Uset - Provo,430 W 300 South,Provo,84601,Utah,(801) 373-4677,,Test fee: $50
+Willys Auto Service,52 W 500 South,Provo,84601,Utah,(801) 427-3969,,Test fee: $25
+Byu Auto Shop,148 Brwb Byu Campus,Provo,84602,Utah,(801) 422-5512,,
+All Auto Service & Sales,1330 N State,Provo,84604,Utah,(801) 373-7575,,Test fee: $48
+Big O Tires - Provo,1461 N State,Provo,84604,Utah,(801) 374-1177,,Test fee: $65
+Certified Auto Computune,1272 N 300 West,Provo,84604,Utah,(801) 375-9111,,Test fee: $47
+Clegg All Auto Provo,546 N Freedom,Provo,84604,Utah,(801) 374-8708,,Test fee: $35
+D J Auto,549 Columbia,Provo,84604,Utah,(801) 373-1691,,Test fee: $39.99
+Edgemont Auto Service,2960 N Canyon,Provo,84604,Utah,(801) 375-8832,,Test fee: $38
+Honest 1 Auto Care,1155 N Freedom,Provo,84604,Utah,(801) 373-1270,,Test fee: $35
+Independent Import,1245 N State,Provo,84604,Utah,(801) 374-2115,,Test fee: $45
+Jiffy Lube - Bulldog,290 W 1230 North,Provo,84604,Utah,(801) 377-7636,,Test fee: $47
+Jiffy Lube - Freedom,1565 N 200 West,Provo,84604,Utah,(801) 377-2072,,Test fee: $47
+Jiffy Lube - Riverwoods,3711 N 40 East,Provo,84604,Utah,(801) 224-2854,,Test fee: $47
+Sky Chevrolet of Provo,2125 N University,Provo,84604,Utah,(801) 356-4350,,Test fee: $45
+Sky Cjdr,1825 N University,Provo,84604,Utah,(801) 356-1450,,Test fee: $45
+Sky Ford of Provo,1995 N University,Provo,84604,Utah,(801) 356-4250,,Test fee: $45
+Bradford Automotive,816 N 700 East,Provo,84606,Utah,(801) 377-7587,,Test fee: $50
+Dougs Auto Repair - Provo,791 E 600 South,Provo,84606,Utah,(801) 375-2462,,Test fee: $45
+Gdl Auto,1088 S State,Provo,84606,Utah,(801) 427-5022,,Test fee: $40
+Gus Gus Auto Sales,390 S State,Provo,84606,Utah,(801) 687-5675,,Test fee: $40
+Im Auto Repair Shop,115 E 900 South,Provo,84606,Utah,(801) 356-0901,,Test fee: $45
+International Japanese Car Repair,1448 S State,Provo,84606,Utah,(801) 377-1747,,Test fee: $45
+Larsen Auto Repair,85 E 600 South,Provo,84606,Utah,(801) 373-0048,,Test fee: $42
+Meineke of Provo,395 S State,Provo,84606,Utah,(801) 373-6035,,Test fee: $40
+Provo Auto Repair,819 S 100 East,Provo,84606,Utah,(801) 377-5468,,Test fee: $40
+Queen Bee Auto,1775 S East Bay,Provo,84606,Utah,(801) 798-8819,,Test fee: $38
+State Street Auto Wrecking,2403 S State,Provo,84606,Utah,(801) 377-2060,,Test fee: $30
+Jfm Safety & Emissions,456 W State Rd 198,Salem,84653,Utah,(801) 798-0076,,Test fee: $40
+Oil Rig Salem,551 N State Rd 198,Salem,84653,Utah,(801) 797-0040,,Test fee: $35
+Stones Automotive Inc,155 N 100 East,Salem,84653,Utah,(801) 423-1545,,Test fee: $45
+4C Auto,10 S 400 East,Santaquin,84655,Utah,(801) 465-8899,,Test fee: $45
+Big O Tires - Santaquin,55 S Highland,Santaquin,84655,Utah,(801) 877-5833,,Test fee: $52
+Keith Judds Pro Service,197 W Main,Santaquin,84655,Utah,(801) 754-5833,,Test fee: $47
+Murdock Ford - Santaquin,985 W Summit Ridge,Santaquin,84655,Utah,(801) 754-3281,,Test fee: $45
+Oil Changers Santaquin #953,315 E Main,Santaquin,84655,Utah,(385) 404-2600,,Test fee: $45
+Jiffy Lube - Saratoga,284 E State Road 73,Saratoga Springs,84045,Utah,(801) 766-3300,,Test fee: $47
+R & R Automotive Repairs,2158 N Redwood,Saratoga Springs,84045,Utah,(385) 248-0402,,Test fee: $45
+Saratoga Havoline Xpress,1457 N Exchange,Saratoga Springs,84045,Utah,(801) 545-0677,,Test fee: $46
+Big O Tires - Sf,570 N Main,Spanish Fork,84660,Utah,(801) 798-9827,,Test fee: $52
+Clegg Auto Spanish Fork,1447 N Main,Spanish Fork,84660,Utah,(801) 798-1822,,Test fee: $35
+Country Auto 2,989 E 800 South,Spanish Fork,84660,Utah,(801) 210-9633,,Test fee: $40
+Dickerson Automotive,34 W 1900 North,Spanish Fork,84660,Utah,(801) 794-9385,,Test fee: $49
+Doug Smith Spanish Fork,1341 N Main,Spanish Fork,84660,Utah,(801) 798-7431,,Test fee: $45
+Exact Price Auto LLC,872 N Main,Spanish Fork,84660,Utah,(801) 416-3313,,Test fee: $60
+Fast Lane Emissions Sf,1152 E 1060 North,Spanish Fork,84660,Utah,(801) 804-3155,,Test fee: $45
+In and Out Emissions,492 S Main,Spanish Fork,84660,Utah,(801) 794-3100,,Test fee: $55
+Ivie Lube Pros,325 N Main,Spanish Fork,84660,Utah,(801) 794-1020,,Test fee: $45
+Jiffy Lube Spanish Fork,901 Expressway,Spanish Fork,84660,Utah,(801) 798-3993,,Test fee: $47
+Oil CHANGERS#854 Sf Parkway,766 Spanish Fork,Spanish Fork,84660,Utah,(801) 798-8510,,Test fee: $45
+Oil Changers Sp Fork #939,828 S Main,Spanish Fork,84660,Utah,(801) 798-8510,,Test fee: $45
+S & L Automotive,1838 N Chappel,Spanish Fork,84660,Utah,(801) 794-0442,,Test fee: $40
+Skiba Auto Repair,635 S Main,Spanish Fork,84660,Utah,(801) 794-2286,,Test fee: $50
+Spanish Fork Point S Tire and Auto,989 E 800 North,Spanish Fork,84660,Utah,(801) 210-9633,,Test fee: $70
+The Oil Change,552 N Main,Spanish Fork,84660,Utah,(801) 798-7877,,Test fee: $45
+Tim Dahle Ford,2534 N 200 East,Spanish Fork,84660,Utah,(801) 798-3553,,Test fee: $55
+Big O Tires - Springville,495 S 1750 West,Springville,84663,Utah,(801) 489-5577,,Test fee: $65
+Clawson Automotive,203 W 700 South,Springville,84663,Utah,(801) 400-9988,,Test fee: $45
+Country Auto,2500 S State,Springville,84663,Utah,(801) 491-6642,,Test fee: $40
+Driven Auto Sales,377 S 2000 West,Springville,84663,Utah,(801) 477-0895,,Test fee: $40
+Emissions Made EZ,356 N Main,Springville,84663,Utah,(801) 489-9245,,Test fee: $45
+Jiffy Lube - Springville,1703 W 400 South,Springville,84663,Utah,(801) 491-6868,,Test fee: $47
+Johnson Tire,610 N Main,Springville,84663,Utah,(801) 489-5621,,Test fee: $50
+Kimber Auto Repair,179 W 900 North,Springville,84663,Utah,(801) 489-9400,,Test fee: $40
+Premier Enterprises Inc,595 N Main,Springville,84663,Utah,(801) 489-8473,,Test fee: $50
+Tunex - Springville,745 S 1950 West,Springville,84663,Utah,(801) 489-8863,,Test fee: $40
+Valvoline Inst Oil Springville,581 S 1200 West,Springville,84663,Utah,(385) 595-2014,,Test fee: $36.99
+Eden Automotive,4930 E 2550 N,Eden,84310,Weber,(801) 675-4931,,
+Grant's Service,1075 N 2000 W,Farr West,84404,Weber,(801) 393-4874,,
+Jiffy Lube Farr West,1783 W 2700 N,Farr West,84404,Weber,(801) 737-3103,,
+Jiffy Lube Harrisville,609 N Harrisville Rd,Harrisville,84404,Weber,(801) 394-3000,,
+Pro Tech Automotive,1115 N Washington Blvd,Harrisville,84404,Weber,(801) 782-4438,,
+SPS,760 N Harrisville Rd,Harrisville,84404,Weber,(801) 782-2035,,
+The Duesy Shop,481 N Wall Ave,Harrisville,84404,Weber,(801) 732-9111,,
+Jiffy Lube N. Ogden,2381 N Washington Boulevard,North Ogden,84404,Weber,(801) 737-3112,,
+Ron Zundel Service,2513 N Rulon White Blvd,North Ogden,84404,Weber,(801) 621-5155,,
+Frank's Auto,1540 Mountain Rd,North Ogden,84414,Weber,(801) 782-4852,,
+Affordable Emissions,1990 Wall Ave Unit A,Ogden,84401,Weber,(801) 837-5550,,
+Arnold Auto,1401 Wall Ave,Ogden,84401,Weber,(801) 395-0666,,
+"Autolocity, LC",3330 Wall Ave,Ogden,84401,Weber,(801) 394-9375,,
+Big O Tires Wall,3190 Wall Ave,Ogden,84401,Weber,(801) 399-4449,,
+Braketime Bob's,814 W 24th St,Ogden,84401,Weber,(801) 627-1712,,
+Cocoletzi Muffler Service,277 27th St,Ogden,84401,Weber,(801) 920-2081,,
+Corey's Automotive,2004 Washington Blvd,Ogden,84401,Weber,(385) 244-1609,,
+D & M,3260 Wall Ave,Ogden,84401,Weber,(801) 625-0223,,
+JER Auto Care,3110 Lincoln Ave,Ogden,84401,Weber,(801) 627-3400,,
+Jensen's Auto,3192 S Midland Dr,Ogden,84401,Weber,(801) 621-1595,,
+John Watson Chevrolet,3535 Wall Ave,Ogden,84401,Weber,(801) 621-2535,,
+Lucky's Auto,3241 Wall Ave,Ogden,84401,Weber,(801) 924-3923,,
+Markosian Auto,3213 Wall Ave,Ogden,84401,Weber,(801) 796-0176,,
+Master Auto Tech 36th,3590 Wall Ave,Ogden,84401,Weber,(801) 393-8449,,
+Master Auto Tech Ogden,2003 Washington Blvd,Ogden,84401,Weber,(801) 392-6242,,
+Platinum Auto,485 W 24th St,Ogden,84401,Weber,(385) 364-2390,,
+Premium Auto,2596 Wall Ave,Ogden,84401,Weber,(801) 393-6048,,
+Rico's Emissions,2889 Washington Blvd,Ogden,84401,Weber,(801) 336-7655,,
+Robin Hood Motors,2283 C Ave,Ogden,84401,Weber,(801) 621-1314,,
+Rod's Best Auto Care,332 29th Street,Ogden,84401,Weber,(801) 393-0742,,
+Santino's Emissions,215 W 17th Street,Ogden,84401,Weber,(801) 675-2517,,
+Smart Wrench,180 W 33rd St,Ogden,84401,Weber,(801) 820-5253,,
+TAS Goodyear,1690 Washington Blvd,Ogden,84401,Weber,(801) 394-3421,,
+Weber Co I/M Center,477 23rd St,Ogden,84401,Weber,(801) 399-7140,,
+Young Ford,3450 Wall Ave,Ogden,84401,Weber,(801) 629-5500,,
+Young Hyundai,3333 Wall Ave,Ogden,84401,Weber,(801) 394-1721,,
+Kyle's Service Center,601 29th Street,Ogden,84403,Weber,(801) 393-3322,,
+AMS,233 Washington Blvd,Ogden,84404,Weber,(801) 334-4005,,
+Big O Tires 4th,458 Washington Blvd,Ogden,84404,Weber,(801) 393-8481,,
+Gills Point S Tire & Auto,3896 US-89,Ogden,84404,Weber,(801) 782-6294,,
+Grease Monkey Ogden,369 2nd St,Ogden,84404,Weber,(801) 621-1703,,
+Jerry Proctor's,365 Kiesel Ave,Ogden,84404,Weber,(801) 621-6780,,
+Jiffy Lube 12th,442 12th St,Ogden,84404,Weber,(801) 689-2870,,
+Southern Tire Mart,1690 Wall Ave,Ogden,84404,Weber,(801) 393-8641,,
+Take 5 12th Street,322 12th St,Ogden,84404,Weber,(801) 528-3117,,
+Jiffy Lube 36th St,192 36th Street,Ogden,84405,Weber,(801) 392-2665,,
+Jiffy Lube 57th,5702 Harrison Blvd,Ogden,84405,Weber,(801) 475-4355,,
+Ken Garff GM,900 W Riverdale Rd,Ogden,84405,Weber,(801) 627-6791,,
+Ken Garff Honda,900 W Riverdale Rd,Ogden,84405,Weber,(801) 781-3368,,
+Tony Divino Toyota,777 W Riverdale Rd,Ogden,84405,Weber,(801) 627-1234,,
+Griff's Garage,1536 W Stonefield Way #A4,Pleasant View,84404,Weber,(801) 737-0413,,
+Burt Brothers #3408,425 W 2650 N,Pleasant View,84414,Weber,(801) 781-5600,,
+Jiffy Lube Riverdale,913 W Riverdale Road,Riverdale,84405,Weber,(801) 690-7682,,
+Riverdale Mitsubishi,5212 Freeway Park Dr,Riverdale,84405,Weber,(801) 774-2600,,
+Ron's Automotive,4520 S 900 W,Riverdale,84405,Weber,(801) 399-3141,,
+Take 5 Oil Change,4023 Riverdale Rd Bldg A,Riverdale,84405,Weber,(385) 206-8368,,
+Wasatch Front Kia,770 W Riverdale Road,Riverdale,84405,Weber,(801) 627-1300,,
+Young Dodge Jeep Ram,1481 W Riverdale Rd,Riverdale,84405,Weber,(385) 247-3423,,
+Young Nissan,615 W Riverdale Rd,Riverdale,84405,Weber,(801) 781-4500,,
+Burt Brothers #3409,4739 S 3500 West,Roy,84067,Weber,(801) 732-9000,,
+C & M Tires,5140 S 1900 W,Roy,84067,Weber,(801) 774-6378,,
+Gordie's,5468 S 1900 W,Roy,84067,Weber,(801) 774-6803,,
+Grease Monkey #8039,5829 S 1900 W,Roy,84067,Weber,(801) 773-9223,,
+Jiffy Lube Midland,4080 S Midland Drive,Roy,84067,Weber,(801) 648-7490,,
+Kirks Car Care,5775 S 1900 W,Roy,84067,Weber,(801) 217-3556,,
+Paskett Auto Care,4852 S 1900 W,Roy,84067,Weber,(801) 728-3455,,
+Roy 66 Inc,1930 W 6000 S,Roy,84067,Weber,(801) 776-4330,,
+Valvoline Instant Oil Change,5436 S 1900 W,Roy,84067,Weber,(801) 217-3560,,
+"A.B. Automotive, Inc",3650 Washington Blvd,South Ogden,84403,Weber,(801) 399-3341,,
+Kirkbride,5860 Harrison Blvd,South Ogden,84403,Weber,(801) 475-4452,,
+Master AutoTech S. Ogden,1025 E Chambers St,South Ogden,84403,Weber,(801) 479-5367,,
+Ramz Auto Repair,3999 Washington Blvd,South Ogden,84403,Weber,(801) 621-1815,,
+South Ogden Big O Tires,5734 Harrison Blvd,South Ogden,84403,Weber,(801) 476-7066,,
+Take 5 South Ogden,1510 E 5600 S,South Ogden,84403,Weber,(801) 605-3424,,
+Young Mazda,4020 Riverdale Rd,South Ogden,84405,Weber,(801) 927-2400,,
+Young Subaru,3730 Riverdale Road,South Ogden,84405,Weber,(801) 621-3431,,
+Burt Brothers #3410,6648 US Highway 89,Uintah,84405,Weber,(385) 393-1872,,
+Douglas Auto Service,4535 S 300 W,Washington Terrace,84405,Weber,(801) 625-0230,,
+Terrace Auto,140 W 4700 S,Washington Terrace,84405,Weber,(801) 605-8527,,
+ADS Automotive,2363 S 1900 W,West Haven,84401,Weber,(801) 731-8486,,
+Buffalo Bill's Tire Co,2647 S 1900 W,West Haven,84401,Weber,(801) 731-4668,,
+Day's Advanced Automotive,1940 W Commerce Way,West Haven,84401,Weber,(801) 334-0693,,
+Easy Emissions,1160 W 2150 S,West Haven,84401,Weber,(801) 737-6316,,
+Holley's Service,1900 S 1900 W,West Haven,84401,Weber,(801) 731-2311,,
+Thomas Junk Automotive,1965 S 1100 W #10,West Haven,84401,Weber,(801) 603-0978,,
+Westgate Auto Care,1593 S 1900 W,West Haven,84401,Weber,(801) 457-0030,,

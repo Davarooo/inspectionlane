@@ -1,24 +1,61 @@
 name,address,city,zip,county,phone,type,hours
-"E-Check station, Berea",1291 W Bagley Rd,Berea,44017,Cuyahoga,,,
-"E-Check station, Cleveland",2724 E 55th St,Cleveland,44104,Cuyahoga,,,
-"E-Check station, Cleveland",17704 St Clair Ave,Cleveland,44110,Cuyahoga,,,
-"E-Check station, Cleveland",4557 Industrial Pkwy,Cleveland,44135,Cuyahoga,,,
-"E-Check station, Euclid",1750 Metro Dr,Euclid,44132,Cuyahoga,,,
-"E-Check station, North Royalton",13000 York Delta Dr,North Royalton,44133,Cuyahoga,,,
-"E-Check station, Valley View",6150 W Canal Rd,Valley View,44125,Cuyahoga,,,
-"E-Check station, Warrensville Heights",19000 S Miles Rd,Warrensville Heights,44128,Cuyahoga,,,
-"E-Check station, Westlake",24770 Sperry Dr,Westlake,44145,Cuyahoga,,,
-"E-Check station, Chagrin Falls",17202 Munn Rd,Chagrin Falls,44023,Geauga,,,
-"E-Check station, Chardon",10632 Auburn Rd,Chardon,44024,Geauga,,,
-"E-Check station, Painesville",1755 North Ridge Rd,Painesville,44077,Lake,,,
-"E-Check station, Willoughby",1979 Joseph Lloyd Pkwy,Willoughby,44094,Lake,,,
-"E-Check station, Amherst",205 Sandstone Blvd,Amherst,44001,Lorain,,,
-"E-Check station, Elyria",128 Reaser Ct,Elyria,44036,Lorain,,,
-"E-Check station, Medina",770 N Progress Dr,Medina,44256,Medina,,,
-"E-Check station, Spencer",408 E Main St,Spencer,44275,Medina,,,
-"E-Check station, Kent",1460 Fairchild Rd,Kent,44240,Portage,,,
-"E-Check station, Ravenna",5093 S Prospect St,Ravenna,44272,Portage,,,
-"E-Check station, Akron",2021 Brown St,Akron,44319,Summit,,,
-"E-Check station, Akron",1818 Copley Rd,Akron,44320,Summit,,,
-"E-Check station, Cuyahoga Falls",3478 State Rd,Cuyahoga Falls,44223,Summit,,,
-"E-Check station, Twinsburg",2200 Pinnacle Pkwy,Twinsburg,44087,Summit,,,
+Center Heights Service,3884 Warrensville Center Rd,Beachwood,44122,Cuyahoga,,OBD-only shop,Mon to Fri: 8:30 am - 4 pm
+Crestmont Cadillac,26000 Chagrin Blvd,Beachwood,44122,Cuyahoga,,OBD-only shop,Mon to Fri: 9 am - 4 pm; Sat: 9 am - 1 pm
+"E-Check station, Berea",1291 W Bagley Rd,Berea,44017,Cuyahoga,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+"E-Check station, Cleveland",2724 E 55th St,Cleveland,44104,Cuyahoga,,Full service,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+"E-Check station, Cleveland",17704 St Clair Ave,Cleveland,44110,Cuyahoga,,Full service,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Plain Brothers,12144 Triskett Rd,Cleveland,44111,Cuyahoga,,OBD-only shop,Mon to Fri: 8 am - 4 pm
+Rad Air - Downtown Cleveland,1277 Hamilton Ave,Cleveland,44114,Cuyahoga,,OBD-only shop,Mon to Fri: 8 am - 4:30 pm
+Terry's Northcoast Auto - Cleveland,3328 St Clair Ave NE,Cleveland,44114,Cuyahoga,,OBD-only shop,Mon to Fri: 9 am - 4 pm
+"E-Check station, Cleveland",4557 Industrial Pkwy,Cleveland,44135,Cuyahoga,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Masterworks,1789 South Taylor Blvd,Cleveland Heights,44118,Cuyahoga,,OBD-only shop,Mon to Thu: 9 am - 5 pm; Fri: 9 am - 3 pm
+"E-Check station, Euclid",1750 Metro Dr,Euclid,44132,Cuyahoga,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Take 5 Oil Change - Fairview Park,21459 Center Ridge Rd,Fairview Park,44116,Cuyahoga,,OBD-only shop,Mon to Sat: 8 am - 6 pm; Sun: 10 am - 4 pm
+"E-Check kiosk, North Olmsted",26642 Brookpark Rd Ext,North Olmsted,44070,Cuyahoga,,Self-service kiosk,"Open 24 hours, 7 days a week"
+Mercedes Benz of North Olmsted,28595 Lorain Rd,North Olmsted,44070,Cuyahoga,,OBD-only shop,Mon to Fri: 9 am - 4 pm
+Weber Automotive,28820 Lorain Rd,North Olmsted,44070,Cuyahoga,(440) 734-1413,OBD-only shop,"Mon to Fri: 8:30 am - 5 pm, by appointment only"
+"E-Check station, North Royalton",13000 York Delta Dr,North Royalton,44133,Cuyahoga,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Olmsted Auto Care,27098 Cook Rd,Olmsted Township,44136,Cuyahoga,(440) 427-9310,OBD-only shop,"Mon to Fri: 8 am - 5 pm, by appointment only"
+Rad Air - Seven Hills,7893 Broadview Rd,Seven Hills,44131,Cuyahoga,,OBD-only shop,Mon to Fri: 8 am - 5 pm
+"E-Check kiosk, University Heights",2173 S Taylor Rd,University Heights,44118,Cuyahoga,,Self-service kiosk,"Open 24 hours, 7 days a week"
+"E-Check station, Valley View",6150 W Canal Rd,Valley View,44125,Cuyahoga,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Carmax,4900 Pointe Pkwy,Warrensville Heights,44128,Cuyahoga,,OBD-only shop,"Mon to Fri: 9 am - 5 pm, by appointment only"
+"E-Check station, Warrensville Heights",19000 S Miles Rd,Warrensville Heights,44128,Cuyahoga,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+"E-Check station, Westlake",24770 Sperry Dr,Westlake,44145,Cuyahoga,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Preston Chevrolet,13600 W Center St,Burton,44021,Geauga,,OBD-only shop,Mon to Fri: 8 am - 6 pm; Sat: 9 am - 2 pm
+"E-Check station, Chagrin Falls",17202 Munn Rd,Chagrin Falls,44023,Geauga,,Full service,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+TransColonial Auto Service,8228 E Washington St,Chagrin Falls,44023,Geauga,(440) 543-3355,OBD-only shop,"Mon to Fri: 9 am - 4 pm, by appointment only"
+"E-Check station, Chardon",10632 Auburn Rd,Chardon,44024,Geauga,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Eugene's Auto Repair,8612 East Ave,Mentor,44060,Lake,,OBD-only shop,Mon to Fri: 9 am - 5 pm
+Heisley Tire & Brake,5893 Heisley Rd,Mentor,44060,Lake,,OBD-only shop,Mon to Sat: 8 am - 7 pm
+Zappy's Automotive,9862 Johnnycake Ridge Rd,Mentor,44060,Lake,,OBD-only shop,Mon to Fri: 8 am - 5 pm
+"E-Check station, Painesville",1755 N Ridge Rd,Painesville,44077,Lake,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Federico Tire,71 S State St,Painesville,44077,Lake,,OBD-only shop,Mon to Fri: 9 am - 4:30 pm
+Rad Air - Wickliffe,29257 Anderson Rd,Wickliffe,44092,Lake,,OBD-only shop,Mon to Fri: 8 am - 6 pm
+Dave's Auto Care,37657 Vine St,Willoughby,44094,Lake,,OBD-only shop,Mon to Fri: 8 am - 6 pm
+"E-Check station, Willoughby",1979 Joseph Lloyd Pkwy,Willoughby,44094,Lake,,Full service,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Serpentini Chevrolet,2810 Bishop Rd,Willoughby Hills,44092,Lake,,OBD-only shop,Mon to Fri: 8 am - 6 pm; Sat: 9 am - 2 pm
+"E-Check station, Amherst",205 Sandstone Blvd,Amherst,44001,Lorain,,Full service,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Carvana,33725 Walker Rd,Avon Lake,44012,Lorain,,OBD-only shop,Mon to Fri: 9 am - 3 pm
+Columbia Marathon,24497 Sprague Rd,Columbia Station,44028,Lorain,,OBD-only shop,Mon to Sat: 9 am - 5 pm
+"E-Check station, Elyria",128 Reaser Ct,Elyria,44036,Lorain,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Xtreme Performance,38070 Center Ridge Rd,North Ridgeville,44039,Lorain,,OBD-only shop,Mon to Fri: 8 am - 6 pm
+Firelands Chevrolet,2315 OH-60,Vermilion,44089,Lorain,,OBD-only shop,Mon to Fri: 8 am - 1 pm and 2 pm - 5 pm; Sat: 9 am - 2 pm
+Crestmont Hyundai,2961 Center Rd,Brunswick,44212,Medina,,OBD-only shop,Mon to Fri: 9 am - 4 pm; Sat: 9 am - 1 pm
+Ron's Garage LLC,1460 W 130th St,Brunswick,44212,Medina,,OBD-only shop,Mon to Fri: 9 am - 5 pm
+"E-Check station, Medina",770 N Progress Dr,Medina,44256,Medina,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Mighty Auto Pro,290 S Prospect St,Medina,44256,Medina,,OBD-only shop,Mon to Fri: 8 am - 5 pm
+"E-Check station, Spencer",408 E Main St,Spencer,44275,Medina,,Full service,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+"E-Check kiosk, Wadsworth",135 North Pardee St,Wadsworth,44281,Medina,,Self-service kiosk,"Open 24 hours, 7 days a week"
+Horner's Corner,738 E State St,Wadsworth,44281,Medina,,OBD-only shop,Mon to Fri: 8 am - 6 pm
+"E-Check station, Kent",1460 Fairchild Ave,Kent,44240,Portage,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+"E-Check station, Ravenna",5093 S Prospect St,Ravenna,44272,Portage,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Rad Air - East Akron,225 Seiberling St,Akron,44306,Summit,,OBD-only shop,Mon to Fri: 8 am - 5 pm
+North Coast Mitsubishi Akron,1875 Brittain Rd,Akron,44310,Summit,,OBD-only shop,Mon to Fri: 9 am - 5 pm
+Take 5 Oil Change - Arlington,2960 S Arlington Rd,Akron,44312,Summit,,OBD-only shop,Mon to Sat: 8 am - 6 pm; Sun: 10 am - 4 pm
+"E-Check station, Akron",2021 Brown St,Akron,44319,Summit,,Full service,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+"E-Check station, Akron",1818 Copley Rd,Akron,44320,Summit,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+"E-Check station, Cuyahoga Falls",3478 State Rd,Cuyahoga Falls,44223,Summit,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm
+Take 5 Oil Change - Montrose,3908 Medina Rd,Montrose,44333,Summit,,OBD-only shop,Mon to Sat: 8 am - 6 pm; Sun: 10 am - 4 pm
+Carvana ADESA,210 E Twinsburg Rd,Northfield,44067,Summit,(602) 806-7239,OBD-only shop,"Mon to Fri: 9 am - 3 pm, by appointment only"
+"E-Check station, Twinsburg",2200 Pinnacle Pkwy,Twinsburg,44087,Summit,,Full service and 24-hour kiosk,Mon to Fri: 8 am - 6 pm; Sat: 8 am - 1 pm

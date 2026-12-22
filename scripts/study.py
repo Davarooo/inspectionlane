@@ -26,7 +26,7 @@ BLOCKS = "geo/docs/reference/cenpop2020/blkgrp/CenPop2020_Mean_BG.txt"
 
 STATEWIDE = "VT PA NY NC MO RI CA MA NJ CT DE DC".split()  # every county counts
 COUNTIES = {k: BY[k]["counties"] for k in "TX GA VA NV NM WI MD CO".split()} | {"UT": ["Salt Lake"], "IN": BY["IN"]["counties"], "AZ": ["Maricopa", "Pima", "Pinal"]}
-# Not ranked: IL and OR (shops that test for the state aren't on the list), OH (list of 2023), HI (list of 2025 with rental and fleet shops), LA, ME, WV (no list).
+# Not ranked: IL, OR and OH (their lists were incomplete when the snapshot was taken), HI (list of 2025 with rental and fleet shops), LA, ME, WV (no list).
 AREA = {"UT": "Salt Lake County", "NM": "Bernalillo County (Albuquerque)", "AZ": "Phoenix and Tucson areas", "VA": "Northern Virginia, emissions only", "GA": "13 metro Atlanta counties", "MD": "13 counties and Baltimore City"}
 BY_COUNTY = "PA NY NC NJ".split()  # statewide programs whose own list names the county. The others get theirs from the ZIP code, too rough to compare counties
 MIN_CARS = 10_000  # smaller counties swing with one shop

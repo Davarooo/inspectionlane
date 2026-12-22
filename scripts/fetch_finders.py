@@ -23,6 +23,9 @@ MD = "https://opendata.maryland.gov/resource/7wvg-ezcw.csv"
 AZ = "https://services.arcgis.com/SzoH1oFM2apCSkx3/ArcGIS/rest/services/VEC/FeatureServer/0/query?where=1%3D1&outFields=*&f=json"
 TX = "https://www.dps.texas.gov/apps/rsd/vi/VIactiveStationLocator/default.aspx"
 UT = "https://www.saltlakecounty.gov/globalassets/1-site-files/health/programs/air-quality/vehicle-emissions-program/emissions_stations.pdf"
+UT_DAVIS = "https://www.aircheckdavis.org/InspectionStations"
+UT_UTAH = "https://airquality.utahcounty.gov/station-search"  # the page carries the whole list, with each station's fee
+OH = "https://www.ohioecheck.info/locations"
 GA = "https://cleanairforce.app/forms/stations_findbycounty.cfm"
 VA = "https://testing.virginiavip.org/FindATestCenter/GetStationGrid?centerLat=38.845&centerLon=-77.306&stationType=InspectionFacilities&searchFilter=&take=10000"
 NV = "https://dmvapp.nv.gov/DMV/OBL/Business_Reports/Pages/BusinessLicenses.aspx?LT=EPES"
@@ -110,7 +113,26 @@ def az():
 
 
 def ut():
-    return "slc.txt", pdf(UT, "-layout").encode()
+    """Every county keeps its own list. Weber and Cache are in data/hand/ut: their sites don't open from here."""
+    (RAW / "slc.txt").write_bytes(pdf(UT, "-layout").encode())
+    # Only what a driver needs: these lists also carry the owners' names and mailing addresses.
+    davis = []
+    for c in re.findall(r"<option[^>]*>([^<]+)</option>", re.search(r'<select[^>]*id="City".*?</select>', get(UT_DAVIS), re.S)[0]):
+        if not c.startswith("Select"):
+            for x in json.loads(get(f"{UT_DAVIS}/GetList?City={urllib.parse.quote(html.unescape(c))}")) or []:
+                davis.append([x["Name"], re.search(r"[?&]q=(.*?),%20", x["Address"])[1], x["City"], x["ZipCode"], x["Phone"]])
+    page = get(UT_UTAH)
+    page = page[page.index('\\"data\\":[{\\"id\\"') + len('\\"data\\":'):]
+    found, _ = json.JSONDecoder().raw_decode(json.loads('"' + page[:page.index("</script>")].rsplit('"', 1)[0] + '"'))
+    utah = [[x["stationName"], f"{x['houseNumber']} {x['streetPreDir'] or ''} {x['streetName']}", x["city"], x["zipcode"], f"{x['areacode']}{x['prefix']}{x['suffix']}", x["test_1996Fee"], x["test_1995Fee"]] for x in found]
+    return {"Davis": sorted(map(list, {tuple(x) for x in davis})), "Utah": utah}
+
+
+def oh():
+    """The map on the page carries every station, repair shop and kiosk."""
+    page = get(OH)
+    found, _ = json.JSONDecoder().raw_decode(page[re.search(r"var data = ", page).end():])
+    return [[x["CompanyName"], x["Name"], x["Address"], x["Phone"], text(x["StationType"]), text(x["ServiceHours"].replace("</li>", ";")), x["GeoLat"], x["GeoLong"]] for x in found]
 
 
 TX_COUNTIES = "Brazoria,Collin,Dallas,Denton,El Paso,Ellis,Fort Bend,Galveston,Harris,Johnson,Kaufman,Montgomery,Parker,Rockwall,Tarrant,Travis,Williamson,Bexar"
@@ -306,7 +328,7 @@ def hi():
     return out
 
 
-SOURCES = (ca, ny, nj, md, az, tx, ut, ga, va, nv, nc, wi, ct, ma, mo, ri, vt, nm, pa, hi)
+SOURCES = (ca, ny, nj, md, az, tx, ut, ga, va, nv, nc, wi, ct, ma, mo, ri, vt, nm, pa, hi, oh)
 
 if __name__ == "__main__":
     for fn in SOURCES:

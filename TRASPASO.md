@@ -15,7 +15,7 @@
 
 **Sin dato oficial verificado:** tarifas por condado en Utah, tarifa de emisiones en Virginia, precio en Indiana y Wisconsin, ZIP exactos de California fuera de los 34 condados de la DMV.
 
-**Actualización automática:** cada lunes (`refresh.yml`, explicado en el README). Lee 20 listas oficiales, conserva la anterior si algo no cuadra y publica sola. CO, DC, DE, IL, IN, OH y OR son listas cortas a mano: revisarlas de vez en cuando.
+**Actualización automática:** cada lunes (`refresh.yml`, explicado en el README). Lee 21 listas oficiales, conserva la anterior si algo no cuadra y publica sola. CO, DC, DE, IL, IN, OR y dos condados de Utah (Weber y Cache) son listas cortas a mano: revisarlas de vez en cuando.
 
 **Medición de visitas:** `CLOUDFLARE` en `src/build.py` (vacío = no se mide). Al llenarlo aparece también el apartado de la página de privacidad.
 

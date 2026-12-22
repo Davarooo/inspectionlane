@@ -298,3 +298,19 @@ def test_names_and_addresses_are_tidy():
     assert tidy("Joe's Auto , LLC.") == "Joe's Auto, LLC" and tidy("659 Grand Ave_ste A") == "659 Grand Ave Ste A"
     assert tidy("918 E Armstrong Ave Unit# c") == "918 E Armstrong Ave Unit C" and tidy("#1 Smog # 2") == "#1 Smog #2"
     assert not [r["name"] for rows in build.stations.values() for r in rows if r["name"][-1] in ".,;*_" or "_" in r["address"]]
+
+
+def test_diesel_only_stations_are_never_the_closest_for_a_gas_car():
+    for z3, z in (("802", "80202"), ("809", "80907")):
+        d = json.loads((build.DIST / "data" / "near" / f"{z3}.json").read_text(encoding="utf-8"))
+        assert "Diesel only" not in [d["s"][i][5] for i in d["z"][z][2:]]
+    assert sum(r["type"] == "Diesel only" for r in build.stations["CO"]) == 34
+
+
+def test_ohio_and_utah_lists_are_whole():
+    assert len(build.stations["OH"]) >= 50 and sum(r["type"].startswith("Full service") for r in build.stations["OH"]) >= 20
+    n = {c: len(build.counties["UT", c]["rows"]) for c in build.BY["UT"]["counties"]}
+    assert min(n.values()) > 50, n
+    assert sum(r["hours"].startswith("Test fee: $") for r in build.counties["UT", "Utah"]["rows"]) > 180
+    d = json.loads((build.DIST / "data" / "near" / "846.json").read_text(encoding="utf-8"))
+    assert {build.zips[d["s"][i][3]][1][0] for i in d["z"]["84604"][2:]} == {"Utah"}
