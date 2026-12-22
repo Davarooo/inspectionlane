@@ -60,6 +60,7 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 | ri.json | https://www.riinspection.org station directory |
 | ct.json, wi.json | https://ctemissions.com and https://www.wisconsinvip2.org, same software as Virginia's |
 | data/zip_fill.json | ZIP codes for the lists that give none (TX, VT, GA, IL), written by `geocode_stations.py` from Census address ranges. Checked on 7 counties whose lists do give ZIP codes: 97 to 100% agree. No match, no ZIP |
+| data/neighbors.json | Counties that touch each emissions county of TX, GA and PA, written by `import_neighbors.py` from https://www2.census.gov/geo/docs/reference/county_adjacency/county_adjacency2025.txt |
 | nm.json | The Google map embedded in https://cabq.gov/airquality/vehicle-emissions-testing |
 | hi.json | https://hidot.hawaii.gov/highways/ PDF of August 2025 |
 | data/hand | DE (four DMV locations), IL (13 Air Team stations, Illinois EPA release of March 2025), CO, IN, OR, OH, DC: links in `LISTS` in `src/places.py` |

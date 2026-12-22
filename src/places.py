@@ -11,6 +11,7 @@ from states import BY, NONE
 
 ROOT = Path(__file__).resolve().parent.parent
 MIN_CITY, MIN_COUNTY = 8, 3
+FULL_COUNTY = ("TX", "GA", "PA")  # their counties with an emissions test get a page with every station and the local rules
 KEEP_CITY = 5  # a city page that is already published stays while it has this many
 # State-run networks: a handful of stations with official hours, so every town with one gets a page.
 NETWORK = {"CO", "MD", "AZ", "OH", "IN", "OR", "IL", "WI", "CT", "DE"}
@@ -135,6 +136,8 @@ def km(a, b):
 
 def county_worth(st, rows, cities):
     """False when the page would only repeat its one city, like Kings County and Brooklyn."""
+    if st in FULL_COUNTY and rows and rows[0]["county"] in BY[st]["counties"]:
+        return True
     big = {r["city"] for r in rows if cities[st, r["city"]]["page"]}
     small = sum(not cities[st, r["city"]]["page"] for r in rows)
     return len(rows) >= MIN_COUNTY and (len(big) != 1 or small >= MIN_COUNTY)

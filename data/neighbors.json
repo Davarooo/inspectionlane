@@ -1,0 +1,421 @@
+{
+ "TX": {
+  "Bexar": [
+   "Atascosa",
+   "Bandera",
+   "Comal",
+   "Guadalupe",
+   "Kendall",
+   "Medina",
+   "Wilson"
+  ],
+  "Brazoria": [
+   "Fort Bend",
+   "Galveston",
+   "Harris",
+   "Matagorda",
+   "Wharton"
+  ],
+  "Collin": [
+   "Dallas",
+   "Denton",
+   "Fannin",
+   "Grayson",
+   "Hunt",
+   "Rockwall"
+  ],
+  "Dallas": [
+   "Collin",
+   "Denton",
+   "Ellis",
+   "Kaufman",
+   "Rockwall",
+   "Tarrant"
+  ],
+  "Denton": [
+   "Collin",
+   "Cooke",
+   "Dallas",
+   "Grayson",
+   "Tarrant",
+   "Wise"
+  ],
+  "El Paso": [
+   "Hudspeth"
+  ],
+  "Ellis": [
+   "Dallas",
+   "Henderson",
+   "Hill",
+   "Johnson",
+   "Kaufman",
+   "Navarro",
+   "Tarrant"
+  ],
+  "Fort Bend": [
+   "Austin",
+   "Brazoria",
+   "Harris",
+   "Waller",
+   "Wharton"
+  ],
+  "Galveston": [
+   "Brazoria",
+   "Chambers",
+   "Harris"
+  ],
+  "Harris": [
+   "Brazoria",
+   "Chambers",
+   "Fort Bend",
+   "Galveston",
+   "Liberty",
+   "Montgomery",
+   "Waller"
+  ],
+  "Johnson": [
+   "Bosque",
+   "Ellis",
+   "Hill",
+   "Hood",
+   "Parker",
+   "Somervell",
+   "Tarrant"
+  ],
+  "Kaufman": [
+   "Dallas",
+   "Ellis",
+   "Henderson",
+   "Hunt",
+   "Rockwall",
+   "Van Zandt"
+  ],
+  "Montgomery": [
+   "Grimes",
+   "Harris",
+   "Liberty",
+   "San Jacinto",
+   "Walker",
+   "Waller"
+  ],
+  "Parker": [
+   "Hood",
+   "Jack",
+   "Johnson",
+   "Palo Pinto",
+   "Tarrant",
+   "Wise"
+  ],
+  "Rockwall": [
+   "Collin",
+   "Dallas",
+   "Hunt",
+   "Kaufman"
+  ],
+  "Tarrant": [
+   "Dallas",
+   "Denton",
+   "Ellis",
+   "Johnson",
+   "Parker",
+   "Wise"
+  ],
+  "Travis": [
+   "Bastrop",
+   "Blanco",
+   "Burnet",
+   "Caldwell",
+   "Hays",
+   "Williamson"
+  ],
+  "Williamson": [
+   "Bastrop",
+   "Bell",
+   "Burnet",
+   "Lee",
+   "Milam",
+   "Travis"
+  ]
+ },
+ "GA": {
+  "Cherokee": [
+   "Bartow",
+   "Cobb",
+   "Dawson",
+   "Forsyth",
+   "Fulton",
+   "Pickens"
+  ],
+  "Clayton": [
+   "DeKalb",
+   "Fayette",
+   "Fulton",
+   "Henry",
+   "Spalding"
+  ],
+  "Cobb": [
+   "Bartow",
+   "Cherokee",
+   "Douglas",
+   "Fulton",
+   "Paulding"
+  ],
+  "Coweta": [
+   "Carroll",
+   "Fayette",
+   "Fulton",
+   "Heard",
+   "Meriwether",
+   "Spalding",
+   "Troup"
+  ],
+  "DeKalb": [
+   "Clayton",
+   "Fulton",
+   "Gwinnett",
+   "Henry",
+   "Rockdale"
+  ],
+  "Douglas": [
+   "Carroll",
+   "Cobb",
+   "Fulton",
+   "Paulding"
+  ],
+  "Fayette": [
+   "Clayton",
+   "Coweta",
+   "Fulton",
+   "Spalding"
+  ],
+  "Forsyth": [
+   "Cherokee",
+   "Dawson",
+   "Fulton",
+   "Gwinnett",
+   "Hall"
+  ],
+  "Fulton": [
+   "Carroll",
+   "Cherokee",
+   "Clayton",
+   "Cobb",
+   "Coweta",
+   "DeKalb",
+   "Douglas",
+   "Fayette",
+   "Forsyth",
+   "Gwinnett"
+  ],
+  "Gwinnett": [
+   "Barrow",
+   "DeKalb",
+   "Forsyth",
+   "Fulton",
+   "Hall",
+   "Rockdale",
+   "Walton"
+  ],
+  "Henry": [
+   "Butts",
+   "Clayton",
+   "DeKalb",
+   "Newton",
+   "Rockdale",
+   "Spalding"
+  ],
+  "Paulding": [
+   "Bartow",
+   "Carroll",
+   "Cobb",
+   "Douglas",
+   "Haralson",
+   "Polk"
+  ],
+  "Rockdale": [
+   "DeKalb",
+   "Gwinnett",
+   "Henry",
+   "Newton",
+   "Walton"
+  ]
+ },
+ "PA": {
+  "Allegheny": [
+   "Beaver",
+   "Butler",
+   "Washington",
+   "Westmoreland"
+  ],
+  "Beaver": [
+   "Allegheny",
+   "Butler",
+   "Lawrence",
+   "Washington"
+  ],
+  "Berks": [
+   "Chester",
+   "Lancaster",
+   "Lebanon",
+   "Lehigh",
+   "Montgomery",
+   "Schuylkill"
+  ],
+  "Blair": [
+   "Bedford",
+   "Cambria",
+   "Centre",
+   "Clearfield",
+   "Huntingdon"
+  ],
+  "Bucks": [
+   "Lehigh",
+   "Montgomery",
+   "Northampton",
+   "Philadelphia"
+  ],
+  "Cambria": [
+   "Bedford",
+   "Blair",
+   "Clearfield",
+   "Indiana",
+   "Somerset",
+   "Westmoreland"
+  ],
+  "Centre": [
+   "Blair",
+   "Clearfield",
+   "Clinton",
+   "Huntingdon",
+   "Mifflin",
+   "Union"
+  ],
+  "Chester": [
+   "Berks",
+   "Delaware",
+   "Lancaster",
+   "Montgomery"
+  ],
+  "Cumberland": [
+   "Adams",
+   "Dauphin",
+   "Franklin",
+   "Perry",
+   "York"
+  ],
+  "Dauphin": [
+   "Cumberland",
+   "Lancaster",
+   "Lebanon",
+   "Northumberland",
+   "Perry",
+   "Schuylkill",
+   "York"
+  ],
+  "Delaware": [
+   "Chester",
+   "Montgomery",
+   "Philadelphia"
+  ],
+  "Erie": [
+   "Crawford",
+   "Warren"
+  ],
+  "Lackawanna": [
+   "Luzerne",
+   "Monroe",
+   "Susquehanna",
+   "Wayne",
+   "Wyoming"
+  ],
+  "Lancaster": [
+   "Berks",
+   "Chester",
+   "Dauphin",
+   "Lebanon",
+   "York"
+  ],
+  "Lebanon": [
+   "Berks",
+   "Dauphin",
+   "Lancaster",
+   "Schuylkill"
+  ],
+  "Lehigh": [
+   "Berks",
+   "Bucks",
+   "Carbon",
+   "Montgomery",
+   "Northampton",
+   "Schuylkill"
+  ],
+  "Luzerne": [
+   "Carbon",
+   "Columbia",
+   "Lackawanna",
+   "Monroe",
+   "Schuylkill",
+   "Sullivan",
+   "Wyoming"
+  ],
+  "Lycoming": [
+   "Bradford",
+   "Clinton",
+   "Columbia",
+   "Montour",
+   "Northumberland",
+   "Potter",
+   "Sullivan",
+   "Tioga",
+   "Union"
+  ],
+  "Mercer": [
+   "Butler",
+   "Crawford",
+   "Lawrence",
+   "Venango"
+  ],
+  "Montgomery": [
+   "Berks",
+   "Bucks",
+   "Chester",
+   "Delaware",
+   "Lehigh",
+   "Philadelphia"
+  ],
+  "Northampton": [
+   "Bucks",
+   "Carbon",
+   "Lehigh",
+   "Monroe"
+  ],
+  "Philadelphia": [
+   "Bucks",
+   "Delaware",
+   "Montgomery"
+  ],
+  "Washington": [
+   "Allegheny",
+   "Beaver",
+   "Fayette",
+   "Greene",
+   "Westmoreland"
+  ],
+  "Westmoreland": [
+   "Allegheny",
+   "Armstrong",
+   "Butler",
+   "Cambria",
+   "Fayette",
+   "Indiana",
+   "Somerset",
+   "Washington"
+  ],
+  "York": [
+   "Adams",
+   "Cumberland",
+   "Dauphin",
+   "Lancaster"
+  ]
+ }
+}
