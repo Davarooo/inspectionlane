@@ -28,7 +28,7 @@ SHOWN = 20
 BIG = 100  # from this many stations on, a city page folds its ZIP codes
 TODAY = date.today().isoformat()
 YEAR = 2027  # the year in the titles: raise it each January, after reading the rules of each state again
-LAST_YEAR = {"CT", "MD", "NH", "OR"}  # titles stay one year behind until an official page confirms the detail TRASPASO.md lists for each
+LAST_YEAR = {"CT", "NH", "OR"}  # titles stay one year behind until an official page confirms the detail TRASPASO.md lists for each
 
 
 def year(st=""):
@@ -647,7 +647,7 @@ def code_pages():
         jump = chips([(f"#{s['code'].lower()}", s["code"]) for s in sorted(ACTIVE, key=lambda s: s["code"])])
         others = chips([(code_url(x), x) for x in CODES if x != code] + [("/check-engine-light/", "Check engine light"), ("/failed-emissions-test/", "If you fail"), ("/emissions-test-cost/", "What the test costs"), ("/do-i-need-an-emissions-test/", "Do I need a test?")])
         box = (f'<div class="answer no"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1C1B19"/><g fill="none" stroke="#FFD23F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">{ICON["no"]}</g></svg>'
-               f'<div><b class="v">Usually no, not while the check engine light is on</b><p>{code} turns that light on, and a lit light fails the computer (OBD) test in {len(sure)} states and D.C. We couldn\'t confirm it in {", ".join(unsure[:-1])} and {unsure[-1]}. Hawaii doesn\'t test emissions. '
+               f'<div><b class="v">Usually no, not while the check engine light is on</b><p>{code} turns that light on, and a lit light fails the computer (OBD) test in {len(sure)} states and D.C. We couldn\'t confirm it in {", ".join(unsure[:-1])} and {unsure[-1]}. Hawaii and West Virginia don\'t test emissions. '
                f'Many states only test some counties: {link("/do-i-need-an-emissions-test/", "check yours by ZIP code")}.</p>{fee_line(c["cost"]).replace("<b>Cost</b>", "<b>Repair</b>")}<p class="src">Checked {read}. Sources are in each row of the table</p></div></div>')
         srcs = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in c["src"]) + "</ul>"
         body = (f'<article class="guide code"><h1>{code}: will your car pass inspection?</h1>{box}<nav class="toc" aria-label="Sections"><a href="#states">Rules by state</a><a href="#meaning">What it means</a><a href="#cost">Repair cost</a></nav>{ad()}'

@@ -11,7 +11,7 @@
 
 - Mapa: Leaflet propio y teselas de OpenStreetMap, carga diferida. Coordenadas calculadas con los ficheros TIGER del Censo (`scripts/geocode_stations.py`), sin enviar direcciones a terceros. Si el tráfico crece mucho, cambiar de proveedor de teselas: OSM no garantiza servicio.
 
-**Vigilar:** Ohio y Carolina del Norte (posible fin del test si la EPA aprueba), Luisiana (la EPA debe aprobar el fin del test de Baton Rouge; hasta entonces la Act 701 no rige en las cinco parroquias), precio de VEIP en Maryland, máximos de Nevada 2027, lista de Ohio (es de 2023).
+**Vigilar:** Ohio y Carolina del Norte (posible fin del test si la EPA aprueba), Luisiana (la EPA debe aprobar el fin del test de Baton Rouge; hasta entonces la Act 701 no rige en las cinco parroquias), precio de VEIP en Maryland (la ley lo ajusta por inflación: releer COMAR 11.11.05.06), máximos de Nevada 2027, lista de Ohio (es de 2023).
 
 **Sin dato oficial verificado:** tarifas por condado en Utah, tarifa de emisiones en Virginia, precio en Indiana y Wisconsin, ZIP exactos de California fuera de los 34 condados de la DMV.
 
@@ -31,16 +31,17 @@
 
 **Estudio de estaciones (21 dic 2026):** `/inspection-station-study/`. Vanegas decidió no escribir a prensa ni a terceros. Es una foto fija en `data/study`; no se mueve con la actualización semanal. Nueva edición: `scripts/study.py`, `scripts/study_chart.py`, cambiar `DATE` en `src/study.py` y releer la página. No afirmar nada sobre tiempos de espera: no hay datos. Massachusetts incluye ahora las licencias Class A, B y D.
 
-**Códigos check engine (publicado el 22 dic 2026):** diez páginas en `/check-engine-light/<código>/` (tarea #66). `src/codes.py`: `RULES` es la tabla de estados que comparten todas y `CODES` lo propio de cada código. Aprobadas por Vanegas el 22 dic. Sin confirmar en página oficial: Ohio, Rhode Island y Virginia Occidental, y cuatro condados de Utah.
+**Códigos check engine (publicado el 22 dic 2026):** diez páginas en `/check-engine-light/<código>/` (tarea #66). `src/codes.py`: `RULES` es la tabla de estados que comparten todas y `CODES` lo propio de cada código. Aprobadas por Vanegas el 22 dic. Sin confirmar en página oficial: Ohio y Rhode Island, y tres condados de Utah (Davis, Utah y Weber).
 
 **Luisiana 2027 (publicado el 23 dic 2026, con el sí de Vanegas):** los textos dicen "desde el 1 de enero de 2027". El 1 de enero, releer la página VIP QR de la OMV y la de Nueva Orleans, quitar la frase sobre multas y actualizar `checked`. Sin resolver en fuentes oficiales: el precio (18 $ según la DEQ, 8 $ según un cargo de la OMV en The Advocate), las normas de Nueva Orleans para 2027 y si en las cinco parroquias se sigue haciendo la parte de seguridad. Cuando la EPA apruebe el fin del test, Luisiana pasa a `ended`.
 
 **Año de los títulos (publicado el 23 dic 2026, con el sí de Vanegas):** `YEAR` en `src/build.py` cambia todos los títulos y las edades de Nueva York. Cada enero: releer las reglas y subir `YEAR`. Los estados de `LAST_YEAR` siguen un año atrás hasta confirmar un dato oficial. Al confirmarlo, corregir `states.py` y quitar el estado de la lista:
 - Connecticut: el corte de coches antiguos exentos (la DMV dice "2001 y anteriores", sin indicar el de 2027).
-- Maryland: el precio de la VEIP tras el ajuste por inflación de julio de 2026.
 - Oregón: los años de modelo exentos en 2027 (la página nmy.aspx de la DEQ solo da los de 2026).
 - New Hampshire: el tribunal de apelación suspendió en abril de 2026 la orden de mantener la inspección, pero el recurso y la EPA siguen pendientes.
 
 Revisar a partir del 2 de enero: Carolina del Norte y Ohio (si la EPA aprueba el fin del test) y el mínimo de reparaciones de Illinois ($1,176 es el de 2026). Un cambio de año en el título no mueve la fecha del sitemap. El estudio conserva "2026" porque es una foto fija.
 
 **Revisión de reglas (23 dic 2026):** los 29 estados y D.C. comparados otra vez con páginas oficiales (Luisiana se había leído ese mismo día). Corregidos Utah (1995 y anteriores exentos desde el 1 oct 2026, anual desde los seis años cumplidos, diésel de Utah County de 1998 a 2021), Pensilvania (la exención por 5,000 millas exige un año con el coche), Ohio (el 30 % solo aplica a la prueba de escape), y exenciones que faltaban en Misuri e Indiana. La web del condado de Salt Lake aún muestra años anteriores a 1996; se sigue la ley estatal y la DMV.
+
+**Revisión de enlaces (23 dic 2026):** de 257 enlaces externos, 4 daban 404 y se cambiaron (manual de la Policía de Virginia Occidental, reglamento y guía de Salt Lake, informe de Ohio). Los sitios que rechazan visitas automáticas salen como "not checked". Los 25 condados de Pensilvania coinciden con la publicación 763 de PennDOT. Maryland cobra $30 en estación y $26 en quiosco (COMAR 11.11.05.06, leído el 23 dic). Vigilar: el condado de Salt Lake propone cambiar su reglamento #22 (audiencia el 28 ene 2027; excluiría 1995 y anteriores y subiría el gasto mínimo para la exención).
