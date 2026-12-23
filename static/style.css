@@ -148,3 +148,4 @@ footer{border-top:1px solid var(--line)}footer .wrap{padding-top:24px;padding-bo
 .code .answer{margin-top:20px}.code .toc{margin-top:16px}.codes{font-size:15px;line-height:1.45}.codes tbody th{width:128px}.codes td{width:27%}.codes td:last-child{width:auto;padding-right:0}.codes .src{display:block;font-size:13px;margin-top:4px}
 .codes .go{display:block;font-weight:500;font-size:14px;padding:6px 0}.codes td.yes{font-weight:600}.codes tr{scroll-margin-top:90px}.codes tr:target{background:var(--soft)}
 @media(max-width:700px){.codes tbody th{font-size:19px;display:flex!important;justify-content:space-between;align-items:baseline}.codes td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mute)}.codes td{margin-top:8px}}
+h3.gap{margin-top:26px}

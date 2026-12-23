@@ -17,6 +17,7 @@ KEEP_CITY = 5  # a city page that is already published stays while it has this m
 PARTNER = {"DEQ Too shop": "DEQ Too shop", "Partner shop": "partner shop", "Air Team kiosk": "Air Team kiosk", "OBD-only shop": "OBD-only shop", "Diesel only": "diesel station"}  # extra places next to the stations the state program runs
 NETWORK = {"CO", "MD", "AZ", "OH", "IN", "OR", "IL", "WI", "CT", "DE"}
 CITY_COUNTIES = {"Baltimore City", "St. Louis City", "District of Columbia"}
+NYMA = ("Bronx", "Kings", "New York", "Queens", "Richmond", "Nassau", "Suffolk", "Westchester", "Rockland")  # New York City metro area, where the emissions fee is higher
 BOROUGH = {"Kings": "Brooklyn (Kings County)", "New York": "Manhattan (New York County)", "Richmond": "Staten Island (Richmond County)",
            "Queens": "Queens", "Bronx": "the Bronx"}
 
@@ -124,8 +125,7 @@ def cost(st, county=""):
         most = "11.50" if county in ("El Paso", "Travis", "Williamson") else "18.50"
         return f"Up to ${most} at the station. When you register, the state adds $2.75 for emissions and $7.50 that every car pays."
     if st == "NY" and county:
-        metro = county in ("Bronx", "Kings", "New York", "Queens", "Richmond", "Nassau", "Suffolk", "Westchester", "Rockland")
-        return "$37 at most for a 1996 or newer car: $10 safety plus $27 emissions." if metro else "$21 at most for a 1996 or newer car: $10 safety plus $11 emissions."
+        return "$37 at most for a 1996 or newer car: $10 safety plus $27 emissions." if county in NYMA else "$21 at most for a 1996 or newer car: $10 safety plus $11 emissions."
     if st == "NC" and county and county not in s["counties"]:
         return "Up to $30 where the emissions test is included. Your county only needs the safety part, so ask the station for that price"
     if st == "UT" and county == "Utah":

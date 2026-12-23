@@ -12,7 +12,7 @@ from pathlib import Path
 import study
 from codes import CODES, RULES, RULES_DATE
 from guides import GUIDES
-from places import FULL_COUNTY, BOROUGH, LISTS, METROS, NETWORK, NOUN, PARTNER, TERM, cname, cost, km, load, price, slug, state_url, tidy, verdict
+from places import FULL_COUNTY, BOROUGH, LISTS, METROS, MIN_CITY, NETWORK, NOUN, NYMA, PARTNER, TERM, cname, cost, km, load, price, slug, state_url, tidy, verdict
 from states import BY, CHECKED, NONE, NONE_SRC, STATES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -353,10 +353,66 @@ def full_county_page(c):
     page(c["url"], f"{head} in {here}, {st}: {plural(total, 'Station')} (2026)", short, body, [(state_url(st), s["name"]), ("", here)])
 
 
+# New York inspects everywhere, so its county pages differ in the list, the fee limit and what's across the county line.
+NY_FEES, NY_PROGRAM, NY_OFFICES = "https://dmv.ny.gov/document/vs-77-inspection-groups-and-fee-chart", "https://dmv.ny.gov/inspection/new-york-vehicle-inspection-program-nyvip", "https://dmv.ny.gov/contact-us/office-locations"
+NY_YEAR = 2027  # the emissions check covers model years NY_YEAR - 24 to NY_YEAR - 2
+
+
+def ny_most(county):
+    return re.match(r"\$\d+", cost("NY", county))[0]
+
+
+def ny_facts(name, near):
+    most, metro = ny_most(name), name in NYMA
+    other = [x for x in near if (x in NYMA) != metro]
+    line = f" The limit goes by where the station is, not where you live: in {e(' and '.join(cname('NY', x) for x in other))} it's {ny_most(other[0])}." if other else ""
+    smoke = " Diesels over 8,500 lbs registered here get a smoke test instead, $25 at most." if metro else ""
+    return [("Which vehicles", "Every vehicle gets the safety inspection. Most gas cars and light trucks also get the plug-in emissions check in the same visit."),
+            ("Emissions check in " + str(NY_YEAR), f"Model years {NY_YEAR - 24} to {NY_YEAR - 2}. Older and newer cars, electric cars and motorcycles get the safety part only.{smoke}"),
+            ("Cost", f"{most} at most for a 1996 or newer car, and stations can charge less ({link(NY_FEES, 'DMV fee chart')}).{line}"),
+            ("When", "Every 12 months. The sticker runs out on the last day of the month punched on it."),
+            ("No free slot?", f"A station that can't inspect the car promptly has to give you a written appointment within eight working days ({link(NY_PROGRAM, 'New York DMV')})."),
+            ("If you fail", "Get the repairs done anywhere, then go back or pick another station. Within 30 days, only the part you failed is checked again. The new check is free if the car never left the station."),
+            ("Renewing your registration", f"The DMV won't renew it without a passed emissions check from the last 12 months, if your car needs one. {link(NY_OFFICES, 'Find a DMV office')}."),
+            ("Just bought the car?", "From a private seller, you have 10 days from the day you register it. A dealer has to get it inspected before you take it.")]
+
+
+def ny_county_page(c):
+    """A county of New York: every station, the towns, the rules and the fee limit on each side of the county line."""
+    name, rows = c["name"], sorted(c["rows"], key=lambda r: (r["city"], r["name"].lower()))
+    here, total = cname("NY", name), len(rows)
+    label, near, places = BOROUGH.get(name, here), NEIGHBOR_COUNTIES["NY"][name], Counter(r["city"] for r in rows)
+    order = sorted(places.items(), key=lambda x: (-x[1], x[0]))
+    big, small = [x for x in order if cities["NY", x[0]]["page"]], sorted(x for x in order if not cities["NY", x[0]]["page"])
+    lead = f"{plural(total, 'station')} in {len(places)} places across {label}."
+    if order[0][1] >= MIN_CITY:
+        lead += f" {order[0][0]} has the most, with {order[0][1]}."
+    towns = '<ul class="links">' + "".join(f"<li>{link(cities['NY', t]['url'], t)}<span>{plural(k, 'station')}</span></li>" for t, k in big) + "</ul>" if big else ""
+    if small:
+        towns += ("<h3 class=\"gap\">Smaller places</h3>" if big else "") + chips([("", f"{t} ({k})") for t, k in small])
+    around = ""
+    for x in near:
+        o = counties["NY", x]
+        town = next((y for y in cities.values() if y["st"] == "NY" and y["county"] == x and y["page"]), None)
+        url, text = o["url"] if o["page"] else town["url"] if town else "", BOROUGH.get(x, cname("NY", x))
+        text = text[0].upper() + text[1:]
+        around += f"<li>{link(url, text) if url else e(text)}<span>{plural(len(o['rows']), 'station')}, up to {ny_most(x)}</span></li>"
+    by_zip = zip_block(Counter(r["zip"] for r in rows if r["zip"]), total)
+    zipsec = f"<section><h2>Closest to a ZIP code</h2>{by_zip}</section>" if by_zip else ""
+    facts = "".join(f"<dt>{q}</dt><dd>{a}</dd>" for q, a in ny_facts(name, near))
+    body = (f'<section class="lede"><div><h1>{TERM["NY"]} in {e(label)}</h1><p>{e(lead)}</p></div>{answer("NY", name, (state_url("NY"), "All New York rules"))}</section>{alert("NY", name)}{ad()}'
+            f'<section><h2>All stations in {e(label)}</h2>{station_list(rows, "NY", True)}</section>{zipsec}<section><h2>Stations by town</h2>{towns}</section>'
+            f'<section><h2>{e(label[0].upper() + label[1:])} rules at a glance</h2><dl class="facts">{facts}</dl><p class="src">Checked {CHECKED_H}. Sources are on the {link(state_url("NY") + "#sources", "New York page")}. More help: <a href="/failed-emissions-test/">if you fail</a>, <a href="/check-engine-light/">check engine light</a>.</p></section>'
+            f'<section><h2>Counties next to {e(label)}</h2><p>Prices are the most a station can charge to inspect a 1996 or newer car.</p><ul class="links">{around}</ul></section>')
+    page(c["url"], f"{TERM['NY']} in {here}, NY: {plural(total, 'Station')} (2026)", f"{lead} Up to {ny_most(name)} for most cars. See every station on the official list, with ZIP codes, rules and what to do if you fail.", body, [(state_url("NY"), "New York"), ("", here)])
+
+
 def county_page(c):
     st, name, s = c["st"], c["name"], BY[c["st"]]
     if st in FULL_COUNTY and name in s["counties"]:
         return full_county_page(c)
+    if st == "NY" and name != "Bronx":  # the Bronx is one city page already
+        return ny_county_page(c)
     here = cname(st, name)
     label = BOROUGH.get(name, here) if st == "NY" else here
     inside = sorted((o for o in cities.values() if o["st"] == st and o["county"] == name), key=lambda o: (-len(o["rows"]), o["name"]))
