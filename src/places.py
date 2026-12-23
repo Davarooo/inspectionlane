@@ -18,6 +18,8 @@ PARTNER = {"DEQ Too shop": "DEQ Too shop", "Partner shop": "partner shop", "Air 
 NETWORK = {"CO", "MD", "AZ", "OH", "IN", "OR", "IL", "WI", "CT", "DE"}
 CITY_COUNTIES = {"Baltimore City", "St. Louis City", "District of Columbia"}
 NYMA = ("Bronx", "Kings", "New York", "Queens", "Richmond", "Nassau", "Suffolk", "Westchester", "Rockland")  # New York City metro area, where the emissions fee is higher
+# First group with the full county page, from Dec 23, 2026. The others keep the short page, to compare both in Search Console.
+NY_FULL = ("Albany", "Dutchess", "Erie", "Monroe", "Nassau", "Niagara", "Onondaga", "Orange", "Putnam", "Queens", "Rockland", "Suffolk")
 BOROUGH = {"Kings": "Brooklyn (Kings County)", "New York": "Manhattan (New York County)", "Richmond": "Staten Island (Richmond County)",
            "Queens": "Queens", "Bronx": "the Bronx"}
 

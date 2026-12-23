@@ -11,7 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import build  # noqa: E402
-from places import FULL_COUNTY, METROS, NYMA, verdict  # noqa: E402
+from places import FULL_COUNTY, METROS, NYMA, NY_FULL, verdict  # noqa: E402
 from states import BY, NONE, STATES  # noqa: E402
 
 DIST = build.DIST
@@ -271,9 +271,10 @@ def test_emissions_counties_have_every_station_and_their_rules(site):
 
 
 def test_new_york_counties_have_every_station_and_the_right_fee(site):
-    """57 of the 62: Hamilton has two stations, and four boroughs are one city page each."""
-    pages = [c for (st, name), c in build.counties.items() if st == "NY" and c["page"] and name != "Bronx"]
-    assert len(pages) == 57
+    """The counties in NY_FULL. The others keep the short page."""
+    pages = [c for (st, name), c in build.counties.items() if st == "NY" and name in NY_FULL]
+    assert len(pages) == len(NY_FULL) and all(c["page"] for c in pages)
+    assert "rules at a glance" not in site["/new-york/oneida-county/"]
     for c in pages:
         h, name = site[c["url"]], c["name"]
         main = h[h.index("<main"):]

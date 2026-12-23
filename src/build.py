@@ -12,7 +12,7 @@ from pathlib import Path
 import study
 from codes import CODES, RULES, RULES_DATE
 from guides import GUIDES
-from places import FULL_COUNTY, BOROUGH, LISTS, METROS, MIN_CITY, NETWORK, NOUN, NYMA, PARTNER, TERM, cname, cost, km, load, price, slug, state_url, tidy, verdict
+from places import FULL_COUNTY, BOROUGH, LISTS, METROS, MIN_CITY, NETWORK, NOUN, NYMA, NY_FULL, PARTNER, TERM, cname, cost, km, load, price, slug, state_url, tidy, verdict
 from states import BY, CHECKED, NONE, NONE_SRC, STATES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -411,7 +411,7 @@ def county_page(c):
     st, name, s = c["st"], c["name"], BY[c["st"]]
     if st in FULL_COUNTY and name in s["counties"]:
         return full_county_page(c)
-    if st == "NY" and name != "Bronx":  # the Bronx is one city page already
+    if st == "NY" and name in NY_FULL:
         return ny_county_page(c)
     here = cname(st, name)
     label = BOROUGH.get(name, here) if st == "NY" else here
