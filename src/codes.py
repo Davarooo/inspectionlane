@@ -2,7 +2,7 @@
 
 RULES is shared by every code page: what each program does with a lit check engine light and how the retest works.
 Read on RULES_DATE from the page linked in each row. `fails` is "yes", "unsure" (no official page we read says it) or
-"no" (no such check). Don't turn an "unsure" into a "yes" from memory or from another website.
+"no" (no such check, or the light alone doesn't fail the car). Don't turn an "unsure" into a "yes" from memory or from another website.
 CODES holds what belongs to one code only. A page is built for each entry, so add a code only when its text is ready.
 """
 RULES_DATE = "2026-12-22"
@@ -73,7 +73,7 @@ RULES = {
            [("North Carolina DEQ", "https://www.deq.nc.gov/about/divisions/air-quality/motor-vehicles-and-air-quality/inspection-maintenance-im-program/emissions-inspection-results-information")]),
     "OH": ("Yes, 1996 and newer, in seven northeast counties", "unsure", "Not confirmed. Ohio EPA says a light that stays on may mean more repairs, but no official page we read says it fails you",
            "Drive two or three days after the repair, then test again",
-           [("Ohio EPA fact sheet", "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/Readiness-fact-sheet.pdf"), ("Ohio EPA report", "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/2023-Annual-Report.pdf")]),
+           [("Ohio EPA fact sheet", "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/Readiness-fact-sheet.pdf"), ("Ohio EPA report, archived copy", "https://web.archive.org/web/2025/https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/2023-Annual-Report.pdf")]),
     "OR": ("Yes, 1996 and newer, around Portland and Medford", "yes", "Yes, if the computer has turned the light on",
            "Free",
            [("Oregon rule 340-256-0355", "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-340-256-0355"), ("Oregon DEQ", "https://www.oregon.gov/deq/Vehicle-Inspection/Pages/Failed-vehicle.aspx")]),
@@ -86,18 +86,18 @@ RULES = {
     "TX": ("Yes, gas cars 2 to 24 years old, in 18 counties", "yes", "Yes, if there's a code and the light is on",
            "One free within 15 days, at the same station",
            [("Texas DPS: emissions testing", "https://www.dps.texas.gov/node/379"), ("30 Tex. Admin. Code 114.53", "https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-114-53")]),
-    "UT": ("Yes, in five counties", "yes", "Yes in Salt Lake County, if the light is on with a code. We couldn't confirm the wording for Cache, Davis, Utah and Weber",
-           "Salt Lake County: up to two free within 30 days, at the same station",
-           [("Salt Lake County study guide", "https://www.saltlakecounty.gov/globalassets/1-site-files/health/programs/air/tech_studyguide.pdf"), ("Salt Lake County rules", "https://saltlakecounty.gov/globalassets/1-site-files/health/regs/vehicleemissions.pdf")]),
+    "UT": ("Yes, in five counties", "yes", "Yes in Salt Lake County, if the light is on with a code, and in Cache County, if it's on with the engine running. We couldn't confirm the wording for Davis, Utah and Weber",
+           "Salt Lake County: up to two free within 30 days. Cache County: one free within 15 days. Both at the same station",
+           [("Salt Lake County study guide, archived copy", "https://web.archive.org/web/20250413115203/https://www.saltlakecounty.gov/globalassets/1-site-files/health/programs/air/tech_studyguide.pdf"), ("Salt Lake County rules", "https://www.saltlakecounty.gov/globalassets/1-site-files/health/regulations/regulation-pdfs/vehicleemissions.pdf"), ("Cache County rules", "https://www.utah.gov/pmn/files/1128313.pdf")]),
     "VT": ("Yes, cars 16 model years old or newer", "yes", "Yes, if the light is on with the engine running. The July 2026 changes didn't remove this",
            "Repair and go back for the retest. The state pages give no number of days",
            [("Vermont DMV", "https://dmv.vermont.gov/node/1413"), ("Vermont Public, August 2026", "https://www.vermontpublic.org/local-news/2026-08-21/vermonts-new-car-inspection-rules-ease-up-on-brake-rust-tire-cracks-and-dashboard-lights")]),
     "VA": ("Yes, 1996 and newer, in Northern Virginia", "yes", "Yes, if an emissions code has turned the light on",
            "One free within 14 days, at the original station",
            [("Virginia rule 9VAC5-91-420", "https://law.lis.virginia.gov/admincode/title9/agency5/chapter91/section420"), ("Virginia DEQ", "https://www.deq.virginia.gov/air-energy/vehicle-emissions-air-check/why-did-my-vehicle-fail")]),
-    "WV": ("No emissions test. West Virginia does a safety inspection", "unsure", "Not confirmed. The State Police pages we read don't mention the engine light",
+    "WV": ("No emissions test. West Virginia does a safety inspection", "no", "No, not for the light alone. If it stays on and the inspector finds no defect, the State Police manual says not to reject the car",
            "Within five days at the same station, only the items that failed are checked again",
-           [("West Virginia State Police", "https://www.wvsp.gov/departments/trafficsafety/Pages/generalinspectionrequirements.aspx")]),
+           [("West Virginia State Police manual", "https://www.wvsp.gov/media/65/download?inline"), ("Rejection procedure", "https://www.wvsp.gov/media/67/download?inline")]),
     "WI": ("Yes, 1996 and newer, in seven southeastern counties", "yes", "Yes, if there's a code and the light is on",
            "Up to two within 30 days, at no extra charge",
            [("Wisconsin rule Trans 131", "https://www.epa.gov/system/files/documents/2025-04/wi-trans131.pdf"), ("Wisconsin Legislative Council", "https://docs.legis.wisconsin.gov/misc/lc/issue_briefs/2026/transportation/ib_vehicle_emissions_testing_el_2026_07_09")]),
