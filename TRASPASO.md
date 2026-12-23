@@ -35,12 +35,12 @@
 
 **Luisiana 2027 (publicado el 23 dic 2026, con el sí de Vanegas):** los textos dicen "desde el 1 de enero de 2027". El 1 de enero, releer la página VIP QR de la OMV y la de Nueva Orleans, quitar la frase sobre multas y actualizar `checked`. Sin resolver en fuentes oficiales: el precio (18 $ según la DEQ, 8 $ según un cargo de la OMV en The Advocate), las normas de Nueva Orleans para 2027 y si en las cinco parroquias se sigue haciendo la parte de seguridad. Cuando la EPA apruebe el fin del test, Luisiana pasa a `ended`.
 
-**Año de los títulos (preparado el 23 dic 2026, publicar en enero de 2027 con el sí de Vanegas):** `YEAR` en `src/build.py` cambia todos los títulos y las edades de Nueva York. Cada enero: releer las reglas y subir `YEAR`. Los estados de `LAST_YEAR` siguen un año atrás hasta confirmar un dato oficial. Al confirmarlo, corregir `states.py` y quitar el estado de la lista:
+**Año de los títulos (publicado el 23 dic 2026, con el sí de Vanegas):** `YEAR` en `src/build.py` cambia todos los títulos y las edades de Nueva York. Cada enero: releer las reglas y subir `YEAR`. Los estados de `LAST_YEAR` siguen un año atrás hasta confirmar un dato oficial. Al confirmarlo, corregir `states.py` y quitar el estado de la lista:
 - Connecticut: el corte de coches antiguos exentos (la DMV dice "2001 y anteriores", sin indicar el de 2027).
 - Maryland: el precio de la VEIP tras el ajuste por inflación de julio de 2026.
 - Oregón: los años de modelo exentos en 2027 (la página nmy.aspx de la DEQ solo da los de 2026).
 - New Hampshire: el tribunal de apelación suspendió en abril de 2026 la orden de mantener la inspección, pero el recurso y la EPA siguen pendientes.
 
-Revisar el mismo día de publicar: Carolina del Norte y Ohio (si la EPA aprueba el fin del test) y el mínimo de reparaciones de Illinois ($1,176 es el de 2026). Un cambio de año en el título no mueve la fecha del sitemap. El estudio conserva "2026" porque es una foto fija.
+Revisar a partir del 2 de enero: Carolina del Norte y Ohio (si la EPA aprueba el fin del test) y el mínimo de reparaciones de Illinois ($1,176 es el de 2026). Un cambio de año en el título no mueve la fecha del sitemap. El estudio conserva "2026" porque es una foto fija.
 
 **Revisión de reglas (23 dic 2026):** los 29 estados y D.C. comparados otra vez con páginas oficiales (Luisiana se había leído ese mismo día). Corregidos Utah (1995 y anteriores exentos desde el 1 oct 2026, anual desde los seis años cumplidos, diésel de Utah County de 1998 a 2021), Pensilvania (la exención por 5,000 millas exige un año con el coche), Ohio (el 30 % solo aplica a la prueba de escape), y exenciones que faltaban en Misuri e Indiana. La web del condado de Salt Lake aún muestra años anteriores a 1996; se sigue la ley estatal y la DMV.
