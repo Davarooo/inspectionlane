@@ -370,3 +370,60 @@ def test_titles_carry_the_right_year(site):
         assert years == {str(build.YEAR - (state in late))}, (u, title)
         seen.add(state)
     assert late <= seen
+
+
+def ld(h):
+    out = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)]
+    return {x["@type"]: x for d in out for x in d.get("@graph", [d])}
+
+
+def test_llms_txt_links_and_names_every_program(site):
+    t = (DIST / "llms.txt").read_text(encoding="utf-8")
+    assert t.startswith("# Inspection Lane\n\n> ") and "{" not in t
+    links = re.findall(r"\]\(https://inspectionlane\.com([^)]*)\)", t)
+    assert len(links) > 50 and all(u in site for u in links)
+    assert all(f"[{s['name']}](" in t for s in STATES)
+
+
+def test_robots_allows_search_and_ai_bots():
+    from urllib.robotparser import RobotFileParser
+    t = (DIST / "robots.txt").read_text()
+    rp = RobotFileParser()
+    rp.parse(t.splitlines())
+    for bot in ("OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Googlebot", "Google-Extended", "ClaudeBot", "Claude-SearchBot", "SomeOtherBot"):
+        assert rp.can_fetch(bot, "https://inspectionlane.com/texas/"), bot
+    assert "Disallow" not in t and "Sitemap: https://inspectionlane.com/sitemap.xml" in t
+
+
+def test_structured_data(site):
+    assert {"Organization", "WebSite", "WebApplication"} == set(ld(site["/"]))
+    assert "WebApplication" in ld(site["/do-i-need-an-emissions-test/"])
+    assert len(ld(site["/methodology/"])["Dataset"]["isBasedOn"]) == len(build.LISTS)
+    for d in ld(site[build.study.URL])["Dataset"]["distribution"]:
+        assert (DIST / d["contentUrl"].removeprefix(build.SITE + "/")).is_file()
+    for g in build.GUIDES:
+        q = ld(site[f"/{g[0]}/"])["FAQPage"]["mainEntity"][0]
+        seen = html.unescape(re.sub(r"<[^>]+>", " ", site[f"/{g[0]}/"].split("<main")[1]))
+        assert q["name"] in seen and q["acceptedAnswer"]["text"].removeprefix(g[5] + " ") in seen, g[0]
+
+
+def test_answer_boxes_are_short_sourced_and_dated(site):
+    for u in ["/", "/states/"] + [f"/{g[0]}/" for g in build.GUIDES]:
+        boxes = re.findall(r'<div class="answer"><div><b class="v">.*?</b><p>(.*?)</p><p class="src">(.*?)</p>', site[u])
+        assert len(boxes) == 1, u
+        text, src = html.unescape(boxes[0][0]), boxes[0][1]
+        assert 40 <= len(text.split()) <= 60, (u, len(text.split()))
+        assert "href=" in src and re.search(r"last verified [A-Z][a-z]{2} \d{1,2}, \d{4}$", src), u
+
+
+def test_answer_boxes_match_the_state_rules():
+    """If this fails, a rule changed in states.py: read the sentence in geo.FACTS again."""
+    assert set(build.geo.FACTS) | {"check-engine-light"} == {g[0] for g in build.GUIDES}
+    for sl, (_, uses) in build.geo.FACTS.items():
+        for st, i, words in uses:
+            s = BY[st]
+            said = " | ".join(x for v in s.values() for x in (v if isinstance(v, list) else [v]) if isinstance(x, str))
+            assert words in said and s["src"][i], (sl, st, words)
+    assert BY["ID"]["kind"] == "ended" and "effective July 1, 2023" in BY["ID"]["lead"]
+    assert {s["code"] for s in STATES if s["kind"] == "safety"} == {"HI", "WV"}
+    assert {k for k, r in build.RULES.items() if r[1] == "unsure"} == {"OH", "RI"} and {k for k, r in build.RULES.items() if r[1] == "no"} == {"HI", "WV"}
