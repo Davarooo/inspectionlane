@@ -27,6 +27,12 @@ INDEXNOW = "3e31deaf075244f19618105730337152"
 SHOWN = 20
 BIG = 100  # from this many stations on, a city page folds its ZIP codes
 TODAY = date.today().isoformat()
+YEAR = 2027  # the year in the titles: raise it each January, after reading the rules of each state again
+LAST_YEAR = {"CT", "MD", "NH", "OR"}  # titles stay one year behind until an official page confirms the detail TRASPASO.md lists for each
+
+
+def year(st=""):
+    return YEAR - 1 if st in LAST_YEAR else YEAR
 
 
 def day(iso):
@@ -275,7 +281,7 @@ def city_page(c):
             intro += f" {n(both)} of them also {'tests' if both == 1 else 'test'} emissions, and you need both here."
         lst = station_list(rows, st)
     h1 = f"{term} in {name}"
-    title = f"{term} in {name}, {st}: {plural(total, 'Station')} (2026)"
+    title = f"{term} in {name}, {st}: {plural(total, 'Station')} ({year(st)})"
     if st in NETWORK:
         what = "Car Inspection" if st == "DE" else "VEIP Emissions Testing" if st == "MD" else "Emissions Testing"
         title = f"{what} in {name}, {st}: {'Hours and Address' if rows[0]['hours'] else 'Stations and Rules'}"
@@ -315,7 +321,7 @@ def county_facts(st, name, here):
                 ("Where to renew", f"At the {e(here)} tag office. {link('https://dor.georgia.gov/county-tag-offices', 'Official list of tag offices')}.")]
     test = "A visual check of the emissions parts and a gas cap test. No plug-in test here." if name in PA_VISUAL else "Most cars from 1996 on get the plug-in (OBD) test."
     return [("Which vehicles", "Safety: yearly. Emissions: gas vehicles from model year 1975 on, up to 9,000 lbs, registered in the county."), ("Which emissions test", test),
-            ("No emissions test for", "Current model year vehicles, vehicles driven less than 5,000 miles a year, diesel and electric."), ("Cost", "Each shop sets its own price, so compare a few before you book."), ("When", "Every year, safety and emissions together."),
+            ("No emissions test for", "Current model year vehicles, vehicles driven less than 5,000 miles in the last 12 months (if you've owned the car for at least a year), classic and antique vehicles, diesel and electric."), ("Cost", "Each shop sets its own price, so compare a few before you book."), ("When", "Every year, safety and emissions together."),
             ("Where", f"Stations in other counties can also test a car registered in {e(here)} ({link(PA_OTHERS, 'Drive Clean Pennsylvania')})."),
             ("What to bring", "The registration card or the title, and proof of insurance."), ("If you fail", "One free retest at the same station within 30 days, once the repairs are done.")]
 
@@ -350,12 +356,12 @@ def full_county_page(c):
             f'<section><h2>All stations in {e(here)}</h2>{station_list(rows, st, True)}</section>{zipsec}'
             f'<section><h2>{e(here)} rules at a glance</h2><dl class="facts">{facts}</dl><p class="src">Checked {CHECKED_H}. Sources are on the {link(state_url(st) + "#sources", s["name"] + " page")}. More help: <a href="/failed-emissions-test/">if you fail</a>, <a href="/check-engine-light/">check engine light</a>.</p></section>{towns}'
             f'<section><h2>Counties next to {e(here)}</h2><p>What counts is the county where the car is registered.</p><div class="two">{zone}</div></section>')
-    page(c["url"], f"{head} in {here}, {st}: {plural(total, 'Station')} (2026)", short, body, [(state_url(st), s["name"]), ("", here)])
+    page(c["url"], f"{head} in {here}, {st}: {plural(total, 'Station')} ({year(st)})", short, body, [(state_url(st), s["name"]), ("", here)])
 
 
 # New York inspects everywhere, so its county pages differ in the list, the fee limit and what's across the county line.
 NY_FEES, NY_PROGRAM, NY_OFFICES = "https://dmv.ny.gov/document/vs-77-inspection-groups-and-fee-chart", "https://dmv.ny.gov/inspection/new-york-vehicle-inspection-program-nyvip", "https://dmv.ny.gov/contact-us/office-locations"
-NY_YEAR = 2027  # the emissions check covers model years NY_YEAR - 24 to NY_YEAR - 2
+NY_YEAR = YEAR  # the emissions check covers model years NY_YEAR - 24 to NY_YEAR - 2
 
 
 def ny_most(county):
@@ -404,7 +410,7 @@ def ny_county_page(c):
             f'<section><h2>All stations in {e(label)}</h2>{station_list(rows, "NY", True)}</section>{zipsec}<section><h2>Stations by town</h2>{towns}</section>'
             f'<section><h2>{e(label[0].upper() + label[1:])} rules at a glance</h2><dl class="facts">{facts}</dl><p class="src">Checked {CHECKED_H}. Sources are on the {link(state_url("NY") + "#sources", "New York page")}. More help: <a href="/failed-emissions-test/">if you fail</a>, <a href="/check-engine-light/">check engine light</a>.</p></section>'
             f'<section><h2>Counties next to {e(label)}</h2><p>Prices are the most a station can charge to inspect a 1996 or newer car.</p><ul class="links">{around}</ul></section>')
-    page(c["url"], f"{TERM['NY']} in {here}, NY: {plural(total, 'Station')} (2026)", f"{lead} Up to {ny_most(name)} for most cars. See every station on the official list, with ZIP codes, rules and what to do if you fail.", body, [(state_url("NY"), "New York"), ("", here)])
+    page(c["url"], f"{TERM['NY']} in {here}, NY: {plural(total, 'Station')} ({year('NY')})", f"{lead} Up to {ny_most(name)} for most cars. See every station on the official list, with ZIP codes, rules and what to do if you fail.", body, [(state_url("NY"), "New York"), ("", here)])
 
 
 def county_page(c):
@@ -426,7 +432,7 @@ def county_page(c):
         table = f'<section><h2>Cities in {e(label)}</h2><ul class="links">' + "".join(f"<li>{link(o['url'], o['name'])}<span>{plural(len(o['rows']), 'station')}</span></li>" for o in big) + "</ul></section>"
     rest = f"<section><h2>{'Stations in smaller places' if big else 'All stations'}</h2>{station_list(small, st, True)}</section>" if small else ""
     body = (f'<section class="lede"><div><h1>{e(term)} in {e(label)}</h1><p>{e(lead)}</p></div>{answer(st, name, (state_url(st), f"All {s["name"]} rules"))}</section>{alert(st, name)}{ad()}{table}{rest}{know(st, label, name)}')
-    title = f"{term} in {here}, {st}: {plural(total, 'Station')} (2026)"
+    title = f"{term} in {here}, {st}: {plural(total, 'Station')} ({year(st)})"
     page(c["url"], title, f"{lead} {verdict(st, name)[1]} Fees, exemptions and every station on the official list.", body, [(state_url(st), s["name"]), ("", here)])
 
 
@@ -466,7 +472,7 @@ def metro_page(st, name, yes, part, no):
     body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>Which {areas} need the test, what it costs and where to book it.</p></div>{ans}</section>{alert(st)}{ad()}'
             f'{table}'
             f'{band}{know(st, name, yes[0] if len(yes) == 1 else "")}')
-    page(f"{state_url(st)}{slug(name)}/", f"Emissions Testing in {name}: {areas.capitalize()}, Cost, Rules ({2027 if st == 'LA' else 2026})", f"Which {areas} around {name} need an emissions test, what it costs, who is exempt and the official {s['name']} station finder.", body,
+    page(f"{state_url(st)}{slug(name)}/", f"Emissions Testing in {name}: {areas.capitalize()}, Cost, Rules ({year(st)})", f"Which {areas} around {name} need an emissions test, what it costs, who is exempt and the official {s['name']} station finder.", body,
          [(state_url(st), s["name"]), ("", name)])
 
 
@@ -479,17 +485,17 @@ def state_page(s):
     metros = [m for m in AREAS if m[0] == st]
     total = len(stations.get(st, []))
     if s["kind"] == "ended":
-        h1, title = f"Does {name} require car inspections?", f"{name} Car Inspection: No Longer Required (2026)"
+        h1, title = f"Does {name} require car inspections?", f"{name} Car Inspection: No Longer Required ({year(st)})"
     elif s["kind"] == "safety":
-        h1, title = f"{name} car inspection", f"{name} Car Inspection 2026: Rules, Cost and Deadlines"
+        h1, title = f"{name} car inspection", f"{name} Car Inspection {year(st)}: Rules, Cost and Deadlines"
     elif s["kind"] == "both":
-        h1, title = f"{name} car inspection and emissions test", f"{name} Inspection and Emissions 2026: Rules, Cost"
+        h1, title = f"{name} car inspection and emissions test", f"{name} Inspection and Emissions {year(st)}: Rules, Cost"
     elif st == "CA":
-        h1, title = "California smog check", "California Smog Check 2026: Who Needs It, Cost, Stations"
+        h1, title = "California smog check", f"California Smog Check {year(st)}: Who Needs It, Cost, Stations"
     elif st == "LA":
-        h1, title = "Louisiana inspection sticker and emissions test", "Louisiana Inspection Sticker 2027: Emissions Parishes, Cost"
+        h1, title = "Louisiana inspection sticker and emissions test", f"Louisiana Inspection Sticker {year(st)}: Emissions Parishes, Cost"
     else:
-        h1, title = f"Emissions testing in {where}", f"{where} Emissions Testing 2026: Counties, Cost, Exemptions" if s["counties"] else f"{where} Emissions Testing 2026: Rules, Cost, Exemptions"
+        h1, title = f"Emissions testing in {where}", f"{where} Emissions Testing {year(st)}: Counties, Cost, Exemptions" if s["counties"] else f"{where} Emissions Testing {year(st)}: Rules, Cost, Exemptions"
     secs = []
     if s["counties"]:
         have = {c["name"]: c["url"] for c in cty}
@@ -541,7 +547,7 @@ def none_page(st, name):
     body = (f'<section class="lede"><div><h1>Does {e(name)} require a car inspection?</h1><p>You can register and renew a regular passenger car in {e(name)} without an emissions test or a yearly safety inspection.</p></div>{answer(st)}</section>'
             f'{nb}<section><h2>Still worth knowing</h2><ul><li>Commercial trucks and buses follow separate federal inspection rules.</li><li>A one-time VIN or title check for an out-of-state or rebuilt car is a different thing. Ask your motor vehicle office.</li>'
             f'<li>Moving to a state that tests? <a href="/moving-to-a-new-state/">See how soon you\'d need one</a>.</li></ul></section>')
-    page(state_url(st), f"Does {name} Require Car Inspections? (2026)", f"No. {name} has no emissions test or yearly safety inspection for regular passenger cars. See which neighboring states do.", body, [("/states/", "States"), ("", name)])
+    page(state_url(st), f"Does {name} Require Car Inspections? ({year(st)})", f"No. {name} has no emissions test or yearly safety inspection for regular passenger cars. See which neighboring states do.", body, [("/states/", "States"), ("", name)])
 
 
 NEIGHBORS = {"AL": "GA MS TN FL", "AK": "", "AR": "LA MO TX", "FL": "GA", "IA": "IL MO WI", "KS": "CO MO", "KY": "IL IN MO OH VA WV", "MI": "IN OH WI", "MN": "WI", "MS": "LA", "MT": "", "NE": "CO MO", "ND": "",
@@ -604,7 +610,7 @@ def guide_pages():
         s2 = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in src) + "</ul>" if src else ""
         others = chips([(f"/{g[0]}/", g[1]) for g in GUIDES if g[0] != sl] + [("/do-i-need-an-emissions-test/", "Do I need a test?")])
         body = (f'<article class="guide"><h1>{e(h1)}</h1><p class="short">{e(short)}</p>{ad()}{before}{table}{gap}{after}{look if sl == "check-engine-light" else ""}<h2>Sources</h2><p>{"Each state page lists the official pages behind its row. " if col else ""}Checked {CHECKED_H}.</p>{s2}<h2>More help</h2>{others}</article>')
-        page(f"/{sl}/", title, desc, body, [("/guides/", "Help"), ("", menu)])
+        page(f"/{sl}/", title.replace("{YEAR}", str(YEAR)), desc, body, [("/guides/", "Help"), ("", menu)])
     cards = "".join(f'<a href="/{g[0]}/"><b>{e(g[1])}</b><span>{e(g[5])}</span></a>' for g in GUIDES)
     page("/guides/", "Emissions Test and Car Inspection Help", "Short, sourced answers about emissions tests: cost, failing, exemptions, moving, check engine lights, electric, diesel and classic cars.",
          f'<h1>Help</h1><p class="short">Short answers, with the official rule for each state.</p><div class="cards"><a href="/do-i-need-an-emissions-test/"><b>Do I need a test?</b><span>Type your ZIP code and see.</span></a>{cards}<a href="{study.URL}"><b>Station study</b><span>Which states have the most inspection stations for their cars.</span></a></div>', [("", "Help")])
@@ -657,7 +663,7 @@ def states_index():
             + block("Emissions test", [s for s in ACTIVE if s["kind"] == "emissions"]) + block("Safety and emissions", [s for s in ACTIVE if s["kind"] == "both"]) + block("Safety only", [s for s in ACTIVE if s["kind"] == "safety"])
             + block("Recently ended", [s for s in STATES if s["kind"] == "ended"])
             + f"<section><h2>No program</h2>{chips([(state_url(k), v) for k, v in sorted(NONE.items(), key=lambda x: x[1])])}<p class=\"src\">Source: {link(NONE_SRC[1], NONE_SRC[0])}</p></section>")
-    page("/states/", "Car Inspection and Emissions Rules by State (2026)", f"Which states require emissions tests or safety inspections in 2026: {NSTATES} states and D.C. do, {len(NONE) + 2} don't. Rules, fees and stations for each.", body, [("", "States")])
+    page("/states/", f"Car Inspection and Emissions Rules by State ({YEAR})", f"Which states require emissions tests or safety inspections in {YEAR}: {NSTATES} states and D.C. do, {len(NONE) + 2} don't. Rules, fees and stations for each.", body, [("", "States")])
 
 
 COUNTING = ("<h2>Counting visits</h2><p>We count visits with Cloudflare Web Analytics. It uses no cookies and doesn't follow you to other sites. It tells us which pages are read, from which country and from which link "

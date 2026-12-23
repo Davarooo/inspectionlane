@@ -355,3 +355,18 @@ def test_code_pages(site):
         h = site[build.code_url(code)]
         assert h.count('<tr id="') == len(active) and set(c["extra"]) <= active
         assert f'href="{build.code_url(code)}"' in site["/check-engine-light/"]
+
+
+def test_titles_carry_the_right_year(site):
+    late = {build.state_url(c) for c in build.LAST_YEAR}
+    seen = set()
+    for u, h in site.items():
+        title = html.unescape(re.search(r"<title>(.*?)</title>", h)[1])
+        assert "{" not in title, u
+        years = set(re.findall(r"\b20[2-9]\d\b", title))
+        if u == build.study.URL or not years:
+            continue
+        state = "/" + u.split("/")[1] + "/"
+        assert years == {str(build.YEAR - (state in late))}, (u, title)
+        seen.add(state)
+    assert late <= seen
