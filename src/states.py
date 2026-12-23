@@ -3,13 +3,14 @@
 If an official page did not state something (a fee, a deadline), the field is left empty and the site says nothing
 about it. `bring` is what the official page tells people to take to the station. Do not fill gaps from memory or from other directories.
 kind: both | emissions | safety | ended
+`checked` is only for a state read again after CHECKED.
 """
 CHECKED = "2026-12-21"
 
 
 def S(code, name, kind, ans, lead, **k):
     d = dict(code=code, name=name, kind=kind, ans=ans, lead=lead, counties=[], partial=[], where="", needs=[], exempt=[], freq="",
-             cost=[], cost_short="", bring=[], fail=[], new=[], ev="", diesel="", classic="", alert="", src=[], find=None)
+             cost=[], cost_short="", bring=[], fail=[], new=[], ev="", diesel="", classic="", alert="", src=[], find=None, checked=CHECKED)
     assert not set(k) - set(d), set(k) - set(d)
     d.update(k)
     return d
@@ -170,15 +171,27 @@ STATES = [
       src=[("Clean Air Car Check: program brochure", "https://cleanaircarcheck.com/wp-content/uploads/2024/10/CACCProgram_Brochure_v4.pdf"),
            ("Indiana BMV: Clean Air Car Check stations", "https://www.in.gov/bmv/branch-locations-and-hours/bmv-branch-map/clean-air-car-check-stations/")]),
     S("LA", "Louisiana", "emissions", "Emissions yes in five Baton Rouge parishes",
-      "Louisiana is dropping its yearly inspection sticker. Emissions tests continue in five parishes around Baton Rouge.",
+      "From January 1, 2027, Louisiana drops the yearly inspection sticker for regular cars, except in five parishes around Baton Rouge, where gas cars still need a yearly emissions test.",
       counties=["Ascension", "East Baton Rouge", "Iberville", "Livingston", "West Baton Rouge"],
       where="Five parishes around Baton Rouge for emissions.",
-      needs=["Vehicles registered in the five parishes: a yearly emissions test and the emissions sticker"],
-      freq="Every year in the five parishes.",
-      cost=["The new windshield QR sticker is $6 a year, added to your renewal"], cost_short="",
-      alert="From January 1, 2027, a $6 QR code sticker replaces the yearly inspection sticker statewide. You get it at your next renewal, not before. The state also plans to end the Baton Rouge emissions test, but that needs EPA approval first. New Orleans stopped enforcing brake tags on July 31, 2026.",
-      src=[("WAFB, December 14, 2026: QR stickers and emissions", "https://www.wafb.com/2026/12/14/louisiana-drivers-will-need-new-qr-code-windshield-sticker-emissions-test-stays-now/"),
-           ("City of New Orleans: brake tag enforcement", "https://nola.gov/next/mayors-office/news/articles/july-2026/2026-07-31-city-of-new-orleans-pauses-all-brake-tag-enforcement/")]),
+      needs=["1980 and newer gasoline cars and trucks up to 10,000 lbs registered in the five parishes", "The two newest model years skip the computer test, but still get the gas cap and tampering checks",
+             "In every parish: commercial vehicles, farm vehicles over 26,000 lbs and school buses still need a safety inspection", "New Orleans has its own brake tag. The city paused it for the rest of 2026 and hadn't published its 2027 rules when we checked"],
+      freq="Every year in the five parishes. The car has to show the emissions sticker.",
+      cost=["$18, says the state DEQ. A state motor vehicle official told The Advocate $8, so ask the station first", "Plus $6 a year for the QR sticker from January 1, 2027, in every parish, paid with your registration"],
+      bring=["Your driver license", "The registration certificate", "Proof of liability insurance", "For a retest: the completed Repair Form"],
+      fail=["You get a temporary sticker and 30 days to repair the car and pass", "One free retest at the same station within those 30 days"],
+      new=["From January 1, 2027, you get the $6 QR sticker when you register the car or get a new plate"],
+      ev="The state DEQ lists only gasoline vehicles for the emissions test. Electric cars do get the $6 QR sticker, from January 1, 2027.", diesel="The state DEQ lists only gasoline vehicles for the emissions test. Diesels do get the $6 QR sticker, from January 1, 2027.",
+      alert="From January 1, 2027, a $6 a year QR code sticker replaces the inspection sticker. Outside the five Baton Rouge parishes, police can't ticket you for a missing inspection sticker in the meantime. You get the QR sticker when you renew, buy a car or get a new plate, so there's no need to ask for it early. It goes outside, at the bottom of the windshield on the passenger side. Permanent, antique and disabled veteran plates issued before 2027 don't need it until the plate is replaced or transferred. In the five Baton Rouge parishes the new law waits until the EPA approves ending the emissions test, so keep testing every year.",
+      checked="2026-12-23",
+      src=[("Louisiana OMV: VIP QR code stickers", "https://expresslane.la.gov/omv/vehicles/vip-qr-code-stickers/"),
+           ("Louisiana OMV: alert of December 7, 2026", "https://expresslane.la.gov/omv/alerts/"),
+           ("Louisiana Legislature: Act 701 of 2026", "https://legis.la.gov/legis/ViewDocument.aspx?d=1480656"),
+           ("Louisiana DEQ: inspection questions and fee", "https://www.deq.louisiana.gov/faq/category/vehicle"),
+           ("Louisiana DEQ: inspection and maintenance program", "https://www.deq.louisiana.gov/page/motor-vehicle-inspection-and-maintenance"),
+           ("Louisiana DEQ: which vehicles are tested (2014)", "https://www.deq.louisiana.gov/assets/docs/Air/FAQ052914.pdf"),
+           ("City of New Orleans: Motor Vehicle Inspection Bureau", "https://nola.gov/next/motor-vehicle-inspection-bureau/home/"),
+           ("The Advocate: plan to end the Baton Rouge test, and the $8 price", "https://www.theadvocate.com/baton_rouge/news/business/louisiana-baton-rouge-emissions-smog-cars-environment/article_21667f17-15ca-48ff-aea8-a723fbfc0183.html")]),
     S("ME", "Maine", "both", "Yes, a yearly inspection statewide",
       "Maine inspects vehicles every year. In Cumberland County the inspection adds emissions checks.",
       counties=["Cumberland"], where="Safety: statewide. Emissions checks: vehicles registered in Cumberland County.",

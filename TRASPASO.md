@@ -11,7 +11,7 @@
 
 - Mapa: Leaflet propio y teselas de OpenStreetMap, carga diferida. Coordenadas calculadas con los ficheros TIGER del Censo (`scripts/geocode_stations.py`), sin enviar direcciones a terceros. Si el tráfico crece mucho, cambiar de proveedor de teselas: OSM no garantiza servicio.
 
-**Vigilar:** Ohio y Carolina del Norte (posible fin del test si la EPA aprueba), Luisiana (cambio el 1 ene 2027), precio de VEIP en Maryland, máximos de Nevada 2027, lista de Ohio (es de 2023).
+**Vigilar:** Ohio y Carolina del Norte (posible fin del test si la EPA aprueba), Luisiana (la EPA debe aprobar el fin del test de Baton Rouge; hasta entonces la Act 701 no rige en las cinco parroquias), precio de VEIP en Maryland, máximos de Nevada 2027, lista de Ohio (es de 2023).
 
 **Sin dato oficial verificado:** tarifas por condado en Utah, tarifa de emisiones en Virginia, precio en Indiana y Wisconsin, ZIP exactos de California fuera de los 34 condados de la DMV.
 
@@ -25,8 +25,10 @@
 
 **Listas:** Sin lista: Luisiana (la única es de 2017), Maine y Virginia Occidental. Virginia solo tiene la de emisiones: su Policía Estatal dice que no hay lista en línea de los ~4.200 talleres de seguridad, y la página explica cómo encontrar uno y da los 7 teléfonos oficiales. La de Pensilvania es de seguridad; quién hace emisiones sale de las listas por condado de drivecleanpa.state.pa.us, cruzadas por número de estación y ZIP (6.422 de 11.270).
 
-**Paso 1 de la auditoría (21 dic 2026):** emisiones en Pensilvania, tarifas de Texas, años de Georgia para 2027, ZIP del Censo para Texas, Georgia y Vermont (`data/zip_fill.json`), enlaces a todos los ZIP de cada ciudad y campo `bring` ("qué llevar") en 17 estados, con la guía `/what-to-bring/`. Los demás estados no lo dicen en las páginas leídas. Luisiana queda fuera hasta ver las normas de enero de 2027. En enero de 2028 cambian los años de Georgia.
+**Paso 1 de la auditoría (21 dic 2026):** emisiones en Pensilvania, tarifas de Texas, años de Georgia para 2027, ZIP del Censo para Texas, Georgia y Vermont (`data/zip_fill.json`), enlaces a todos los ZIP de cada ciudad y campo `bring` ("qué llevar") en 18 estados, con la guía `/what-to-bring/`. Los demás estados no lo dicen en las páginas leídas. En enero de 2028 cambian los años de Georgia.
 
 **Estudio de estaciones (21 dic 2026):** `/inspection-station-study/`. Vanegas decidió no escribir a prensa ni a terceros. Es una foto fija en `data/study`; no se mueve con la actualización semanal. Nueva edición: `scripts/study.py`, `scripts/study_chart.py`, cambiar `DATE` en `src/study.py` y releer la página. No afirmar nada sobre tiempos de espera: no hay datos. Massachusetts incluye ahora las licencias Class A, B y D.
 
 **Códigos check engine (publicado el 22 dic 2026):** diez páginas en `/check-engine-light/<código>/` (tarea #66). `src/codes.py`: `RULES` es la tabla de estados que comparten todas y `CODES` lo propio de cada código. Aprobadas por Vanegas el 22 dic. Sin confirmar en página oficial: Ohio, Rhode Island y Virginia Occidental, y cuatro condados de Utah.
+
+**Luisiana 2027 (publicado el 23 dic 2026, con el sí de Vanegas):** los textos dicen "desde el 1 de enero de 2027". El 1 de enero, releer la página VIP QR de la OMV y la de Nueva Orleans, quitar la frase sobre multas y actualizar `checked`. Sin resolver en fuentes oficiales: el precio (18 $ según la DEQ, 8 $ según un cargo de la OMV en The Advocate), las normas de Nueva Orleans para 2027 y si en las cinco parroquias se sigue haciendo la parte de seguridad. Cuando la EPA apruebe el fin del test, Luisiana pasa a `ended`.

@@ -157,6 +157,7 @@ def test_verdicts():
     assert verdict("TX", "Harris")[0] == "yes" and verdict("TX", "Lubbock")[0] == "no"
     assert verdict("IL", "Will")[0] == "part" and verdict("FL")[0] == "no"
     assert "Safety yes, emissions no" in verdict("PA", "Butler")[1]
+    assert verdict("LA", "Livingston")[0] == "yes" and verdict("LA", "Orleans")[0] == "no" and "QR sticker" in verdict("LA", "Orleans")[2]
 
 
 def test_ads_stay_off_until_approved(site):
