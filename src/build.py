@@ -321,7 +321,7 @@ def county_facts(st, name, here):
                 ("Where to renew", f"At the {e(here)} tag office. {link('https://dor.georgia.gov/county-tag-offices', 'Official list of tag offices')}.")]
     test = "A visual check of the emissions parts and a gas cap test. No plug-in test here." if name in PA_VISUAL else "Most cars from 1996 on get the plug-in (OBD) test."
     return [("Which vehicles", "Safety: yearly. Emissions: gas vehicles from model year 1975 on, up to 9,000 lbs, registered in the county."), ("Which emissions test", test),
-            ("No emissions test for", "Current model year vehicles, vehicles driven less than 5,000 miles a year, diesel and electric."), ("Cost", "Each shop sets its own price, so compare a few before you book."), ("When", "Every year, safety and emissions together."),
+            ("No emissions test for", "Current model year vehicles, vehicles driven less than 5,000 miles in the last 12 months (if you've owned the car for at least a year), classic and antique vehicles, diesel and electric."), ("Cost", "Each shop sets its own price, so compare a few before you book."), ("When", "Every year, safety and emissions together."),
             ("Where", f"Stations in other counties can also test a car registered in {e(here)} ({link(PA_OTHERS, 'Drive Clean Pennsylvania')})."),
             ("What to bring", "The registration card or the title, and proof of insurance."), ("If you fail", "One free retest at the same station within 30 days, once the repairs are done.")]
 

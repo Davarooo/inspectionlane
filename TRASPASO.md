@@ -42,3 +42,5 @@
 - New Hampshire: el tribunal de apelación suspendió en abril de 2026 la orden de mantener la inspección, pero el recurso y la EPA siguen pendientes.
 
 Revisar el mismo día de publicar: Carolina del Norte y Ohio (si la EPA aprueba el fin del test) y el mínimo de reparaciones de Illinois ($1,176 es el de 2026). Un cambio de año en el título no mueve la fecha del sitemap. El estudio conserva "2026" porque es una foto fija.
+
+**Revisión de reglas (23 dic 2026):** los 29 estados y D.C. comparados otra vez con páginas oficiales (Luisiana se había leído ese mismo día). Corregidos Utah (1995 y anteriores exentos desde el 1 oct 2026, anual desde los seis años cumplidos, diésel de Utah County de 1998 a 2021), Pensilvania (la exención por 5,000 millas exige un año con el coche), Ohio (el 30 % solo aplica a la prueba de escape), y exenciones que faltaban en Misuri e Indiana. La web del condado de Salt Lake aún muestra años anteriores a 1996; se sigue la ley estatal y la DMV.

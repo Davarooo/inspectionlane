@@ -14,8 +14,8 @@ WARRANTY = """<h2>Your car's warranty may pay for it</h2>
 # slug, menu title, h1, meta title, meta description, short answer, body before the table, (column label, state field), body after, sources
 GUIDES = [
     ("emissions-test-cost", "What it costs", "How much is an emissions test in each state?", "Emissions Test Cost by State ({YEAR})",
-     "What a car inspection or emissions test costs in every state that has one, from free in Ohio and Delaware to $84.50 in Las Vegas, with official sources.",
-     "Free in Ohio and Delaware, about $20 to $37 in many states, and up to $84.50 in Las Vegas.",
+     "What a car inspection or emissions test costs in every state that has one, from free in Delaware, Illinois, Ohio and Wisconsin to $84.50 in Las Vegas, with official sources.",
+     "Free in Delaware, Illinois, Ohio and Wisconsin, about $20 to $37 in many states, and up to $84.50 in Las Vegas.",
      "<p>Some states set one price. Others set a maximum and let stations charge less. A few let each shop decide, so calling two or three pays off.</p>", ("Cost", "cost"),
      "<h2>Two ways to pay less</h2><ul><li><b>Go back to the same station.</b> Many states give a free retest only where you first tested.</li><li><b>Don't be late.</b> D.C. adds $20 right away and again every 30 days, Connecticut adds $20, and Delaware adds $20 to a late renewal.</li></ul>", []),
     ("what-to-bring", "What to bring", "What do you need to bring to a car inspection?", "What to Bring to an Emissions Test or Car Inspection",
@@ -45,7 +45,7 @@ GUIDES = [
     ("emissions-exemptions", "Who is exempt", "Which cars don't need an emissions test?", "Emissions Test Exemptions by State ({YEAR})",
      "Which cars skip the emissions test in each state: new cars, old cars, electric, diesel, motorcycles and low-mileage drivers, from official state rules.",
      "In most states: electric cars, motorcycles, cars only a few years old and cars past about 25 years.",
-     "<p>Exemptions change a lot by state. One that surprises people: some places also exempt drivers who barely use the car, like Georgia drivers 65 and over, Pennsylvania cars under 5,000 miles a year and some low-mileage cars around St. Louis.</p>", ("Exempt", "exempt"), "", []),
+     "<p>Exemptions change a lot by state. One that surprises people: some places also exempt drivers who barely use the car, like Georgia drivers 65 and over, Pennsylvania cars driven under 5,000 miles in the last year and some low-mileage cars around St. Louis.</p>", ("Exempt", "exempt"), "", []),
     ("moving-to-a-new-state", "Just moved", "Moving with a car: how soon do you need an inspection?", "New Resident Car Inspection Deadlines by State",
      "How soon new residents must inspect or smog a car after moving, state by state, and where an out-of-state sticker still counts.",
      "It ranges from before you can register at all to a full year if your old sticker is still valid.",
