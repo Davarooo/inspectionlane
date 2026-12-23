@@ -13,7 +13,7 @@ WARRANTY = """<h2>Your car's warranty may pay for it</h2>
 
 # slug, menu title, h1, meta title, meta description, short answer, body before the table, (column label, state field), body after, sources
 GUIDES = [
-    ("emissions-test-cost", "What it costs", "How much is an emissions test in each state?", "Emissions Test Cost by State (2026)",
+    ("emissions-test-cost", "What it costs", "How much is an emissions test in each state?", "Emissions Test Cost by State ({YEAR})",
      "What a car inspection or emissions test costs in every state that has one, from free in Ohio and Delaware to $84.50 in Las Vegas, with official sources.",
      "Free in Ohio and Delaware, about $20 to $37 in many states, and up to $84.50 in Las Vegas.",
      "<p>Some states set one price. Others set a maximum and let stations charge less. A few let each shop decide, so calling two or three pays off.</p>", ("Cost", "cost"),
@@ -42,7 +42,7 @@ GUIDES = [
 <li>In California, gas cars from 2000 on may have only the evaporative system monitor unfinished. Gas cars from 1996 to 1999 may have any one.</li>
 <li>California also fails 2010 and newer cars that hold a permanent trouble code, unless they've done at least 15 warm-up cycles and 200 miles since the codes were cleared.</li></ul>
 <p>A scan tool shows whether the monitors are complete. Ask the shop to check before you pay for the test.</p>""" + WARRANTY, None, "", [BAR, OHR, GAF, EPA_W]),
-    ("emissions-exemptions", "Who is exempt", "Which cars don't need an emissions test?", "Emissions Test Exemptions by State (2026)",
+    ("emissions-exemptions", "Who is exempt", "Which cars don't need an emissions test?", "Emissions Test Exemptions by State ({YEAR})",
      "Which cars skip the emissions test in each state: new cars, old cars, electric, diesel, motorcycles and low-mileage drivers, from official state rules.",
      "In most states: electric cars, motorcycles, cars only a few years old and cars past about 25 years.",
      "<p>Exemptions change a lot by state. One that surprises people: some places also exempt drivers who barely use the car, like Georgia drivers 65 and over, Pennsylvania cars under 5,000 miles a year and some low-mileage cars around St. Louis.</p>", ("Exempt", "exempt"), "", []),
@@ -55,11 +55,11 @@ GUIDES = [
      "Electric cars skip emissions tests almost everywhere, but some states still want a safety inspection, a one-time check or a fee. See yours.",
      "No emissions test in any state we checked, but several still want a yearly safety inspection.",
      "<p>Texas still charges its $7.50 state fee, Ohio verifies the car once, and Indiana asks for a short online application. Plug-in hybrids usually test like gas cars; St. Louis is an exception.</p>", ("Electric cars", "ev"), "", []),
-    ("diesel-cars", "Diesel", "Do diesel cars and trucks need an emissions test?", "Diesel Emissions Test Rules by State (2026)",
+    ("diesel-cars", "Diesel", "Do diesel cars and trucks need an emissions test?", "Diesel Emissions Test Rules by State ({YEAR})",
      "Where diesel cars and pickups need an emissions test, which model years are covered and where they are exempt, state by state.",
      "It depends on the state: Texas and Georgia exempt them, California tests 1998 and newer.",
      "<p>Model year and weight decide it in most places. Check the gross vehicle weight rating (GVWR) on the sticker inside the driver's door.</p>", ("Diesel", "diesel"), "", []),
-    ("classic-cars", "Classic cars", "Do classic cars need an emissions test?", "Classic Car Emissions Exemptions by State (2026)",
+    ("classic-cars", "Classic cars", "Do classic cars need an emissions test?", "Classic Car Emissions Exemptions by State ({YEAR})",
      "How old a car must be to skip the emissions or smog test in each state, from 1975 and older in California to about 25 years in most places.",
      "Usually not, once they are about 25 years old. California is stricter: 1976 and newer gas cars still test.",
      "<p>Some states use a fixed model year, others a rolling age. Historic or collector plates often matter too.</p>", ("Older cars", "classic"), "", []),
