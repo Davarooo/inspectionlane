@@ -427,3 +427,15 @@ def test_answer_boxes_match_the_state_rules():
     assert BY["ID"]["kind"] == "ended" and "effective July 1, 2023" in BY["ID"]["lead"]
     assert {s["code"] for s in STATES if s["kind"] == "safety"} == {"HI", "WV"}
     assert {k for k, r in build.RULES.items() if r[1] == "unsure"} == {"OH", "RI"} and {k for k, r in build.RULES.items() if r[1] == "no"} == {"HI", "WV"}
+
+
+def test_ohio_follows_the_rule_of_august_2026(site):
+    """OAC 3745-26-12, effective Aug 21, 2026. The copy at law.cornell.edu still had the old one."""
+    s = BY["OH"]
+    assert "six years" in s["exempt"][0] and "seven years" in s["exempt"][1] and s["src"][0][1].startswith("https://codes.ohio.gov/")
+    for u in ("/ohio/", "/electric-cars/", "/emissions-exemptions/"):
+        assert "one-time verification" not in site[u] and "verifies the car once" not in site[u] and "New vehicles for four years</li><li>Vehicles more than 25" not in site[u], u
+
+
+def test_vermont_easier_rules_start_in_september(site):
+    assert "since September 1, 2026" in site["/vermont/"] and "Since July 1, 2026" not in site["/vermont/"]
