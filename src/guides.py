@@ -54,7 +54,7 @@ GUIDES = [
     ("electric-cars", "Electric cars", "Do electric cars need an emissions test?", "Do Electric Cars Need an Emissions Test? By State",
      "Electric cars skip emissions tests almost everywhere, but some states still want a safety inspection, a one-time check or a fee. See yours.",
      "No emissions test in any state we checked, but several still want a yearly safety inspection.",
-     "<p>Texas still charges its $7.50 state fee, Ohio verifies the car once, and Indiana asks for a short online application. Plug-in hybrids usually test like gas cars; St. Louis is an exception.</p>", ("Electric cars", "ev"), "", []),
+     "<p>Texas still charges its $7.50 state fee, and Indiana asks for a short online application. Plug-in hybrids usually test like gas cars; Ohio and St. Louis are exceptions.</p>", ("Electric cars", "ev"), "", []),
     ("diesel-cars", "Diesel", "Do diesel cars and trucks need an emissions test?", "Diesel Emissions Test Rules by State ({YEAR})",
      "Where diesel cars and pickups need an emissions test, which model years are covered and where they are exempt, state by state.",
      "It depends on the state: Texas and Georgia exempt them, California tests 1998 and newer.",

@@ -3,7 +3,7 @@
 If an official page did not state something (a fee, a deadline), the field is left empty and the site says nothing
 about it. `bring` is what the official page tells people to take to the station. Do not fill gaps from memory or from other directories.
 kind: both | emissions | safety | ended
-`checked` is only for a state read again after CHECKED.
+`checked` is only for a state read on another day.
 """
 CHECKED = "2026-12-21"
 
@@ -309,16 +309,18 @@ STATES = [
     S("OH", "Ohio", "emissions", "Yes in seven counties around Cleveland and Akron",
       "Ohio's test is E-Check. It applies in seven northeast counties, every two years.",
       counties=["Cuyahoga", "Geauga", "Lake", "Lorain", "Medina", "Portage", "Summit"], where="Seven counties in northeast Ohio.",
-      needs=["Vehicles up to 25 years old, past their first four years"],
-      exempt=["New vehicles for four years", "Vehicles more than 25 years old", "Electric vehicles, after a one-time check", "Motorcycles, RVs and motor homes", "Vehicles over 10,000 lbs", "Historical and collector vehicles"],
+      needs=["Vehicles up to 25 years old, past their first six years (seven for hybrids)"],
+      exempt=["New vehicles for six years, counting the model year", "New hybrids for seven years, counting the model year", "Battery electric and plug-in hybrid vehicles", "Vehicles more than 25 years old", "Motorcycles, RVs and motor homes", "Vehicles over 10,000 lbs", "Historical and collector vehicles"],
       freq="Every two years: even model years in even years, odd in odd years.",
       cost=["Free for one passing test, or up to three tests, in any 365 days"], cost_short="Free",
-      fail=["Repair and retest. A repair waiver is possible if you reach the state's spending limit. Cars tested at the tailpipe also have to show at least a 30% improvement"],
+      fail=["Repair and retest. A repair waiver is possible if you spend at least the state's limit on emissions repairs and diagnosis. It lasts 365 days or until the next required test"],
       new=["A passing report is good for 365 days and transfers to the new owner"],
-      ev="Exempt after a one-time verification.", classic="Exempt after 25 years.",
+      ev="Exempt, including plug-in hybrids.", classic="Exempt after 25 years.",
+      checked="2026-12-18",
       alert="Ohio has asked to end E-Check, but it stays mandatory until the U.S. EPA approves. We found no approval as of December 21, 2026.",
       find=("Ohio E-Check locations", "https://www.ohioecheck.info/locations"),
-      src=[("Ohio Administrative Code 3745-26-12", "https://law.cornell.edu/regulations/ohio/Ohio-Admin-Code-3745-26-12"),
+      src=[("Ohio Administrative Code 3745-26-12", "https://codes.ohio.gov/ohio-administrative-code/rule-3745-26-12"),
+           ("Ohio Revised Code 3704.14", "https://codes.ohio.gov/ohio-revised-code/section-3704.14"),
            ("Ohio EPA: E-Check annual report 2023 (archived copy)", "https://web.archive.org/web/2025/https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/echeck/docs/2023-Annual-Report.pdf"),
            ("Spectrum News, September 2026: plan to end E-Check", "https://spectrumnews1.com/oh/cincinnati/news/2026/09/30/ohio-moves-to-end-e-check-in-seven-northeast-counties")]),
     S("OR", "Oregon", "emissions", "Yes around Portland and Medford",

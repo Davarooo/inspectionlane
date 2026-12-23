@@ -45,9 +45,9 @@ FACTS = {
          ("DC", 0, "must pass a D.C. inspection before you can register it"), ("GA", 0, "test in Georgia before you register"), ("NY", 0, "stays valid until it expires, or for one year")]),
     "electric-cars": (
         "Official pages in {ev} states and D.C. say electric cars skip the emissions test. New York, North Carolina, Pennsylvania, Rhode Island and Virginia still require their safety inspection. "
-        "Texas charges its $7.50 state fee anyway, Ohio verifies the car once, and Indiana asks owners to apply for the exemption online.",
+        "Texas charges its $7.50 state fee anyway, Ohio also exempts plug-in hybrids, and Indiana asks owners to apply for the exemption online.",
         [("NY", 0, "Safety inspection only."), ("NC", 0, "Safety inspection only."), ("PA", 0, "The safety inspection still applies"), ("RI", 0, "Safety only, every two years"), ("VA", 0, "The safety inspection still applies"),
-         ("TX", 0, "The $7.50 state fee still applies"), ("OH", 0, "one-time verification"), ("IN", 1, "quick online application")]),
+         ("TX", 0, "The $7.50 state fee still applies"), ("OH", 0, "Exempt, including plug-in hybrids"), ("IN", 1, "quick online application")]),
     "diesel-cars": (
         "Texas, Georgia and Illinois exempt diesels from the emissions test. California tests diesels from model year 1998 on and Wisconsin from 2007 on, both up to 14,000 lbs. "
         "In Northern Virginia the rule covers 1997 and newer diesels under 8,501 lbs, and Nevada tests them up to 14,000 lbs around Las Vegas and Reno.",
