@@ -63,7 +63,11 @@ TOWNS["NY"] |= {t: ["Queens"] for t in ("Long Island City,Springfield Gardens,Ja
                                         "Elmhurst,Rockaway Park,Rockaway Beach,Far Rockaway,Howard Beach,Fresh Meadows,Floral Park,Queens Village,Woodhaven,Flushing,Jamaica").split(",")}
 TOWNS["NY"] |= {"Preston Hollow": ["Albany"], "Jefferson Valley": ["Westchester"]}
 TOWNS["CA"] |= {"La Crescenta": ["Los Angeles"]}
-ALIAS = {"NY": {"Lic": "Long Island City", "Li City": "Long Island City", "Nyc Manhattan": "New York", "Manhattan": "New York", "NY": "New York"}, "UT": {"West Valley": "West Valley City"}}
+ALIAS = {"NY": {"Lic": "Long Island City", "Li City": "Long Island City", "Nyc Manhattan": "New York", "Manhattan": "New York", "NY": "New York",
+                "Crnton on Hdsn": "Croton-on-Hudson", "Crtn on Hdsn": "Croton-on-Hudson", "Crtn on Hudsn": "Croton-on-Hudson", "Croton": "Croton-on-Hudson", "Hastng on Hud": "Hastings-on-Hudson", "Hastngs on Hud": "Hastings-on-Hudson",
+                "Hsting on Hdsn": "Hastings-on-Hudson", "Cornwall on Hd": "Cornwall-on-Hudson", "Briarcliff": "Briarcliff Manor", "North Tarrytown": "Sleepy Hollow", "Guildrlnd Ct": "Guilderland Center", "Feurabush": "Feura Bush",
+                "Harpursvile": "Harpursville", "Champlian": "Champlain", "Clinton Cors": "Clinton Corners", "Standfordville": "Stanfordville", "Bernhard Bay": "Bernhards Bay", "Middlegrove": "Middle Grove", "Highland Hills": "Highland Mills",
+                "West Hampton Bech": "Westhampton Beach", "Wht Sulphr Springs": "White Sulphur Springs", "Upr Grandview": "Upper Grandview", "Rockville": "Rockville Centre", "Long Island": "Long Island City"}, "UT": {"West Valley": "West Valley City"}}
 SHORT = dict(HTS="Heights", HGTS="Heights", HGHTS="Heights", STA="Station", STN="Station", STATN="Station", PK="Park", PRK="Park", SPGS="Springs", SPG="Springs", SPRGS="Springs", SPNGS="Springs", SPRNG="Springs", FLS="Falls", CTR="Center", CNTR="Center",
              LK="Lake", LKS="Lakes", JCT="Junction", JUNCT="Junction", FT="Fort", MTN="Mountain", CTY="City", BCH="Beach", HBR="Harbor", VLY="Valley", HVN="Haven", CRK="Creek", TWP="Township", GDNS="Gardens", BRG="Bridge", BRDG="Bridge", BR="Bridge",
              PLNS="Plains", CLFS="Cliffs", CL="Cliffs", PT="Point", VLG="Village", MNR="Manor", MANR="Manor", CRTHSE="Court House", CH="Court House")
@@ -123,7 +127,9 @@ def fix_towns(st, rows):
     for r in rows:
         k = r["city"], r["county"]
         if k not in memo:
-            memo[k] = official(ALIAS.get(st, {}).get(k[0], k[0]), k[1], towns)
+            alias = ALIAS.get(st, {})
+            name = official(alias.get(k[0], k[0]), k[1], towns)
+            memo[k] = alias.get(name, name)
         r["city"] = memo[k]
     # What is left once or twice, one slip away from a big city in the same ZIP code, is a typo ("Brookyln").
     size, by_zip = Counter(r["city"] for r in rows), defaultdict(set)

@@ -11,7 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import build  # noqa: E402
-from places import FULL_COUNTY, METROS, verdict  # noqa: E402
+from places import FULL_COUNTY, METROS, NYMA, NY_FULL, verdict  # noqa: E402
 from states import BY, NONE, STATES  # noqa: E402
 
 DIST = build.DIST
@@ -270,9 +270,27 @@ def test_emissions_counties_have_every_station_and_their_rules(site):
     assert seen == 56
 
 
+def test_new_york_counties_have_every_station_and_the_right_fee(site):
+    """The counties in NY_FULL. The others keep the short page."""
+    pages = [c for (st, name), c in build.counties.items() if st == "NY" and name in NY_FULL]
+    assert len(pages) == len(NY_FULL) and all(c["page"] for c in pages)
+    assert "rules at a glance" not in site["/new-york/oneida-county/"]
+    for c in pages:
+        h, name = site[c["url"]], c["name"]
+        main = h[h.index("<main"):]
+        assert len(re.findall(r'<li[^>]*><span class="n"', main)) == len(c["rows"]), name
+        most = "$37" if name in NYMA else "$21"
+        assert f"{most} at most for a 1996 or newer car, and" in main and "rules at a glance" in main, name
+        towns = main.split("<h2>Stations by town</h2>")[1].split("</section>")[0]
+        assert sum(int(x) for x in re.findall(r"<span>(\d+) station", towns) + re.findall(r" \((\d+)\)</span>", towns)) == len(c["rows"]), name
+        across = [x for x in build.NEIGHBOR_COUNTIES["NY"][name] if (x in NYMA) != (name in NYMA)]
+        assert ("not where you live" in main) == bool(across), name
+    assert "Westchester County it's $37" in html.unescape(site["/new-york/putnam-county/"])
+
+
 def test_neighbors_are_mutual():
     for st, found in build.NEIGHBOR_COUNTIES.items():
-        assert set(found) == set(BY[st]["counties"]), "run scripts/import_neighbors.py"
+        assert set(found) == ({c for s, c in build.counties if s == "NY"} if st == "NY" else set(BY[st]["counties"])), "run scripts/import_neighbors.py"
         for a, near in found.items():
             assert near and a not in near
             assert all(a in found[b] for b in near if b in found), a

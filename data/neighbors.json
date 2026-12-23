@@ -417,5 +417,415 @@
    "Dauphin",
    "Lancaster"
   ]
+ },
+ "NY": {
+  "Albany": [
+   "Greene",
+   "Rensselaer",
+   "Saratoga",
+   "Schenectady",
+   "Schoharie"
+  ],
+  "Allegany": [
+   "Cattaraugus",
+   "Livingston",
+   "Steuben",
+   "Wyoming"
+  ],
+  "Bronx": [
+   "New York",
+   "Queens",
+   "Westchester"
+  ],
+  "Broome": [
+   "Chenango",
+   "Cortland",
+   "Delaware",
+   "Tioga"
+  ],
+  "Cattaraugus": [
+   "Allegany",
+   "Chautauqua",
+   "Erie",
+   "Wyoming"
+  ],
+  "Cayuga": [
+   "Cortland",
+   "Jefferson",
+   "Onondaga",
+   "Oswego",
+   "Seneca",
+   "Tompkins",
+   "Wayne"
+  ],
+  "Chautauqua": [
+   "Cattaraugus",
+   "Erie"
+  ],
+  "Chemung": [
+   "Schuyler",
+   "Steuben",
+   "Tioga",
+   "Tompkins"
+  ],
+  "Chenango": [
+   "Broome",
+   "Cortland",
+   "Delaware",
+   "Madison",
+   "Otsego"
+  ],
+  "Clinton": [
+   "Essex",
+   "Franklin"
+  ],
+  "Columbia": [
+   "Dutchess",
+   "Greene",
+   "Rensselaer",
+   "Ulster"
+  ],
+  "Cortland": [
+   "Broome",
+   "Cayuga",
+   "Chenango",
+   "Madison",
+   "Onondaga",
+   "Tioga",
+   "Tompkins"
+  ],
+  "Delaware": [
+   "Broome",
+   "Chenango",
+   "Greene",
+   "Otsego",
+   "Schoharie",
+   "Sullivan",
+   "Ulster"
+  ],
+  "Dutchess": [
+   "Columbia",
+   "Orange",
+   "Putnam",
+   "Ulster"
+  ],
+  "Erie": [
+   "Cattaraugus",
+   "Chautauqua",
+   "Genesee",
+   "Niagara",
+   "Wyoming"
+  ],
+  "Essex": [
+   "Clinton",
+   "Franklin",
+   "Hamilton",
+   "Warren",
+   "Washington"
+  ],
+  "Franklin": [
+   "Clinton",
+   "Essex",
+   "Hamilton",
+   "St. Lawrence"
+  ],
+  "Fulton": [
+   "Hamilton",
+   "Herkimer",
+   "Montgomery",
+   "Saratoga"
+  ],
+  "Genesee": [
+   "Erie",
+   "Livingston",
+   "Monroe",
+   "Niagara",
+   "Orleans",
+   "Wyoming"
+  ],
+  "Greene": [
+   "Albany",
+   "Columbia",
+   "Delaware",
+   "Schoharie",
+   "Ulster"
+  ],
+  "Hamilton": [
+   "Essex",
+   "Franklin",
+   "Fulton",
+   "Herkimer",
+   "Saratoga",
+   "St. Lawrence",
+   "Warren"
+  ],
+  "Herkimer": [
+   "Fulton",
+   "Hamilton",
+   "Lewis",
+   "Montgomery",
+   "Oneida",
+   "Otsego",
+   "St. Lawrence"
+  ],
+  "Jefferson": [
+   "Cayuga",
+   "Lewis",
+   "Oswego",
+   "St. Lawrence"
+  ],
+  "Kings": [
+   "New York",
+   "Queens",
+   "Richmond"
+  ],
+  "Lewis": [
+   "Herkimer",
+   "Jefferson",
+   "Oneida",
+   "Oswego",
+   "St. Lawrence"
+  ],
+  "Livingston": [
+   "Allegany",
+   "Genesee",
+   "Monroe",
+   "Ontario",
+   "Steuben",
+   "Wyoming"
+  ],
+  "Madison": [
+   "Chenango",
+   "Cortland",
+   "Oneida",
+   "Onondaga",
+   "Oswego",
+   "Otsego"
+  ],
+  "Monroe": [
+   "Genesee",
+   "Livingston",
+   "Ontario",
+   "Orleans",
+   "Wayne"
+  ],
+  "Montgomery": [
+   "Fulton",
+   "Herkimer",
+   "Otsego",
+   "Saratoga",
+   "Schenectady",
+   "Schoharie"
+  ],
+  "Nassau": [
+   "Queens",
+   "Suffolk"
+  ],
+  "New York": [
+   "Bronx",
+   "Kings",
+   "Queens"
+  ],
+  "Niagara": [
+   "Erie",
+   "Genesee",
+   "Orleans"
+  ],
+  "Oneida": [
+   "Herkimer",
+   "Lewis",
+   "Madison",
+   "Oswego",
+   "Otsego"
+  ],
+  "Onondaga": [
+   "Cayuga",
+   "Cortland",
+   "Madison",
+   "Oswego"
+  ],
+  "Ontario": [
+   "Livingston",
+   "Monroe",
+   "Seneca",
+   "Steuben",
+   "Wayne",
+   "Yates"
+  ],
+  "Orange": [
+   "Dutchess",
+   "Putnam",
+   "Rockland",
+   "Sullivan",
+   "Ulster"
+  ],
+  "Orleans": [
+   "Genesee",
+   "Monroe",
+   "Niagara"
+  ],
+  "Oswego": [
+   "Cayuga",
+   "Jefferson",
+   "Lewis",
+   "Madison",
+   "Oneida",
+   "Onondaga"
+  ],
+  "Otsego": [
+   "Chenango",
+   "Delaware",
+   "Herkimer",
+   "Madison",
+   "Montgomery",
+   "Oneida",
+   "Schoharie"
+  ],
+  "Putnam": [
+   "Dutchess",
+   "Orange",
+   "Rockland",
+   "Westchester"
+  ],
+  "Queens": [
+   "Bronx",
+   "Kings",
+   "Nassau",
+   "New York"
+  ],
+  "Rensselaer": [
+   "Albany",
+   "Columbia",
+   "Saratoga",
+   "Washington"
+  ],
+  "Richmond": [
+   "Kings"
+  ],
+  "Rockland": [
+   "Orange",
+   "Putnam",
+   "Westchester"
+  ],
+  "Saratoga": [
+   "Albany",
+   "Fulton",
+   "Hamilton",
+   "Montgomery",
+   "Rensselaer",
+   "Schenectady",
+   "Warren",
+   "Washington"
+  ],
+  "Schenectady": [
+   "Albany",
+   "Montgomery",
+   "Saratoga",
+   "Schoharie"
+  ],
+  "Schoharie": [
+   "Albany",
+   "Delaware",
+   "Greene",
+   "Montgomery",
+   "Otsego",
+   "Schenectady"
+  ],
+  "Schuyler": [
+   "Chemung",
+   "Seneca",
+   "Steuben",
+   "Tompkins",
+   "Yates"
+  ],
+  "Seneca": [
+   "Cayuga",
+   "Ontario",
+   "Schuyler",
+   "Tompkins",
+   "Wayne",
+   "Yates"
+  ],
+  "St. Lawrence": [
+   "Franklin",
+   "Hamilton",
+   "Herkimer",
+   "Jefferson",
+   "Lewis"
+  ],
+  "Steuben": [
+   "Allegany",
+   "Chemung",
+   "Livingston",
+   "Ontario",
+   "Schuyler",
+   "Yates"
+  ],
+  "Suffolk": [
+   "Nassau"
+  ],
+  "Sullivan": [
+   "Delaware",
+   "Orange",
+   "Ulster"
+  ],
+  "Tioga": [
+   "Broome",
+   "Chemung",
+   "Cortland",
+   "Tompkins"
+  ],
+  "Tompkins": [
+   "Cayuga",
+   "Chemung",
+   "Cortland",
+   "Schuyler",
+   "Seneca",
+   "Tioga"
+  ],
+  "Ulster": [
+   "Columbia",
+   "Delaware",
+   "Dutchess",
+   "Greene",
+   "Orange",
+   "Sullivan"
+  ],
+  "Warren": [
+   "Essex",
+   "Hamilton",
+   "Saratoga",
+   "Washington"
+  ],
+  "Washington": [
+   "Essex",
+   "Rensselaer",
+   "Saratoga",
+   "Warren"
+  ],
+  "Wayne": [
+   "Cayuga",
+   "Monroe",
+   "Ontario",
+   "Seneca"
+  ],
+  "Westchester": [
+   "Bronx",
+   "Putnam",
+   "Rockland"
+  ],
+  "Wyoming": [
+   "Allegany",
+   "Cattaraugus",
+   "Erie",
+   "Genesee",
+   "Livingston"
+  ],
+  "Yates": [
+   "Ontario",
+   "Schuyler",
+   "Seneca",
+   "Steuben"
+  ]
  }
 }
