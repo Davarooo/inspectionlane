@@ -21,6 +21,7 @@ After building, commit `data/lastmod.json`: it holds the date of the last real c
 - `src/guides.py`: national guides. `src/codes.py`: check engine code pages (state rules shared by all, plus the text of each code). `src/build.py`: page templates, search and ZIP data, sitemap.
 - `data/stations/*.csv`: one list per state. `data/hand/*.csv`: short lists copied from an official page.
 - `src/study.py`, `scripts/study.py`, `data/study/`: the station study. A dated snapshot that the weekly refresh doesn't touch; `scripts/study.py` explains how to make a new edition. `scripts/study_chart.py` draws its chart.
+- `src/geo.py`: llms.txt, robots.txt, JSON-LD and the sourced answer boxes of the home page, `/states/` and the guides. Each sentence is tied to the rule in `states.py` it comes from: if the rule changes, a test fails until the sentence is read again.
 - `static/`: CSS, JS, font (Schibsted Grotesk, OFL), icons, share image.
 
 ## Automatic refresh

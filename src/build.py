@@ -8,10 +8,12 @@ import shutil
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 
+import geo
 import study
 from codes import CODES, RULES, RULES_DATE
-from guides import GUIDES
+from guides import EPA_W, GUIDES, OHR
 from places import FULL_COUNTY, BOROUGH, LISTS, METROS, MIN_CITY, NETWORK, NOUN, NYMA, NY_FULL, PARTNER, TERM, cname, cost, km, load, price, slug, state_url, tidy, verdict
 from states import BY, CHECKED, NONE, NONE_SRC, STATES
 
@@ -100,7 +102,12 @@ def search(big=False):
             f'<button>{"Show me" if big else SEARCH}</button><ul id="sug" role="listbox" aria-label="Suggestions" hidden></ul></form>')
 
 
-def page(url, title, desc, body, crumbs=(), hero="", index=True, image="/og.png"):
+def site_data():
+    """This module, for geo.py."""
+    return SimpleNamespace(**globals())
+
+
+def page(url, title, desc, body, crumbs=(), hero="", index=True, image="/og.png", ld_more=""):
     assert url not in pages, url
     trail = [("/", "Home"), *crumbs]
     nav = ""
@@ -109,8 +116,7 @@ def page(url, title, desc, body, crumbs=(), hero="", index=True, image="/og.png"
         nav = '<nav class="crumbs" aria-label="Breadcrumb">' + "<span aria-hidden=\"true\">›</span>".join(link(u, t) if u else f"<span>{e(t)}</span>" for u, t in trail) + "</nav>"
         items = [{"@type": "ListItem", "position": i + 1, "name": t, "item": SITE + (u or url)} for i, (u, t) in enumerate(trail)]
         ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}) + "</script>"
-    elif url == "/":
-        ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/"}) + "</script>"
+    ld += ld_more
     ads = f'<meta name="google-adsense-account" content="ca-{ADSENSE}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{ADSENSE}" crossorigin="anonymous"></script>'
     full = title if NAME in title or len(title) > 48 else f"{title} | {NAME}"
     head = f"""<!doctype html>
@@ -582,11 +588,11 @@ def home():
             assert any(m[:2] == (st, name) for m in METROS), name
             pop += f"<li>{link(f'{state_url(st)}{slug(name)}/', f'{name}, {st}')}<span>Counties and rules</span></li>"
     total = sum(map(len, stations.values()))
-    body = (f'<section><h2 class="big">What brings you here?</h2><p class="sub">Pick the one that sounds like you. We\'ll take it from there.</p><div class="sits">{sits}</div></section>{ad()}'
+    body = (f'<section><h2 class="big">What brings you here?</h2><p class="sub">Pick the one that sounds like you. We\'ll take it from there.</p><div class="sits">{sits}</div></section><section>{geo.home_box(site_data())}</section>{ad()}'
             f'<section class="mapsec"><div><h2 class="big">{NSTATES} states and D.C. test cars. Is yours one?</h2><p>Tap your state for the rules, the fees and the stations. Even inside a testing state, many counties don\'t require it.</p></div><div>{tiles()}</div></section>'
             f'<section><h2>Popular cities</h2><ul class="links">{pop}</ul><p class="src">{n(total)} stations from official lists in {len(stations) - 1} states and D.C. For the rest we link the state\'s own finder. <a href="{study.URL}">See which states have the most stations for their cars</a>.</p></section>'
             f'<section class="band"><div><h2>Do you run an inspection station?</h2><p>Drivers are already looking you up. If your name, address or phone is wrong here, we\'ll fix it for free.</p></div><a class="btn y" href="/for-stations/">Fix your listing</a></section>')
-    page("/", "Inspection Lane: Emissions Tests and Car Inspections by State", f"Find out if your county needs an emissions test or car inspection, what it costs and where to go. {n(total)} stations from official state lists.", body, hero=hero)
+    page("/", "Inspection Lane: Emissions Tests and Car Inspections by State", f"Find out if your county needs an emissions test or car inspection, what it costs and where to go. {n(total)} stations from official state lists.", body, hero=hero, ld_more=geo.home_ld(site_data()))
 
 
 def state_table(label, key):
@@ -609,8 +615,8 @@ def guide_pages():
         gap = f'<p class="src">Not listed because the official pages we read don\'t say: {e(", ".join(sorted(missing)))}.</p>' if missing else ""
         s2 = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in src) + "</ul>" if src else ""
         others = chips([(f"/{g[0]}/", g[1]) for g in GUIDES if g[0] != sl] + [("/do-i-need-an-emissions-test/", "Do I need a test?")])
-        body = (f'<article class="guide"><h1>{e(h1)}</h1><p class="short">{e(short)}</p>{ad()}{before}{table}{gap}{after}{look if sl == "check-engine-light" else ""}<h2>Sources</h2><p>{"Each state page lists the official pages behind its row. " if col else ""}Checked {CHECKED_H}.</p>{s2}<h2>More help</h2>{others}</article>')
-        page(f"/{sl}/", title.replace("{YEAR}", str(YEAR)), desc, body, [("/guides/", "Help"), ("", menu)])
+        body = (f'<article class="guide"><h1>{e(h1)}</h1>{geo.guide_box(site_data(), sl, short)}{ad()}{before}{table}{gap}{after}{look if sl == "check-engine-light" else ""}<h2>Sources</h2><p>{"Each state page lists the official pages behind its row. " if col else ""}Checked {CHECKED_H}.</p>{s2}<h2>More help</h2>{others}</article>')
+        page(f"/{sl}/", title.replace("{YEAR}", str(YEAR)), desc, body, [("/guides/", "Help"), ("", menu)], ld_more=geo.guide_ld(site_data(), sl, h1, short))
     cards = "".join(f'<a href="/{g[0]}/"><b>{e(g[1])}</b><span>{e(g[5])}</span></a>' for g in GUIDES)
     page("/guides/", "Emissions Test and Car Inspection Help", "Short, sourced answers about emissions tests: cost, failing, exemptions, moving, check engine lights, electric, diesel and classic cars.",
          f'<h1>Help</h1><p class="short">Short answers, with the official rule for each state.</p><div class="cards"><a href="/do-i-need-an-emissions-test/"><b>Do I need a test?</b><span>Type your ZIP code and see.</span></a>{cards}<a href="{study.URL}"><b>Station study</b><span>Which states have the most inspection stations for their cars.</span></a></div>', [("", "Help")])
@@ -618,7 +624,7 @@ def guide_pages():
          f'<section class="lede"><div><h1>Do I need an emissions test?</h1><p>Type the ZIP code where your car is registered. That address usually decides it.</p><div class="hint">{LOCATE}<span id="where" role="status"></span></div></div></section><div id="result" role="status"></div>'
          f'<noscript><p>The ZIP checker needs JavaScript. <a href="/states/">Pick your state instead</a>.</p></noscript><section><h2>Or pick your state</h2>{tiles()}</section>'
          f'<section><h2>What usually decides it</h2><ul><li><b>Where the car is registered.</b> Many states test only around their big cities.</li><li><b>Its model year.</b> The newest cars and the oldest ones are often <a href="/emissions-exemptions/">exempt</a>.</li>'
-         f'<li><b>What it runs on.</b> <a href="/electric-cars/">Electric cars</a> skip the emissions test, and <a href="/diesel-cars/">diesels</a> depend on the state.</li></ul><p class="src">ZIP to county matching uses U.S. Census Bureau 2020 ZIP code areas. A ZIP can cross county lines; when it does, we show each county.</p></section>', [("", "Do I need a test?")])
+         f'<li><b>What it runs on.</b> <a href="/electric-cars/">Electric cars</a> skip the emissions test, and <a href="/diesel-cars/">diesels</a> depend on the state.</li></ul><p class="src">ZIP to county matching uses U.S. Census Bureau 2020 ZIP code areas. A ZIP can cross county lines; when it does, we show each county.</p></section>', [("", "Do I need a test?")], ld_more=geo.checker_ld(site_data()))
 
 
 def code_url(code):
@@ -659,7 +665,7 @@ def code_pages():
 def states_index():
     def block(t, items):
         return f"<section><h2>{e(t)}</h2><ul class=\"links one\">" + "".join(f"<li>{link(state_url(s['code']), s['name'])}<span>{e(s['ans'])}</span></li>" for s in sorted(items, key=lambda s: s["name"])) + "</ul></section>"
-    body = (f'<section class="mapsec"><div><h1>Car inspection rules by state</h1><p>{NSTATES} states and D.C. require an emissions test, a safety inspection or both, at least in some counties. Idaho and New Hampshire dropped theirs.</p></div><div>{tiles()}</div></section>'
+    body = (f'<section class="mapsec"><div><h1>Car inspection rules by state</h1><p>{NSTATES} states and D.C. require an emissions test, a safety inspection or both, at least in some counties. Idaho and New Hampshire dropped theirs.</p></div><div>{tiles()}</div></section><section>{geo.states_box(site_data())}</section>'
             + block("Emissions test", [s for s in ACTIVE if s["kind"] == "emissions"]) + block("Safety and emissions", [s for s in ACTIVE if s["kind"] == "both"]) + block("Safety only", [s for s in ACTIVE if s["kind"] == "safety"])
             + block("Recently ended", [s for s in STATES if s["kind"] == "ended"])
             + f"<section><h2>No program</h2>{chips([(state_url(k), v) for k, v in sorted(NONE.items(), key=lambda x: x[1])])}<p class=\"src\">Source: {link(NONE_SRC[1], NONE_SRC[0])}</p></section>")
@@ -702,8 +708,8 @@ def text_pages():
 <h2>Links</h2><p>Directions open Google Maps, which has its own privacy policy.</p><h2>Maps and your location</h2><p>Station maps load their images from OpenStreetMap when the map comes into view, so its servers see your IP address (<a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">their privacy policy</a>). “Use my location” and “Closest to me” ask your browser for your location. It's used on your device and never sent to us.</p><h2>Questions</h2><p>{mail}. Last updated {CHECKED_H}.</p>"""),
     ]
     for u, h, d, b in T:
-        page(u, h, d, f'<article class="guide"><h1>{e(h)}</h1>{b}</article>', [("", h)])
-    page(study.URL, study.TITLE, study.DESC, study.page(state_url, mail), [("", "Station study")], image=f"{study.URL}chart.png")
+        page(u, h, d, f'<article class="guide"><h1>{e(h)}</h1>{b}</article>', [("", h)], ld_more=geo.lists_ld(site_data()) if u == "/methodology/" else "")
+    page(study.URL, study.TITLE, study.DESC, study.page(state_url, mail), [("", "Station study")], image=f"{study.URL}chart.png", ld_more=geo.study_ld(site_data()))
     page("/404.html", "Page not found", "This page doesn't exist.", '<article class="guide"><h1>That page isn\'t here.</h1><p class="short">Try the search above, or <a href="/states/">pick your state</a>.</p></article>', index=False)
 
 
@@ -861,7 +867,7 @@ def lastmod():
     for u, (h, idx) in pages.items():
         if not idx:
             continue
-        said = re.sub(r"checked [A-Z][a-z]{2} \d{1,2}, \d{4}", "", h[h.index("<main"):h.index("<footer>")])  # a new reading date alone is not a change
+        said = re.sub(r"(?:checked|last verified) [A-Z][a-z]{2} \d{1,2}, \d{4}", "", h[h.index("<main"):h.index("<footer>")])  # a new reading date alone is not a change
         fp = hashlib.sha256(re.search(r"<title>.*?</title>|", h).group().encode() + said.encode()).hexdigest()[:12]
         new[u] = old[u] if u in old and old[u][0] == fp else [fp, TODAY]
     gone = ROOT / "data" / "gone.json"  # pages that were published once and no longer have enough stations
@@ -906,7 +912,8 @@ def build():
     data_files()
     mod = lastmod()
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{v[1]}</lastmod></url>\n" for u, v in mod.items()) + "</urlset>\n")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    (DIST / "robots.txt").write_text(geo.robots(site_data()))
+    (DIST / "llms.txt").write_text(geo.llms(site_data()), encoding="utf-8")
     (DIST / "ads.txt").write_text(f"google.com, {ADSENSE}, DIRECT, f08c47fec0942fa0\n")
     (DIST / f"{INDEXNOW}.txt").write_text(INDEXNOW)
     (DIST / "hashes.json").write_text(json.dumps({u: v[0] for u, v in mod.items()}))
