@@ -166,7 +166,7 @@ def answer(st, county=None, more=None, text=None, fee=None):
     src = BY[st]["src"][0] if st in BY else NONE_SRC
     m = f" {link(*more)}" if more else ""
     return (f'<div class="answer {v}"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1C1B19"/><g fill="none" stroke="#FFD23F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">{ICON[v]}</g></svg>'
-            f'<div><b class="v">{e(head)}</b><p>{e(text)}{m}</p>{fee_line(fee)}<p class="src">From {link(src[1], src[0])} · checked {CHECKED_H}</p></div></div>')
+            f'<div><b class="v">{e(head)}</b><p>{e(text)}{m}</p>{fee_line(fee)}<p class="src">From {link(src[1], src[0])} · checked {day(BY[st]["checked"]) if st in BY else CHECKED_H}</p></div></div>')
 
 
 def row(i, r, st, show_city=False):
@@ -385,7 +385,7 @@ def metro_table(yes, part, no, st):
     lst = [("Needs the emissions test", yes)] + ([("Partly, by ZIP code", part)] if part else []) + [("Outside the testing area", no)]
     tbl = "".join(f"<div><h3>{t}</h3>{chips([(here.get(c, ''), cname(st, c)) for c in v])}</div>" for t, v in lst)
     note = f"<p>Outside the testing area you still need {s['name']}'s safety inspection.</p>" if s["kind"] == "both" else ""
-    return f'<section><h2>Is your county in?</h2><div class="three">{tbl}</div>{note}</section>'
+    return f'<section><h2>Is your {"parish" if st == "LA" else "county"} in?</h2><div class="three">{tbl}</div>{note}</section>'
 
 
 def metro_page(st, name, yes, part, no):
@@ -396,17 +396,21 @@ def metro_page(st, name, yes, part, no):
     if towns:
         table = '<section><h2>Stations by city</h2><ul class="links">' + "".join(f"<li>{link(c['url'], c['name'])}<span>{plural(len(c['rows']), 'station')}</span></li>" for c in towns) + "</ul></section>" + table
     find = s["find"]
+    no_list = f"We haven't found an official list of stations for {e(s['name'])}. Call a local inspection shop and ask if it does the emissions test before you go."
+    if st == "LA":  # the only list we could read was from 2017
+        no_list = f'The {link("https://www.deq.louisiana.gov/page/motor-vehicle-inspection-and-maintenance", "state DEQ page")} links to the official list of stations. We couldn\'t confirm how current it is, and shops do stop testing, so call before you go.'
     h1 = f"Emissions testing in {name}"
+    areas = "parishes" if st == "LA" else "counties"
     ans = (f'<div class="answer yes"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1C1B19"/><g fill="none" stroke="#FFD23F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">{ICON["yes"]}</g></svg>'
-           f'<div><b class="v">Yes, in {len(yes)} {dict(VA="localities", LA="parishes").get(st, "counties")} around {e(name)}.</b><p>It depends on where the car is registered. {e(s["freq"])}</p>{fee_line(price(st))}<p class="src">From {link(s["src"][0][1], s["src"][0][0])} · checked {CHECKED_H}</p></div></div>')
+           f'<div><b class="v">Yes, in {len(yes)} {dict(VA="localities", LA="parishes").get(st, "counties")} around {e(name)}.</b><p>It depends on where the car is registered. {e(s["freq"])}</p>{fee_line(price(st))}<p class="src">From {link(s["src"][0][1], s["src"][0][0])} · checked {day(s["checked"])}</p></div></div>')
     if len(yes) == 1:
         ans = answer(st, yes[0])
     band = (f'<section class="band"><div><h2>Find a station</h2><p>{e(s["name"])} keeps its own live station finder{", handy to confirm a station is still active" if st in stations else ", so we send you straight there"}.</p></div>{link(find[1], find[0], "btn y")}</section>'
-            if find else f'<section><h2>Find a station</h2><p>We haven\'t found an official list of stations for {e(s["name"])}. Call a local inspection shop and ask if it does the emissions test before you go.</p></section>')
-    body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>Which counties need the test, what it costs and where to book it.</p></div>{ans}</section>{alert(st)}{ad()}'
+            if find else f'<section><h2>Find a station</h2><p>{no_list}</p></section>')
+    body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>Which {areas} need the test, what it costs and where to book it.</p></div>{ans}</section>{alert(st)}{ad()}'
             f'{table}'
             f'{band}{know(st, name, yes[0] if len(yes) == 1 else "")}')
-    page(f"{state_url(st)}{slug(name)}/", f"Emissions Testing in {name}: Counties, Cost, Rules (2026)", f"Which counties around {name} need an emissions test, what it costs, who is exempt and the official {s['name']} station finder.", body,
+    page(f"{state_url(st)}{slug(name)}/", f"Emissions Testing in {name}: {areas.capitalize()}, Cost, Rules ({2027 if st == 'LA' else 2026})", f"Which {areas} around {name} need an emissions test, what it costs, who is exempt and the official {s['name']} station finder.", body,
          [(state_url(st), s["name"]), ("", name)])
 
 
@@ -426,6 +430,8 @@ def state_page(s):
         h1, title = f"{name} car inspection and emissions test", f"{name} Inspection and Emissions 2026: Rules, Cost"
     elif st == "CA":
         h1, title = "California smog check", "California Smog Check 2026: Who Needs It, Cost, Stations"
+    elif st == "LA":
+        h1, title = "Louisiana inspection sticker and emissions test", "Louisiana Inspection Sticker 2027: Emissions Parishes, Cost"
     else:
         h1, title = f"Emissions testing in {where}", f"{where} Emissions Testing 2026: Counties, Cost, Exemptions" if s["counties"] else f"{where} Emissions Testing 2026: Rules, Cost, Exemptions"
     secs = []
@@ -449,7 +455,7 @@ def state_page(s):
     if mine or metros:
         top = sorted(mine, key=lambda c: (-len(c["rows"]), c["name"]))
         items = "".join(f"<li>{link(c['url'], c['name'])}<span>{plural(len(c['rows']), 'station')}</span></li>" for c in top[:30])
-        items += "".join(f"<li>{link(f'{u}{slug(m[1])}/', m[1])}<span>Counties and rules</span></li>" for m in metros)
+        items += "".join(f"<li>{link(f'{u}{slug(m[1])}/', m[1])}<span>{"Parishes" if st == "LA" else "Counties"} and rules</span></li>" for m in metros)
         more = f'<details><summary>All {len(top)} cities</summary>{chips([(c["url"], c["name"]) for c in sorted(top, key=lambda c: c["name"])])}</details>' if len(top) > 30 else ""
         st_sec += f'<section id="stations"><h2>{"Stations by city" if mine else "By area"}</h2>{f"<p>{n(total)} {"emissions stations" if st == "VA" else "stations"} on the official list.</p>" if mine else ""}<ul class="links">{items}</ul>{more}</section>'
     small = sorted((r for r in stations.get(st, []) if not cities[st, r["city"]]["page"]), key=lambda r: (r["city"], r["name"])) if st in NETWORK else []
@@ -465,7 +471,7 @@ def state_page(s):
         st_sec += f'<section class="band"{"" if mine or metros else " id=stations"}><div><h2>Find {"an emissions" if st == "VA" else "a"} station</h2><p>{e(where)} keeps its own live {"finder for emissions stations" if st == "VA" else "station finder"}.</p></div>{link(s["find"][1], s["find"][0], "btn y")}</section>'
     srcs = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in s["src"]) + "</ul>"
     body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>{e(s["lead"])}</p></div>{answer(st, text=short, fee="" if s["kind"] == "ended" else s["cost_short"] or price(st))}</section>{alert(st)}{f"<nav class=toc aria-label=Sections>{toc}</nav>" if toc else ""}{ad()}'
-            f'{st_sec if mine and total > 100 else ""}<div class="rules">{rules}</div>{"" if mine and total > 100 else st_sec}<section id="sources"><h2>Sources</h2><p>Checked {CHECKED_H}. If a detail isn\'t here, the official pages didn\'t state it.</p>{srcs}</section>')
+            f'{st_sec if mine and total > 100 else ""}<div class="rules">{rules}</div>{"" if mine and total > 100 else st_sec}<section id="sources"><h2>Sources</h2><p>Checked {day(s["checked"])}. If a detail isn\'t here, the official pages didn\'t state it.</p>{srcs}</section>')
     desc = f"{s['ans']}. {s['lead']}"
     if s["cost_short"]:
         desc += f" Cost: {s['cost_short']}."

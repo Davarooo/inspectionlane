@@ -114,7 +114,7 @@ def verdict(st, county=None):
         return "yes", f"Safety yes, emissions no in {here}.", "Every 12 months. The state doesn't publish a list of safety stations: try a new car dealership, or a garage with the large white sign with blue lettering."
     if s["kind"] == "both":
         return "yes", f"Safety yes, emissions no in {here}.", s["lead"]
-    extra = " Commercial vehicles still need a safety inspection." if st == "TX" else " Diesels are different: parts of this county do test them, at a diesel station." if (st, county) == ("CO", "El Paso") else ""
+    extra = " Commercial vehicles still need a safety inspection." if st == "TX" else " The yearly inspection sticker ended on January 1, 2027. A $6 a year QR sticker comes with your registration instead." + (" New Orleans hadn't said what happens to its own brake tag in 2027 when we checked." if county == "Orleans" else "") if st == "LA" else " Diesels are different: parts of this county do test them, at a diesel station." if (st, county) == ("CO", "El Paso") else ""
     return "no", f"No emissions test in {here}.", f"{s['name']} only tests in some areas. {s['where']}{extra}"
 
 
