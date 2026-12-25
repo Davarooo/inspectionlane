@@ -166,5 +166,5 @@ def county_section(B, c):
         label = B.link(o["url"], B.cname(st, x)) if o["page"] else B.e(B.cname(st, x))
         items += f"<li>{label}<span>{B.plural(len(o['rows']), 'station')}{' · ' + note if note else ''}</span></li>"
     if items:
-        body += f'<h2 class="gap">Counties next to {B.e(here)}</h2><ul class="links">{items}</ul>'
+        body += f'<h2 class="gap">Counties next to {B.e(here)}</h2><ul class="links wide2">{items}</ul>'
     return f"<section>{body}</section>" if body else ""
