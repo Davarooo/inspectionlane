@@ -37,7 +37,7 @@ YEAR = 2027  # the year in the titles: raise it each January, after reading the 
 # Pages with their own local data go live in batches, to watch Search Console between one and the next: 1 = pages Google hadn't shown yet,
 # 2 = pages with impressions, 3 = pages with clicks and all of New York. Pages in no list of data/waves.json are batch 1. 0 puts every page back as it was.
 WAVE = int(os.environ.get("WAVE", 1))
-LAST_YEAR = {"CT", "NH", "OR"}  # titles stay one year behind until an official page confirms the detail TRASPASO.md lists for each
+LAST_YEAR = set()  # states whose titles stay one year behind until an official page confirms the new year
 
 
 def year(st=""):
@@ -648,7 +648,7 @@ def guide_pages():
         table = state_table(*col) if col else ""
         have = {s["code"] for s in ACTIVE if col and s[col[1]]}
         missing = [s["name"] for s in ACTIVE if col and s["code"] not in have]
-        gap = f'<p class="src">Not listed because the official pages we read don\'t say: {e(", ".join(sorted(missing)))}.</p>' if missing else ""
+        gap = f'<p class="src">Not listed because the official pages we read don\'t say: {e(", ".join(sorted(missing)).rstrip("."))}.</p>' if missing else ""
         s2 = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in src) + "</ul>" if src else ""
         others = chips([(f"/{g[0]}/", g[1]) for g in GUIDES if g[0] != sl] + [("/do-i-need-an-emissions-test/", "Do I need a test?")])
         body = (f'<article class="guide"><h1>{e(h1)}</h1>{geo.guide_box(site_data(), sl, short)}{ad()}{before}{table}{gap}{after}{look + (light_table() if renewed(code_url("P0420")) else "") if sl == "check-engine-light" else ""}<h2>Sources</h2><p>{"Each state page lists the official pages behind its row. " if col else ""}Checked {CHECKED_H}.</p>{s2}<h2>More help</h2>{others}</article>')
