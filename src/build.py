@@ -25,7 +25,7 @@ DIST = ROOT / "dist"
 SITE = "https://inspectionlane.com"
 NAME = "Inspection Lane"
 EMAIL = "calendars261@gmail.com"
-MAKER = "the Calendars team"  # who signs the site on /about/
+MAKER = "the Inspection Lane team"  # who signs the site on /about/
 ADS_ENABLED = False  # turn on only after AdSense approves the site
 ADSENSE = "pub-1997024368338369"
 CLOUDFLARE = "8042707b3f194eb39e8e027441008130"  # public token of Cloudflare Web Analytics; empty = visits are not measured
