@@ -287,7 +287,7 @@ def city_page(c):
         parts = ([plural(own, "official station") + hours] if own else []) + [plural(k, PARTNER[t]) for t, k in extra.most_common()]
         intro = f"{' and '.join(filter(None, [', '.join(parts[:-1]), parts[-1]]))} in {name}, plus the closest ones around it."
         around = [(km(c["pos"], p), r["name"], r) for r in stations[st] if r["city"] != name and r["type"] != "Diesel only" and (p := r["pos"] or (zips[r["zip"]][3:] if r["zip"] in zips else None))] if c["pos"] else []
-        others = [(d, r) for d, _, r in sorted(around, key=lambda x: x[:2])[:3 if renewed(c["url"]) else 5] if d <= 60]
+        others = [(d, r) for d, _, r in sorted(around, key=lambda x: x[:2])[:5] if d <= 60]
         lst = station_list(rows, st)
         if others:
             lst = lst.replace('<p class="src">', f'<h2 class="gap">Other stations near {e(name)}</h2><ol class="stations">' + "".join(row(total + i + 1, r, st, True, local.miles(d) if renewed(c["url"]) else "") for i, (d, r) in enumerate(others)) + '</ol><p class="src">', 1)
