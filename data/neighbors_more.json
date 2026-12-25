@@ -1,0 +1,2828 @@
+{
+ "CA": {
+  "Alameda": [
+   "Contra Costa",
+   "San Francisco",
+   "San Joaquin",
+   "San Mateo",
+   "Santa Clara",
+   "Stanislaus"
+  ],
+  "Amador": [
+   "Calaveras",
+   "El Dorado",
+   "Sacramento",
+   "San Joaquin"
+  ],
+  "Butte": [
+   "Colusa",
+   "Glenn",
+   "Plumas",
+   "Sutter",
+   "Tehama",
+   "Yuba"
+  ],
+  "Calaveras": [
+   "Amador",
+   "San Joaquin",
+   "Stanislaus",
+   "Tuolumne"
+  ],
+  "Colusa": [
+   "Butte",
+   "Glenn",
+   "Lake",
+   "Sutter",
+   "Yolo"
+  ],
+  "Contra Costa": [
+   "Alameda",
+   "Marin",
+   "Sacramento",
+   "San Francisco",
+   "San Joaquin",
+   "Solano"
+  ],
+  "Del Norte": [
+   "Humboldt",
+   "Siskiyou"
+  ],
+  "El Dorado": [
+   "Amador",
+   "Placer",
+   "Sacramento"
+  ],
+  "Fresno": [
+   "Inyo",
+   "Kings",
+   "Madera",
+   "Merced",
+   "Monterey",
+   "San Benito",
+   "Tulare"
+  ],
+  "Glenn": [
+   "Butte",
+   "Colusa",
+   "Lake",
+   "Mendocino",
+   "Tehama"
+  ],
+  "Humboldt": [
+   "Del Norte",
+   "Mendocino",
+   "Siskiyou"
+  ],
+  "Imperial": [
+   "Riverside",
+   "San Diego"
+  ],
+  "Inyo": [
+   "Fresno",
+   "Kern",
+   "San Bernardino",
+   "Tulare"
+  ],
+  "Kern": [
+   "Inyo",
+   "Kings",
+   "Los Angeles",
+   "San Bernardino",
+   "San Luis Obispo",
+   "Santa Barbara",
+   "Tulare",
+   "Ventura"
+  ],
+  "Kings": [
+   "Fresno",
+   "Kern",
+   "Monterey",
+   "San Luis Obispo",
+   "Tulare"
+  ],
+  "Lake": [
+   "Colusa",
+   "Glenn",
+   "Mendocino",
+   "Napa",
+   "Sonoma",
+   "Yolo"
+  ],
+  "Lassen": [
+   "Modoc",
+   "Plumas",
+   "Shasta"
+  ],
+  "Los Angeles": [
+   "Kern",
+   "Orange",
+   "San Bernardino",
+   "Ventura"
+  ],
+  "Madera": [
+   "Fresno",
+   "Merced",
+   "Tuolumne"
+  ],
+  "Marin": [
+   "Contra Costa",
+   "San Francisco",
+   "Sonoma"
+  ],
+  "Mendocino": [
+   "Glenn",
+   "Humboldt",
+   "Lake",
+   "Sonoma",
+   "Tehama"
+  ],
+  "Merced": [
+   "Fresno",
+   "Madera",
+   "San Benito",
+   "Santa Clara",
+   "Stanislaus"
+  ],
+  "Modoc": [
+   "Lassen",
+   "Shasta",
+   "Siskiyou"
+  ],
+  "Monterey": [
+   "Fresno",
+   "Kings",
+   "San Benito",
+   "San Luis Obispo",
+   "Santa Cruz"
+  ],
+  "Napa": [
+   "Lake",
+   "Solano",
+   "Sonoma",
+   "Yolo"
+  ],
+  "Nevada": [
+   "Placer",
+   "Yuba"
+  ],
+  "Orange": [
+   "Los Angeles",
+   "Riverside",
+   "San Bernardino",
+   "San Diego"
+  ],
+  "Placer": [
+   "El Dorado",
+   "Nevada",
+   "Sacramento",
+   "Sutter",
+   "Yuba"
+  ],
+  "Plumas": [
+   "Butte",
+   "Lassen",
+   "Shasta",
+   "Tehama",
+   "Yuba"
+  ],
+  "Riverside": [
+   "Imperial",
+   "Orange",
+   "San Bernardino",
+   "San Diego"
+  ],
+  "Sacramento": [
+   "Amador",
+   "Contra Costa",
+   "El Dorado",
+   "Placer",
+   "San Joaquin",
+   "Solano",
+   "Sutter",
+   "Yolo"
+  ],
+  "San Benito": [
+   "Fresno",
+   "Merced",
+   "Monterey",
+   "Santa Clara",
+   "Santa Cruz"
+  ],
+  "San Bernardino": [
+   "Inyo",
+   "Kern",
+   "Los Angeles",
+   "Orange",
+   "Riverside"
+  ],
+  "San Diego": [
+   "Imperial",
+   "Orange",
+   "Riverside"
+  ],
+  "San Francisco": [
+   "Alameda",
+   "Contra Costa",
+   "Marin",
+   "San Mateo"
+  ],
+  "San Joaquin": [
+   "Alameda",
+   "Amador",
+   "Calaveras",
+   "Contra Costa",
+   "Sacramento",
+   "Stanislaus"
+  ],
+  "San Luis Obispo": [
+   "Kern",
+   "Kings",
+   "Monterey",
+   "Santa Barbara"
+  ],
+  "San Mateo": [
+   "Alameda",
+   "San Francisco",
+   "Santa Clara",
+   "Santa Cruz"
+  ],
+  "Santa Barbara": [
+   "Kern",
+   "San Luis Obispo",
+   "Ventura"
+  ],
+  "Santa Clara": [
+   "Alameda",
+   "Merced",
+   "San Benito",
+   "San Mateo",
+   "Santa Cruz",
+   "Stanislaus"
+  ],
+  "Santa Cruz": [
+   "Monterey",
+   "San Benito",
+   "San Mateo",
+   "Santa Clara"
+  ],
+  "Shasta": [
+   "Lassen",
+   "Modoc",
+   "Plumas",
+   "Siskiyou",
+   "Tehama"
+  ],
+  "Siskiyou": [
+   "Del Norte",
+   "Humboldt",
+   "Modoc",
+   "Shasta"
+  ],
+  "Solano": [
+   "Contra Costa",
+   "Napa",
+   "Sacramento",
+   "Sonoma",
+   "Yolo"
+  ],
+  "Sonoma": [
+   "Lake",
+   "Marin",
+   "Mendocino",
+   "Napa",
+   "Solano"
+  ],
+  "Stanislaus": [
+   "Alameda",
+   "Calaveras",
+   "Merced",
+   "San Joaquin",
+   "Santa Clara",
+   "Tuolumne"
+  ],
+  "Sutter": [
+   "Butte",
+   "Colusa",
+   "Placer",
+   "Sacramento",
+   "Yolo",
+   "Yuba"
+  ],
+  "Tehama": [
+   "Butte",
+   "Glenn",
+   "Mendocino",
+   "Plumas",
+   "Shasta"
+  ],
+  "Tulare": [
+   "Fresno",
+   "Inyo",
+   "Kern",
+   "Kings"
+  ],
+  "Tuolumne": [
+   "Calaveras",
+   "Madera",
+   "Stanislaus"
+  ],
+  "Ventura": [
+   "Kern",
+   "Los Angeles",
+   "Santa Barbara"
+  ],
+  "Yolo": [
+   "Colusa",
+   "Lake",
+   "Napa",
+   "Sacramento",
+   "Solano",
+   "Sutter"
+  ],
+  "Yuba": [
+   "Butte",
+   "Nevada",
+   "Placer",
+   "Plumas",
+   "Sutter"
+  ]
+ },
+ "GA": {
+  "Bartow": [
+   "Cherokee",
+   "Cobb",
+   "Paulding"
+  ],
+  "Cherokee": [
+   "Bartow",
+   "Cobb",
+   "Forsyth",
+   "Fulton"
+  ],
+  "Clayton": [
+   "DeKalb",
+   "Fayette",
+   "Fulton",
+   "Henry"
+  ],
+  "Cobb": [
+   "Bartow",
+   "Cherokee",
+   "Douglas",
+   "Fulton",
+   "Paulding"
+  ],
+  "Coweta": [
+   "Fayette",
+   "Fulton"
+  ],
+  "DeKalb": [
+   "Clayton",
+   "Fulton",
+   "Gwinnett",
+   "Henry",
+   "Rockdale"
+  ],
+  "Douglas": [
+   "Cobb",
+   "Fulton",
+   "Paulding"
+  ],
+  "Fayette": [
+   "Clayton",
+   "Coweta",
+   "Fulton"
+  ],
+  "Forsyth": [
+   "Cherokee",
+   "Fulton",
+   "Gwinnett",
+   "Hall"
+  ],
+  "Fulton": [
+   "Cherokee",
+   "Clayton",
+   "Cobb",
+   "Coweta",
+   "DeKalb",
+   "Douglas",
+   "Fayette",
+   "Forsyth",
+   "Gwinnett"
+  ],
+  "Gwinnett": [
+   "DeKalb",
+   "Forsyth",
+   "Fulton",
+   "Hall",
+   "Rockdale",
+   "Walton"
+  ],
+  "Hall": [
+   "Forsyth",
+   "Gwinnett"
+  ],
+  "Henry": [
+   "Clayton",
+   "DeKalb",
+   "Rockdale"
+  ],
+  "Paulding": [
+   "Bartow",
+   "Cobb",
+   "Douglas"
+  ],
+  "Rockdale": [
+   "DeKalb",
+   "Gwinnett",
+   "Henry",
+   "Walton"
+  ],
+  "Walton": [
+   "Gwinnett",
+   "Rockdale"
+  ]
+ },
+ "MA": {
+  "Barnstable": [
+   "Bristol",
+   "Dukes",
+   "Plymouth"
+  ],
+  "Berkshire": [
+   "Franklin",
+   "Hampden",
+   "Hampshire"
+  ],
+  "Bristol": [
+   "Barnstable",
+   "Dukes",
+   "Norfolk",
+   "Plymouth"
+  ],
+  "Dukes": [
+   "Barnstable",
+   "Bristol",
+   "Nantucket"
+  ],
+  "Essex": [
+   "Middlesex",
+   "Suffolk"
+  ],
+  "Franklin": [
+   "Berkshire",
+   "Hampshire",
+   "Worcester"
+  ],
+  "Hampden": [
+   "Berkshire",
+   "Hampshire",
+   "Worcester"
+  ],
+  "Hampshire": [
+   "Berkshire",
+   "Franklin",
+   "Hampden",
+   "Worcester"
+  ],
+  "Middlesex": [
+   "Essex",
+   "Norfolk",
+   "Suffolk",
+   "Worcester"
+  ],
+  "Nantucket": [
+   "Dukes"
+  ],
+  "Norfolk": [
+   "Bristol",
+   "Middlesex",
+   "Plymouth",
+   "Suffolk",
+   "Worcester"
+  ],
+  "Plymouth": [
+   "Barnstable",
+   "Bristol",
+   "Norfolk",
+   "Suffolk"
+  ],
+  "Suffolk": [
+   "Essex",
+   "Middlesex",
+   "Norfolk",
+   "Plymouth"
+  ],
+  "Worcester": [
+   "Franklin",
+   "Hampden",
+   "Hampshire",
+   "Middlesex",
+   "Norfolk"
+  ]
+ },
+ "MO": {
+  "Adair": [
+   "Knox",
+   "Linn",
+   "Macon",
+   "Putnam",
+   "Schuyler",
+   "Scotland",
+   "Sullivan"
+  ],
+  "Andrew": [
+   "Buchanan",
+   "DeKalb",
+   "Gentry",
+   "Holt",
+   "Nodaway"
+  ],
+  "Atchison": [
+   "Holt",
+   "Nodaway"
+  ],
+  "Audrain": [
+   "Boone",
+   "Callaway",
+   "Monroe",
+   "Montgomery",
+   "Pike",
+   "Ralls",
+   "Randolph"
+  ],
+  "Barry": [
+   "Lawrence",
+   "McDonald",
+   "Newton",
+   "Stone"
+  ],
+  "Barton": [
+   "Cedar",
+   "Dade",
+   "Jasper",
+   "Vernon"
+  ],
+  "Bates": [
+   "Cass",
+   "Henry",
+   "St. Clair",
+   "Vernon"
+  ],
+  "Benton": [
+   "Camden",
+   "Henry",
+   "Hickory",
+   "Morgan",
+   "Pettis",
+   "St. Clair"
+  ],
+  "Bollinger": [
+   "Cape Girardeau",
+   "Madison",
+   "Perry",
+   "Stoddard",
+   "Wayne"
+  ],
+  "Boone": [
+   "Audrain",
+   "Callaway",
+   "Cole",
+   "Cooper",
+   "Howard",
+   "Moniteau",
+   "Randolph"
+  ],
+  "Buchanan": [
+   "Andrew",
+   "Clinton",
+   "DeKalb",
+   "Platte"
+  ],
+  "Butler": [
+   "Carter",
+   "Dunklin",
+   "Ripley",
+   "Stoddard",
+   "Wayne"
+  ],
+  "Caldwell": [
+   "Carroll",
+   "Clinton",
+   "Daviess",
+   "DeKalb",
+   "Livingston",
+   "Ray"
+  ],
+  "Callaway": [
+   "Audrain",
+   "Boone",
+   "Cole",
+   "Montgomery",
+   "Osage"
+  ],
+  "Camden": [
+   "Benton",
+   "Dallas",
+   "Hickory",
+   "Laclede",
+   "Miller",
+   "Morgan",
+   "Pulaski"
+  ],
+  "Cape Girardeau": [
+   "Bollinger",
+   "Perry",
+   "Scott",
+   "Stoddard"
+  ],
+  "Carroll": [
+   "Caldwell",
+   "Chariton",
+   "Lafayette",
+   "Livingston",
+   "Ray",
+   "Saline"
+  ],
+  "Carter": [
+   "Butler",
+   "Oregon",
+   "Reynolds",
+   "Ripley",
+   "Shannon",
+   "Wayne"
+  ],
+  "Cass": [
+   "Bates",
+   "Henry",
+   "Jackson",
+   "Johnson"
+  ],
+  "Cedar": [
+   "Barton",
+   "Dade",
+   "Polk",
+   "St. Clair",
+   "Vernon"
+  ],
+  "Chariton": [
+   "Carroll",
+   "Howard",
+   "Linn",
+   "Livingston",
+   "Macon",
+   "Randolph",
+   "Saline"
+  ],
+  "Christian": [
+   "Douglas",
+   "Greene",
+   "Lawrence",
+   "Stone",
+   "Taney",
+   "Webster"
+  ],
+  "Clark": [
+   "Knox",
+   "Lewis",
+   "Scotland"
+  ],
+  "Clay": [
+   "Clinton",
+   "Jackson",
+   "Platte",
+   "Ray"
+  ],
+  "Clinton": [
+   "Buchanan",
+   "Caldwell",
+   "Clay",
+   "DeKalb",
+   "Platte",
+   "Ray"
+  ],
+  "Cole": [
+   "Boone",
+   "Callaway",
+   "Miller",
+   "Moniteau",
+   "Osage"
+  ],
+  "Cooper": [
+   "Boone",
+   "Howard",
+   "Moniteau",
+   "Morgan",
+   "Pettis",
+   "Saline"
+  ],
+  "Crawford": [
+   "Dent",
+   "Franklin",
+   "Gasconade",
+   "Iron",
+   "Phelps",
+   "Washington"
+  ],
+  "Dade": [
+   "Barton",
+   "Cedar",
+   "Greene",
+   "Jasper",
+   "Lawrence",
+   "Polk"
+  ],
+  "Dallas": [
+   "Camden",
+   "Greene",
+   "Hickory",
+   "Laclede",
+   "Polk",
+   "Webster"
+  ],
+  "Daviess": [
+   "Caldwell",
+   "DeKalb",
+   "Gentry",
+   "Grundy",
+   "Harrison",
+   "Livingston"
+  ],
+  "DeKalb": [
+   "Andrew",
+   "Buchanan",
+   "Caldwell",
+   "Clinton",
+   "Daviess",
+   "Gentry"
+  ],
+  "Dent": [
+   "Crawford",
+   "Iron",
+   "Phelps",
+   "Reynolds",
+   "Shannon",
+   "Texas"
+  ],
+  "Douglas": [
+   "Christian",
+   "Howell",
+   "Ozark",
+   "Taney",
+   "Texas",
+   "Webster",
+   "Wright"
+  ],
+  "Dunklin": [
+   "Butler",
+   "New Madrid",
+   "Pemiscot",
+   "Stoddard"
+  ],
+  "Franklin": [
+   "Crawford",
+   "Gasconade",
+   "Jefferson",
+   "St. Charles",
+   "St. Louis",
+   "Warren",
+   "Washington"
+  ],
+  "Gasconade": [
+   "Crawford",
+   "Franklin",
+   "Maries",
+   "Montgomery",
+   "Osage",
+   "Phelps",
+   "Warren"
+  ],
+  "Gentry": [
+   "Andrew",
+   "Daviess",
+   "DeKalb",
+   "Harrison",
+   "Nodaway",
+   "Worth"
+  ],
+  "Greene": [
+   "Christian",
+   "Dade",
+   "Dallas",
+   "Lawrence",
+   "Polk",
+   "Webster"
+  ],
+  "Grundy": [
+   "Daviess",
+   "Harrison",
+   "Linn",
+   "Livingston",
+   "Mercer",
+   "Sullivan"
+  ],
+  "Harrison": [
+   "Daviess",
+   "Gentry",
+   "Grundy",
+   "Mercer",
+   "Worth"
+  ],
+  "Henry": [
+   "Bates",
+   "Benton",
+   "Cass",
+   "Johnson",
+   "Pettis",
+   "St. Clair"
+  ],
+  "Hickory": [
+   "Benton",
+   "Camden",
+   "Dallas",
+   "Polk",
+   "St. Clair"
+  ],
+  "Holt": [
+   "Andrew",
+   "Atchison",
+   "Nodaway"
+  ],
+  "Howard": [
+   "Boone",
+   "Chariton",
+   "Cooper",
+   "Randolph",
+   "Saline"
+  ],
+  "Howell": [
+   "Douglas",
+   "Oregon",
+   "Ozark",
+   "Shannon",
+   "Texas"
+  ],
+  "Iron": [
+   "Crawford",
+   "Dent",
+   "Madison",
+   "Reynolds",
+   "St. Francois",
+   "Washington",
+   "Wayne"
+  ],
+  "Jackson": [
+   "Cass",
+   "Clay",
+   "Johnson",
+   "Lafayette",
+   "Ray"
+  ],
+  "Jasper": [
+   "Barton",
+   "Dade",
+   "Lawrence",
+   "Newton"
+  ],
+  "Jefferson": [
+   "Franklin",
+   "St. Francois",
+   "St. Louis",
+   "Ste. Genevieve",
+   "Washington"
+  ],
+  "Johnson": [
+   "Cass",
+   "Henry",
+   "Jackson",
+   "Lafayette",
+   "Pettis"
+  ],
+  "Knox": [
+   "Adair",
+   "Clark",
+   "Lewis",
+   "Macon",
+   "Scotland",
+   "Shelby"
+  ],
+  "Laclede": [
+   "Camden",
+   "Dallas",
+   "Pulaski",
+   "Texas",
+   "Webster",
+   "Wright"
+  ],
+  "Lafayette": [
+   "Carroll",
+   "Jackson",
+   "Johnson",
+   "Pettis",
+   "Ray",
+   "Saline"
+  ],
+  "Lawrence": [
+   "Barry",
+   "Christian",
+   "Dade",
+   "Greene",
+   "Jasper",
+   "Newton",
+   "Stone"
+  ],
+  "Lewis": [
+   "Clark",
+   "Knox",
+   "Marion",
+   "Shelby"
+  ],
+  "Lincoln": [
+   "Montgomery",
+   "Pike",
+   "St. Charles",
+   "Warren"
+  ],
+  "Linn": [
+   "Adair",
+   "Chariton",
+   "Grundy",
+   "Livingston",
+   "Macon",
+   "Sullivan"
+  ],
+  "Livingston": [
+   "Caldwell",
+   "Carroll",
+   "Chariton",
+   "Daviess",
+   "Grundy",
+   "Linn"
+  ],
+  "Macon": [
+   "Adair",
+   "Chariton",
+   "Knox",
+   "Linn",
+   "Monroe",
+   "Randolph",
+   "Shelby"
+  ],
+  "Madison": [
+   "Bollinger",
+   "Iron",
+   "Perry",
+   "St. Francois",
+   "Wayne"
+  ],
+  "Maries": [
+   "Gasconade",
+   "Miller",
+   "Osage",
+   "Phelps",
+   "Pulaski"
+  ],
+  "Marion": [
+   "Lewis",
+   "Monroe",
+   "Ralls",
+   "Shelby"
+  ],
+  "McDonald": [
+   "Barry",
+   "Newton"
+  ],
+  "Mercer": [
+   "Grundy",
+   "Harrison",
+   "Putnam",
+   "Sullivan"
+  ],
+  "Miller": [
+   "Camden",
+   "Cole",
+   "Maries",
+   "Moniteau",
+   "Morgan",
+   "Osage",
+   "Pulaski"
+  ],
+  "Mississippi": [
+   "New Madrid",
+   "Scott"
+  ],
+  "Moniteau": [
+   "Boone",
+   "Cole",
+   "Cooper",
+   "Miller",
+   "Morgan"
+  ],
+  "Monroe": [
+   "Audrain",
+   "Macon",
+   "Marion",
+   "Ralls",
+   "Randolph",
+   "Shelby"
+  ],
+  "Montgomery": [
+   "Audrain",
+   "Callaway",
+   "Gasconade",
+   "Lincoln",
+   "Osage",
+   "Pike",
+   "Warren"
+  ],
+  "Morgan": [
+   "Benton",
+   "Camden",
+   "Cooper",
+   "Miller",
+   "Moniteau",
+   "Pettis"
+  ],
+  "New Madrid": [
+   "Dunklin",
+   "Mississippi",
+   "Pemiscot",
+   "Scott",
+   "Stoddard"
+  ],
+  "Newton": [
+   "Barry",
+   "Jasper",
+   "Lawrence",
+   "McDonald"
+  ],
+  "Nodaway": [
+   "Andrew",
+   "Atchison",
+   "Gentry",
+   "Holt",
+   "Worth"
+  ],
+  "Oregon": [
+   "Carter",
+   "Howell",
+   "Ripley",
+   "Shannon"
+  ],
+  "Osage": [
+   "Callaway",
+   "Cole",
+   "Gasconade",
+   "Maries",
+   "Miller",
+   "Montgomery"
+  ],
+  "Ozark": [
+   "Douglas",
+   "Howell",
+   "Taney"
+  ],
+  "Pemiscot": [
+   "Dunklin",
+   "New Madrid"
+  ],
+  "Perry": [
+   "Bollinger",
+   "Cape Girardeau",
+   "Madison",
+   "St. Francois",
+   "Ste. Genevieve"
+  ],
+  "Pettis": [
+   "Benton",
+   "Cooper",
+   "Henry",
+   "Johnson",
+   "Lafayette",
+   "Morgan",
+   "Saline"
+  ],
+  "Phelps": [
+   "Crawford",
+   "Dent",
+   "Gasconade",
+   "Maries",
+   "Pulaski",
+   "Texas"
+  ],
+  "Pike": [
+   "Audrain",
+   "Lincoln",
+   "Montgomery",
+   "Ralls"
+  ],
+  "Platte": [
+   "Buchanan",
+   "Clay",
+   "Clinton"
+  ],
+  "Polk": [
+   "Cedar",
+   "Dade",
+   "Dallas",
+   "Greene",
+   "Hickory",
+   "St. Clair"
+  ],
+  "Pulaski": [
+   "Camden",
+   "Laclede",
+   "Maries",
+   "Miller",
+   "Phelps",
+   "Texas"
+  ],
+  "Putnam": [
+   "Adair",
+   "Mercer",
+   "Schuyler",
+   "Sullivan"
+  ],
+  "Ralls": [
+   "Audrain",
+   "Marion",
+   "Monroe",
+   "Pike"
+  ],
+  "Randolph": [
+   "Audrain",
+   "Boone",
+   "Chariton",
+   "Howard",
+   "Macon",
+   "Monroe"
+  ],
+  "Ray": [
+   "Caldwell",
+   "Carroll",
+   "Clay",
+   "Clinton",
+   "Jackson",
+   "Lafayette"
+  ],
+  "Reynolds": [
+   "Carter",
+   "Dent",
+   "Iron",
+   "Shannon",
+   "Wayne"
+  ],
+  "Ripley": [
+   "Butler",
+   "Carter",
+   "Oregon"
+  ],
+  "Saline": [
+   "Carroll",
+   "Chariton",
+   "Cooper",
+   "Howard",
+   "Lafayette",
+   "Pettis"
+  ],
+  "Schuyler": [
+   "Adair",
+   "Putnam",
+   "Scotland"
+  ],
+  "Scotland": [
+   "Adair",
+   "Clark",
+   "Knox",
+   "Schuyler"
+  ],
+  "Scott": [
+   "Cape Girardeau",
+   "Mississippi",
+   "New Madrid",
+   "Stoddard"
+  ],
+  "Shannon": [
+   "Carter",
+   "Dent",
+   "Howell",
+   "Oregon",
+   "Reynolds",
+   "Texas"
+  ],
+  "Shelby": [
+   "Knox",
+   "Lewis",
+   "Macon",
+   "Marion",
+   "Monroe"
+  ],
+  "St. Charles": [
+   "Franklin",
+   "Lincoln",
+   "St. Louis",
+   "Warren"
+  ],
+  "St. Clair": [
+   "Bates",
+   "Benton",
+   "Cedar",
+   "Henry",
+   "Hickory",
+   "Polk",
+   "Vernon"
+  ],
+  "St. Francois": [
+   "Iron",
+   "Jefferson",
+   "Madison",
+   "Perry",
+   "Ste. Genevieve",
+   "Washington"
+  ],
+  "St. Louis": [
+   "Franklin",
+   "Jefferson",
+   "St. Charles"
+  ],
+  "Ste. Genevieve": [
+   "Jefferson",
+   "Perry",
+   "St. Francois"
+  ],
+  "Stoddard": [
+   "Bollinger",
+   "Butler",
+   "Cape Girardeau",
+   "Dunklin",
+   "New Madrid",
+   "Scott",
+   "Wayne"
+  ],
+  "Stone": [
+   "Barry",
+   "Christian",
+   "Lawrence",
+   "Taney"
+  ],
+  "Sullivan": [
+   "Adair",
+   "Grundy",
+   "Linn",
+   "Mercer",
+   "Putnam"
+  ],
+  "Taney": [
+   "Christian",
+   "Douglas",
+   "Ozark",
+   "Stone"
+  ],
+  "Texas": [
+   "Dent",
+   "Douglas",
+   "Howell",
+   "Laclede",
+   "Phelps",
+   "Pulaski",
+   "Shannon",
+   "Wright"
+  ],
+  "Vernon": [
+   "Barton",
+   "Bates",
+   "Cedar",
+   "St. Clair"
+  ],
+  "Warren": [
+   "Franklin",
+   "Gasconade",
+   "Lincoln",
+   "Montgomery",
+   "St. Charles"
+  ],
+  "Washington": [
+   "Crawford",
+   "Franklin",
+   "Iron",
+   "Jefferson",
+   "St. Francois"
+  ],
+  "Wayne": [
+   "Bollinger",
+   "Butler",
+   "Carter",
+   "Iron",
+   "Madison",
+   "Reynolds",
+   "Stoddard"
+  ],
+  "Webster": [
+   "Christian",
+   "Dallas",
+   "Douglas",
+   "Greene",
+   "Laclede",
+   "Wright"
+  ],
+  "Worth": [
+   "Gentry",
+   "Harrison",
+   "Nodaway"
+  ],
+  "Wright": [
+   "Douglas",
+   "Laclede",
+   "Texas",
+   "Webster"
+  ]
+ },
+ "NC": {
+  "Alamance": [
+   "Caswell",
+   "Chatham",
+   "Guilford",
+   "Orange",
+   "Randolph",
+   "Rockingham"
+  ],
+  "Alexander": [
+   "Caldwell",
+   "Catawba",
+   "Iredell",
+   "Wilkes"
+  ],
+  "Alleghany": [
+   "Ashe",
+   "Surry",
+   "Wilkes"
+  ],
+  "Anson": [
+   "Richmond",
+   "Stanly",
+   "Union"
+  ],
+  "Ashe": [
+   "Alleghany",
+   "Watauga",
+   "Wilkes"
+  ],
+  "Avery": [
+   "Burke",
+   "Caldwell",
+   "McDowell",
+   "Mitchell",
+   "Watauga"
+  ],
+  "Beaufort": [
+   "Craven",
+   "Hyde",
+   "Martin",
+   "Pamlico",
+   "Pitt",
+   "Washington"
+  ],
+  "Bertie": [
+   "Chowan",
+   "Halifax",
+   "Hertford",
+   "Martin",
+   "Northampton",
+   "Washington"
+  ],
+  "Bladen": [
+   "Columbus",
+   "Cumberland",
+   "Pender",
+   "Robeson",
+   "Sampson"
+  ],
+  "Brunswick": [
+   "Columbus",
+   "New Hanover",
+   "Pender"
+  ],
+  "Buncombe": [
+   "Haywood",
+   "Henderson",
+   "Madison",
+   "McDowell",
+   "Rutherford",
+   "Yancey"
+  ],
+  "Burke": [
+   "Avery",
+   "Caldwell",
+   "Catawba",
+   "Cleveland",
+   "Lincoln",
+   "McDowell",
+   "Rutherford"
+  ],
+  "Cabarrus": [
+   "Iredell",
+   "Mecklenburg",
+   "Rowan",
+   "Stanly",
+   "Union"
+  ],
+  "Caldwell": [
+   "Alexander",
+   "Avery",
+   "Burke",
+   "Catawba",
+   "Watauga",
+   "Wilkes"
+  ],
+  "Camden": [
+   "Currituck",
+   "Gates",
+   "Pasquotank",
+   "Tyrrell"
+  ],
+  "Carteret": [
+   "Craven",
+   "Hyde",
+   "Jones",
+   "Onslow",
+   "Pamlico"
+  ],
+  "Caswell": [
+   "Alamance",
+   "Orange",
+   "Person",
+   "Rockingham"
+  ],
+  "Catawba": [
+   "Alexander",
+   "Burke",
+   "Caldwell",
+   "Iredell",
+   "Lincoln"
+  ],
+  "Chatham": [
+   "Alamance",
+   "Durham",
+   "Harnett",
+   "Lee",
+   "Moore",
+   "Orange",
+   "Randolph",
+   "Wake"
+  ],
+  "Cherokee": [
+   "Clay",
+   "Graham",
+   "Macon"
+  ],
+  "Chowan": [
+   "Bertie",
+   "Gates",
+   "Hertford",
+   "Perquimans",
+   "Washington"
+  ],
+  "Clay": [
+   "Cherokee",
+   "Macon"
+  ],
+  "Cleveland": [
+   "Burke",
+   "Gaston",
+   "Lincoln",
+   "Rutherford"
+  ],
+  "Columbus": [
+   "Bladen",
+   "Brunswick",
+   "Pender",
+   "Robeson"
+  ],
+  "Craven": [
+   "Beaufort",
+   "Carteret",
+   "Jones",
+   "Lenoir",
+   "Pamlico",
+   "Pitt"
+  ],
+  "Cumberland": [
+   "Bladen",
+   "Harnett",
+   "Hoke",
+   "Moore",
+   "Robeson",
+   "Sampson"
+  ],
+  "Currituck": [
+   "Camden",
+   "Dare",
+   "Tyrrell"
+  ],
+  "Dare": [
+   "Currituck",
+   "Hyde",
+   "Tyrrell"
+  ],
+  "Davidson": [
+   "Davie",
+   "Forsyth",
+   "Guilford",
+   "Montgomery",
+   "Randolph",
+   "Rowan",
+   "Stanly"
+  ],
+  "Davie": [
+   "Davidson",
+   "Forsyth",
+   "Iredell",
+   "Rowan",
+   "Yadkin"
+  ],
+  "Duplin": [
+   "Jones",
+   "Lenoir",
+   "Onslow",
+   "Pender",
+   "Sampson",
+   "Wayne"
+  ],
+  "Durham": [
+   "Chatham",
+   "Granville",
+   "Orange",
+   "Person",
+   "Wake"
+  ],
+  "Edgecombe": [
+   "Halifax",
+   "Martin",
+   "Nash",
+   "Pitt",
+   "Wilson"
+  ],
+  "Forsyth": [
+   "Davidson",
+   "Davie",
+   "Guilford",
+   "Stokes",
+   "Surry",
+   "Yadkin"
+  ],
+  "Franklin": [
+   "Granville",
+   "Nash",
+   "Vance",
+   "Wake",
+   "Warren"
+  ],
+  "Gaston": [
+   "Cleveland",
+   "Lincoln",
+   "Mecklenburg"
+  ],
+  "Gates": [
+   "Camden",
+   "Chowan",
+   "Hertford",
+   "Pasquotank",
+   "Perquimans"
+  ],
+  "Graham": [
+   "Cherokee",
+   "Macon",
+   "Swain"
+  ],
+  "Granville": [
+   "Durham",
+   "Franklin",
+   "Person",
+   "Vance",
+   "Wake"
+  ],
+  "Greene": [
+   "Lenoir",
+   "Pitt",
+   "Wayne",
+   "Wilson"
+  ],
+  "Guilford": [
+   "Alamance",
+   "Davidson",
+   "Forsyth",
+   "Randolph",
+   "Rockingham"
+  ],
+  "Halifax": [
+   "Bertie",
+   "Edgecombe",
+   "Martin",
+   "Nash",
+   "Northampton",
+   "Warren"
+  ],
+  "Harnett": [
+   "Chatham",
+   "Cumberland",
+   "Johnston",
+   "Lee",
+   "Moore",
+   "Sampson",
+   "Wake"
+  ],
+  "Haywood": [
+   "Buncombe",
+   "Jackson",
+   "Madison",
+   "Swain",
+   "Transylvania"
+  ],
+  "Henderson": [
+   "Buncombe",
+   "Polk",
+   "Rutherford",
+   "Transylvania"
+  ],
+  "Hertford": [
+   "Bertie",
+   "Chowan",
+   "Gates",
+   "Northampton"
+  ],
+  "Hoke": [
+   "Cumberland",
+   "Moore",
+   "Robeson",
+   "Scotland"
+  ],
+  "Hyde": [
+   "Beaufort",
+   "Carteret",
+   "Dare",
+   "Pamlico",
+   "Tyrrell",
+   "Washington"
+  ],
+  "Iredell": [
+   "Alexander",
+   "Cabarrus",
+   "Catawba",
+   "Davie",
+   "Lincoln",
+   "Mecklenburg",
+   "Rowan",
+   "Wilkes",
+   "Yadkin"
+  ],
+  "Jackson": [
+   "Haywood",
+   "Macon",
+   "Swain",
+   "Transylvania"
+  ],
+  "Johnston": [
+   "Harnett",
+   "Nash",
+   "Sampson",
+   "Wake",
+   "Wayne",
+   "Wilson"
+  ],
+  "Jones": [
+   "Carteret",
+   "Craven",
+   "Duplin",
+   "Lenoir",
+   "Onslow"
+  ],
+  "Lee": [
+   "Chatham",
+   "Harnett",
+   "Moore"
+  ],
+  "Lenoir": [
+   "Craven",
+   "Duplin",
+   "Greene",
+   "Jones",
+   "Pitt",
+   "Wayne"
+  ],
+  "Lincoln": [
+   "Burke",
+   "Catawba",
+   "Cleveland",
+   "Gaston",
+   "Iredell",
+   "Mecklenburg"
+  ],
+  "Macon": [
+   "Cherokee",
+   "Clay",
+   "Graham",
+   "Jackson",
+   "Swain"
+  ],
+  "Madison": [
+   "Buncombe",
+   "Haywood",
+   "Yancey"
+  ],
+  "Martin": [
+   "Beaufort",
+   "Bertie",
+   "Edgecombe",
+   "Halifax",
+   "Pitt",
+   "Washington"
+  ],
+  "McDowell": [
+   "Avery",
+   "Buncombe",
+   "Burke",
+   "Mitchell",
+   "Rutherford",
+   "Yancey"
+  ],
+  "Mecklenburg": [
+   "Cabarrus",
+   "Gaston",
+   "Iredell",
+   "Lincoln",
+   "Union"
+  ],
+  "Mitchell": [
+   "Avery",
+   "McDowell",
+   "Yancey"
+  ],
+  "Montgomery": [
+   "Davidson",
+   "Moore",
+   "Randolph",
+   "Richmond",
+   "Stanly"
+  ],
+  "Moore": [
+   "Chatham",
+   "Cumberland",
+   "Harnett",
+   "Hoke",
+   "Lee",
+   "Montgomery",
+   "Randolph",
+   "Richmond"
+  ],
+  "Nash": [
+   "Edgecombe",
+   "Franklin",
+   "Halifax",
+   "Johnston",
+   "Wilson"
+  ],
+  "New Hanover": [
+   "Brunswick",
+   "Pender"
+  ],
+  "Northampton": [
+   "Bertie",
+   "Halifax",
+   "Hertford",
+   "Warren"
+  ],
+  "Onslow": [
+   "Carteret",
+   "Duplin",
+   "Jones",
+   "Pender"
+  ],
+  "Orange": [
+   "Alamance",
+   "Caswell",
+   "Chatham",
+   "Durham",
+   "Person"
+  ],
+  "Pamlico": [
+   "Beaufort",
+   "Carteret",
+   "Craven",
+   "Hyde"
+  ],
+  "Pasquotank": [
+   "Camden",
+   "Gates",
+   "Perquimans",
+   "Tyrrell"
+  ],
+  "Pender": [
+   "Bladen",
+   "Brunswick",
+   "Columbus",
+   "Duplin",
+   "New Hanover",
+   "Onslow",
+   "Sampson"
+  ],
+  "Perquimans": [
+   "Chowan",
+   "Gates",
+   "Pasquotank",
+   "Tyrrell",
+   "Washington"
+  ],
+  "Person": [
+   "Caswell",
+   "Durham",
+   "Granville",
+   "Orange"
+  ],
+  "Pitt": [
+   "Beaufort",
+   "Craven",
+   "Edgecombe",
+   "Greene",
+   "Lenoir",
+   "Martin",
+   "Wilson"
+  ],
+  "Polk": [
+   "Henderson",
+   "Rutherford"
+  ],
+  "Randolph": [
+   "Alamance",
+   "Chatham",
+   "Davidson",
+   "Guilford",
+   "Montgomery",
+   "Moore"
+  ],
+  "Richmond": [
+   "Anson",
+   "Montgomery",
+   "Moore",
+   "Scotland"
+  ],
+  "Robeson": [
+   "Bladen",
+   "Columbus",
+   "Cumberland",
+   "Hoke",
+   "Scotland"
+  ],
+  "Rockingham": [
+   "Alamance",
+   "Caswell",
+   "Guilford",
+   "Stokes"
+  ],
+  "Rowan": [
+   "Cabarrus",
+   "Davidson",
+   "Davie",
+   "Iredell",
+   "Stanly"
+  ],
+  "Rutherford": [
+   "Buncombe",
+   "Burke",
+   "Cleveland",
+   "Henderson",
+   "McDowell",
+   "Polk"
+  ],
+  "Sampson": [
+   "Bladen",
+   "Cumberland",
+   "Duplin",
+   "Harnett",
+   "Johnston",
+   "Pender",
+   "Wayne"
+  ],
+  "Scotland": [
+   "Hoke",
+   "Richmond",
+   "Robeson"
+  ],
+  "Stanly": [
+   "Anson",
+   "Cabarrus",
+   "Davidson",
+   "Montgomery",
+   "Rowan",
+   "Union"
+  ],
+  "Stokes": [
+   "Forsyth",
+   "Rockingham",
+   "Surry"
+  ],
+  "Surry": [
+   "Alleghany",
+   "Forsyth",
+   "Stokes",
+   "Wilkes",
+   "Yadkin"
+  ],
+  "Swain": [
+   "Graham",
+   "Haywood",
+   "Jackson",
+   "Macon"
+  ],
+  "Transylvania": [
+   "Haywood",
+   "Henderson",
+   "Jackson"
+  ],
+  "Tyrrell": [
+   "Camden",
+   "Currituck",
+   "Dare",
+   "Hyde",
+   "Pasquotank",
+   "Perquimans",
+   "Washington"
+  ],
+  "Union": [
+   "Anson",
+   "Cabarrus",
+   "Mecklenburg",
+   "Stanly"
+  ],
+  "Vance": [
+   "Franklin",
+   "Granville",
+   "Warren"
+  ],
+  "Wake": [
+   "Chatham",
+   "Durham",
+   "Franklin",
+   "Granville",
+   "Harnett",
+   "Johnston"
+  ],
+  "Warren": [
+   "Franklin",
+   "Halifax",
+   "Northampton",
+   "Vance"
+  ],
+  "Washington": [
+   "Beaufort",
+   "Bertie",
+   "Chowan",
+   "Hyde",
+   "Martin",
+   "Perquimans",
+   "Tyrrell"
+  ],
+  "Watauga": [
+   "Ashe",
+   "Avery",
+   "Caldwell",
+   "Wilkes"
+  ],
+  "Wayne": [
+   "Duplin",
+   "Greene",
+   "Johnston",
+   "Lenoir",
+   "Sampson",
+   "Wilson"
+  ],
+  "Wilkes": [
+   "Alexander",
+   "Alleghany",
+   "Ashe",
+   "Caldwell",
+   "Iredell",
+   "Surry",
+   "Watauga",
+   "Yadkin"
+  ],
+  "Wilson": [
+   "Edgecombe",
+   "Greene",
+   "Johnston",
+   "Nash",
+   "Pitt",
+   "Wayne"
+  ],
+  "Yadkin": [
+   "Davie",
+   "Forsyth",
+   "Iredell",
+   "Surry",
+   "Wilkes"
+  ],
+  "Yancey": [
+   "Buncombe",
+   "Madison",
+   "McDowell",
+   "Mitchell"
+  ]
+ },
+ "NJ": {
+  "Atlantic": [
+   "Burlington",
+   "Camden",
+   "Cape May",
+   "Cumberland",
+   "Gloucester",
+   "Ocean"
+  ],
+  "Bergen": [
+   "Essex",
+   "Hudson",
+   "Passaic"
+  ],
+  "Burlington": [
+   "Atlantic",
+   "Camden",
+   "Mercer",
+   "Monmouth",
+   "Ocean"
+  ],
+  "Camden": [
+   "Atlantic",
+   "Burlington",
+   "Gloucester"
+  ],
+  "Cape May": [
+   "Atlantic",
+   "Cumberland"
+  ],
+  "Cumberland": [
+   "Atlantic",
+   "Cape May",
+   "Gloucester",
+   "Salem"
+  ],
+  "Essex": [
+   "Bergen",
+   "Hudson",
+   "Morris",
+   "Passaic",
+   "Union"
+  ],
+  "Gloucester": [
+   "Atlantic",
+   "Camden",
+   "Cumberland",
+   "Salem"
+  ],
+  "Hudson": [
+   "Bergen",
+   "Essex",
+   "Union"
+  ],
+  "Hunterdon": [
+   "Mercer",
+   "Morris",
+   "Somerset",
+   "Warren"
+  ],
+  "Mercer": [
+   "Burlington",
+   "Hunterdon",
+   "Middlesex",
+   "Monmouth",
+   "Somerset"
+  ],
+  "Middlesex": [
+   "Mercer",
+   "Monmouth",
+   "Somerset",
+   "Union"
+  ],
+  "Monmouth": [
+   "Burlington",
+   "Mercer",
+   "Middlesex",
+   "Ocean"
+  ],
+  "Morris": [
+   "Essex",
+   "Hunterdon",
+   "Passaic",
+   "Somerset",
+   "Sussex",
+   "Union",
+   "Warren"
+  ],
+  "Ocean": [
+   "Atlantic",
+   "Burlington",
+   "Monmouth"
+  ],
+  "Passaic": [
+   "Bergen",
+   "Essex",
+   "Morris",
+   "Sussex"
+  ],
+  "Salem": [
+   "Cumberland",
+   "Gloucester"
+  ],
+  "Somerset": [
+   "Hunterdon",
+   "Mercer",
+   "Middlesex",
+   "Morris",
+   "Union"
+  ],
+  "Sussex": [
+   "Morris",
+   "Passaic",
+   "Warren"
+  ],
+  "Union": [
+   "Essex",
+   "Hudson",
+   "Middlesex",
+   "Morris",
+   "Somerset"
+  ],
+  "Warren": [
+   "Hunterdon",
+   "Morris",
+   "Sussex"
+  ]
+ },
+ "NV": {
+  "Carson City": [
+   "Lyon",
+   "Washoe"
+  ],
+  "Lyon": [
+   "Carson City",
+   "Washoe"
+  ],
+  "Washoe": [
+   "Carson City",
+   "Lyon"
+  ]
+ },
+ "PA": {
+  "Adams": [
+   "Cumberland",
+   "Franklin",
+   "York"
+  ],
+  "Allegheny": [
+   "Beaver",
+   "Butler",
+   "Washington",
+   "Westmoreland"
+  ],
+  "Armstrong": [
+   "Butler",
+   "Clarion",
+   "Indiana",
+   "Jefferson",
+   "Westmoreland"
+  ],
+  "Beaver": [
+   "Allegheny",
+   "Butler",
+   "Lawrence",
+   "Washington"
+  ],
+  "Bedford": [
+   "Blair",
+   "Cambria",
+   "Fulton",
+   "Huntingdon",
+   "Somerset"
+  ],
+  "Berks": [
+   "Chester",
+   "Lancaster",
+   "Lebanon",
+   "Lehigh",
+   "Montgomery",
+   "Schuylkill"
+  ],
+  "Blair": [
+   "Bedford",
+   "Cambria",
+   "Centre",
+   "Clearfield",
+   "Huntingdon"
+  ],
+  "Bradford": [
+   "Lycoming",
+   "Sullivan",
+   "Susquehanna",
+   "Tioga",
+   "Wyoming"
+  ],
+  "Bucks": [
+   "Lehigh",
+   "Montgomery",
+   "Northampton",
+   "Philadelphia"
+  ],
+  "Butler": [
+   "Allegheny",
+   "Armstrong",
+   "Beaver",
+   "Clarion",
+   "Lawrence",
+   "Mercer",
+   "Venango",
+   "Westmoreland"
+  ],
+  "Cambria": [
+   "Bedford",
+   "Blair",
+   "Clearfield",
+   "Indiana",
+   "Somerset",
+   "Westmoreland"
+  ],
+  "Cameron": [
+   "Clearfield",
+   "Clinton",
+   "Elk",
+   "McKean",
+   "Potter"
+  ],
+  "Carbon": [
+   "Lehigh",
+   "Luzerne",
+   "Monroe",
+   "Northampton",
+   "Schuylkill"
+  ],
+  "Centre": [
+   "Blair",
+   "Clearfield",
+   "Clinton",
+   "Huntingdon",
+   "Mifflin",
+   "Union"
+  ],
+  "Chester": [
+   "Berks",
+   "Delaware",
+   "Lancaster",
+   "Montgomery"
+  ],
+  "Clarion": [
+   "Armstrong",
+   "Butler",
+   "Forest",
+   "Jefferson",
+   "Venango"
+  ],
+  "Clearfield": [
+   "Blair",
+   "Cambria",
+   "Cameron",
+   "Centre",
+   "Clinton",
+   "Elk",
+   "Indiana",
+   "Jefferson"
+  ],
+  "Clinton": [
+   "Cameron",
+   "Centre",
+   "Clearfield",
+   "Lycoming",
+   "Potter",
+   "Union"
+  ],
+  "Columbia": [
+   "Luzerne",
+   "Lycoming",
+   "Montour",
+   "Northumberland",
+   "Schuylkill",
+   "Sullivan"
+  ],
+  "Crawford": [
+   "Erie",
+   "Mercer",
+   "Venango",
+   "Warren"
+  ],
+  "Cumberland": [
+   "Adams",
+   "Dauphin",
+   "Franklin",
+   "Perry",
+   "York"
+  ],
+  "Dauphin": [
+   "Cumberland",
+   "Lancaster",
+   "Lebanon",
+   "Northumberland",
+   "Perry",
+   "Schuylkill",
+   "York"
+  ],
+  "Delaware": [
+   "Chester",
+   "Montgomery",
+   "Philadelphia"
+  ],
+  "Elk": [
+   "Cameron",
+   "Clearfield",
+   "Forest",
+   "Jefferson",
+   "McKean"
+  ],
+  "Erie": [
+   "Crawford",
+   "Warren"
+  ],
+  "Fayette": [
+   "Greene",
+   "Somerset",
+   "Washington",
+   "Westmoreland"
+  ],
+  "Forest": [
+   "Clarion",
+   "Elk",
+   "Jefferson",
+   "Venango",
+   "Warren"
+  ],
+  "Franklin": [
+   "Adams",
+   "Cumberland",
+   "Fulton",
+   "Huntingdon",
+   "Juniata",
+   "Perry"
+  ],
+  "Fulton": [
+   "Bedford",
+   "Franklin",
+   "Huntingdon"
+  ],
+  "Greene": [
+   "Fayette",
+   "Washington"
+  ],
+  "Huntingdon": [
+   "Bedford",
+   "Blair",
+   "Centre",
+   "Franklin",
+   "Fulton",
+   "Juniata",
+   "Mifflin"
+  ],
+  "Indiana": [
+   "Armstrong",
+   "Cambria",
+   "Clearfield",
+   "Jefferson",
+   "Westmoreland"
+  ],
+  "Jefferson": [
+   "Armstrong",
+   "Clarion",
+   "Clearfield",
+   "Elk",
+   "Forest",
+   "Indiana"
+  ],
+  "Juniata": [
+   "Franklin",
+   "Huntingdon",
+   "Mifflin",
+   "Northumberland",
+   "Perry",
+   "Snyder"
+  ],
+  "Lackawanna": [
+   "Luzerne",
+   "Monroe",
+   "Susquehanna",
+   "Wayne",
+   "Wyoming"
+  ],
+  "Lancaster": [
+   "Berks",
+   "Chester",
+   "Dauphin",
+   "Lebanon",
+   "York"
+  ],
+  "Lawrence": [
+   "Beaver",
+   "Butler",
+   "Mercer"
+  ],
+  "Lebanon": [
+   "Berks",
+   "Dauphin",
+   "Lancaster",
+   "Schuylkill"
+  ],
+  "Lehigh": [
+   "Berks",
+   "Bucks",
+   "Carbon",
+   "Montgomery",
+   "Northampton",
+   "Schuylkill"
+  ],
+  "Luzerne": [
+   "Carbon",
+   "Columbia",
+   "Lackawanna",
+   "Monroe",
+   "Schuylkill",
+   "Sullivan",
+   "Wyoming"
+  ],
+  "Lycoming": [
+   "Bradford",
+   "Clinton",
+   "Columbia",
+   "Montour",
+   "Northumberland",
+   "Potter",
+   "Sullivan",
+   "Tioga",
+   "Union"
+  ],
+  "McKean": [
+   "Cameron",
+   "Elk",
+   "Potter",
+   "Warren"
+  ],
+  "Mercer": [
+   "Butler",
+   "Crawford",
+   "Lawrence",
+   "Venango"
+  ],
+  "Mifflin": [
+   "Centre",
+   "Huntingdon",
+   "Juniata",
+   "Snyder",
+   "Union"
+  ],
+  "Monroe": [
+   "Carbon",
+   "Lackawanna",
+   "Luzerne",
+   "Northampton",
+   "Pike",
+   "Wayne"
+  ],
+  "Montgomery": [
+   "Berks",
+   "Bucks",
+   "Chester",
+   "Delaware",
+   "Lehigh",
+   "Philadelphia"
+  ],
+  "Montour": [
+   "Columbia",
+   "Lycoming",
+   "Northumberland"
+  ],
+  "Northampton": [
+   "Bucks",
+   "Carbon",
+   "Lehigh",
+   "Monroe"
+  ],
+  "Northumberland": [
+   "Columbia",
+   "Dauphin",
+   "Juniata",
+   "Lycoming",
+   "Montour",
+   "Schuylkill",
+   "Snyder",
+   "Union"
+  ],
+  "Perry": [
+   "Cumberland",
+   "Dauphin",
+   "Franklin",
+   "Juniata"
+  ],
+  "Philadelphia": [
+   "Bucks",
+   "Delaware",
+   "Montgomery"
+  ],
+  "Pike": [
+   "Monroe",
+   "Wayne"
+  ],
+  "Potter": [
+   "Cameron",
+   "Clinton",
+   "Lycoming",
+   "McKean",
+   "Tioga"
+  ],
+  "Schuylkill": [
+   "Berks",
+   "Carbon",
+   "Columbia",
+   "Dauphin",
+   "Lebanon",
+   "Lehigh",
+   "Luzerne",
+   "Northumberland"
+  ],
+  "Snyder": [
+   "Juniata",
+   "Mifflin",
+   "Northumberland",
+   "Union"
+  ],
+  "Somerset": [
+   "Bedford",
+   "Cambria",
+   "Fayette",
+   "Westmoreland"
+  ],
+  "Sullivan": [
+   "Bradford",
+   "Columbia",
+   "Luzerne",
+   "Lycoming",
+   "Wyoming"
+  ],
+  "Susquehanna": [
+   "Bradford",
+   "Lackawanna",
+   "Wayne",
+   "Wyoming"
+  ],
+  "Tioga": [
+   "Bradford",
+   "Lycoming",
+   "Potter"
+  ],
+  "Union": [
+   "Centre",
+   "Clinton",
+   "Lycoming",
+   "Mifflin",
+   "Northumberland",
+   "Snyder"
+  ],
+  "Venango": [
+   "Butler",
+   "Clarion",
+   "Crawford",
+   "Forest",
+   "Mercer",
+   "Warren"
+  ],
+  "Warren": [
+   "Crawford",
+   "Erie",
+   "Forest",
+   "McKean",
+   "Venango"
+  ],
+  "Washington": [
+   "Allegheny",
+   "Beaver",
+   "Fayette",
+   "Greene",
+   "Westmoreland"
+  ],
+  "Wayne": [
+   "Lackawanna",
+   "Monroe",
+   "Pike",
+   "Susquehanna"
+  ],
+  "Westmoreland": [
+   "Allegheny",
+   "Armstrong",
+   "Butler",
+   "Cambria",
+   "Fayette",
+   "Indiana",
+   "Somerset",
+   "Washington"
+  ],
+  "Wyoming": [
+   "Bradford",
+   "Lackawanna",
+   "Luzerne",
+   "Sullivan",
+   "Susquehanna"
+  ],
+  "York": [
+   "Adams",
+   "Cumberland",
+   "Dauphin",
+   "Lancaster"
+  ]
+ },
+ "RI": {
+  "Bristol": [
+   "Kent",
+   "Newport",
+   "Providence"
+  ],
+  "Kent": [
+   "Bristol",
+   "Newport",
+   "Providence",
+   "Washington"
+  ],
+  "Newport": [
+   "Bristol",
+   "Kent",
+   "Washington"
+  ],
+  "Providence": [
+   "Bristol",
+   "Kent"
+  ],
+  "Washington": [
+   "Kent",
+   "Newport"
+  ]
+ },
+ "UT": {
+  "Cache": [
+   "Weber"
+  ],
+  "Davis": [
+   "Salt Lake",
+   "Weber"
+  ],
+  "Salt Lake": [
+   "Davis",
+   "Utah"
+  ],
+  "Utah": [
+   "Salt Lake"
+  ],
+  "Weber": [
+   "Cache",
+   "Davis"
+  ]
+ },
+ "VA": {
+  "Alexandria (city)": [
+   "Arlington",
+   "Fairfax"
+  ],
+  "Arlington": [
+   "Alexandria (city)",
+   "Fairfax",
+   "Falls Church (city)"
+  ],
+  "Fairfax": [
+   "Alexandria (city)",
+   "Arlington",
+   "Falls Church (city)",
+   "Loudoun",
+   "Prince William"
+  ],
+  "Falls Church (city)": [
+   "Arlington",
+   "Fairfax"
+  ],
+  "Fauquier": [
+   "Loudoun",
+   "Prince William",
+   "Stafford"
+  ],
+  "Fredericksburg (city)": [
+   "Spotsylvania",
+   "Stafford"
+  ],
+  "Loudoun": [
+   "Fairfax",
+   "Fauquier",
+   "Prince William"
+  ],
+  "Manassas (city)": [
+   "Prince William"
+  ],
+  "Prince William": [
+   "Fairfax",
+   "Fauquier",
+   "Loudoun",
+   "Manassas (city)",
+   "Stafford"
+  ],
+  "Spotsylvania": [
+   "Fredericksburg (city)",
+   "Stafford"
+  ],
+  "Stafford": [
+   "Fauquier",
+   "Fredericksburg (city)",
+   "Prince William",
+   "Spotsylvania"
+  ]
+ },
+ "VT": {
+  "Addison": [
+   "Chittenden",
+   "Orange",
+   "Rutland",
+   "Washington",
+   "Windsor"
+  ],
+  "Bennington": [
+   "Rutland",
+   "Windham",
+   "Windsor"
+  ],
+  "Caledonia": [
+   "Essex",
+   "Lamoille",
+   "Orange",
+   "Orleans",
+   "Washington"
+  ],
+  "Chittenden": [
+   "Addison",
+   "Franklin",
+   "Grand Isle",
+   "Lamoille",
+   "Washington"
+  ],
+  "Essex": [
+   "Caledonia",
+   "Orleans"
+  ],
+  "Franklin": [
+   "Chittenden",
+   "Grand Isle",
+   "Lamoille",
+   "Orleans"
+  ],
+  "Grand Isle": [
+   "Chittenden",
+   "Franklin"
+  ],
+  "Lamoille": [
+   "Caledonia",
+   "Chittenden",
+   "Franklin",
+   "Orleans",
+   "Washington"
+  ],
+  "Orange": [
+   "Addison",
+   "Caledonia",
+   "Washington",
+   "Windsor"
+  ],
+  "Orleans": [
+   "Caledonia",
+   "Essex",
+   "Franklin",
+   "Lamoille"
+  ],
+  "Rutland": [
+   "Addison",
+   "Bennington",
+   "Windsor"
+  ],
+  "Washington": [
+   "Addison",
+   "Caledonia",
+   "Chittenden",
+   "Lamoille",
+   "Orange"
+  ],
+  "Windham": [
+   "Bennington",
+   "Windsor"
+  ],
+  "Windsor": [
+   "Addison",
+   "Bennington",
+   "Orange",
+   "Rutland",
+   "Windham"
+  ]
+ }
+}

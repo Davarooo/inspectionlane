@@ -3,6 +3,7 @@ import hashlib
 import html
 import json
 import math
+import os
 import re
 import shutil
 from collections import Counter, defaultdict
@@ -11,9 +12,11 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import geo
+import local
 import study
 from codes import CODES, RULES, RULES_DATE
 from guides import EPA_W, GUIDES, OHR
+from none_facts import FACTS as NONE_FACTS, READ_ON
 from places import FULL_COUNTY, BOROUGH, LISTS, METROS, MIN_CITY, NETWORK, NOUN, NYMA, NY_FULL, PARTNER, TERM, cname, cost, km, load, price, slug, state_url, tidy, verdict
 from states import BY, CHECKED, NONE, NONE_SRC, STATES
 
@@ -22,6 +25,7 @@ DIST = ROOT / "dist"
 SITE = "https://inspectionlane.com"
 NAME = "Inspection Lane"
 EMAIL = "calendars261@gmail.com"
+MAKER = "the Calendars team"  # who signs the site on /about/
 ADS_ENABLED = False  # turn on only after AdSense approves the site
 ADSENSE = "pub-1997024368338369"
 CLOUDFLARE = "8042707b3f194eb39e8e027441008130"  # public token of Cloudflare Web Analytics; empty = visits are not measured
@@ -30,6 +34,9 @@ SHOWN = 20
 BIG = 100  # from this many stations on, a city page folds its ZIP codes
 TODAY = date.today().isoformat()
 YEAR = 2027  # the year in the titles: raise it each January, after reading the rules of each state again
+# Pages with their own local data go live in batches, to watch Search Console between one and the next: 1 = pages Google hadn't shown yet,
+# 2 = pages with impressions, 3 = pages with clicks and all of New York. Pages in no list of data/waves.json are batch 1. 0 puts every page back as it was.
+WAVE = int(os.environ.get("WAVE", 1))
 LAST_YEAR = {"CT", "NH", "OR"}  # titles stay one year behind until an official page confirms the detail TRASPASO.md lists for each
 
 
@@ -62,7 +69,12 @@ ILLUSTRATION = (ROOT / "src" / "station.svg").read_text(encoding="utf-8").strip(
 zips, stations, cities, counties = load()
 NEIGHBOR_COUNTIES = json.loads((ROOT / "data" / "neighbors.json").read_text(encoding="utf-8"))
 BEACON = f"""<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CLOUDFLARE}"}}'></script>\n""" if CLOUDFLARE else ""
+WAVES = {u: int(w) for w, us in json.loads((ROOT / "data" / "waves.json").read_text(encoding="utf-8")).items() for u in us}
 pages = {}  # url -> (html, index?)
+
+
+def renewed(url):
+    return WAVES.get(url, 1) <= WAVE
 
 
 def e(s):
@@ -221,6 +233,19 @@ def know(st, where, county=""):
     return f'<section><h2>Good to know in {e(where)}</h2><div class="cards">{body}</div></section>'
 
 
+def know_short(st, where, county):
+    """The two answers people look for on the spot. The rest is one tap away on the state page."""
+    s = BY[st]
+    u = state_url(st)
+    skip = s["kind"] == "both" and s["counties"] and county not in s["counties"]  # only the safety part applies here
+    exempt, fail = ([x for x in s[k] if not (skip and "emissions" in x.lower())] for k in ("exempt", "fail"))
+    cards = [("Who is exempt", "; ".join(exempt[:2]), u + "#exempt"), ("If you fail", fail[0] if fail else "", u + "#fail")]
+    body = "".join(f'<a href="{a}"><b>{e(t)}</b><span>{e(d.rstrip(".") + ".")}</span></a>' for t, d, a in cards if d)
+    more = [(u + "#cost", "What it costs"), (u + "#bring", "What to bring"), (u + "#types", "Electric and diesel"), (u + "#new", "New residents")]
+    has = [bool(s["cost"]), bool(s["bring"]), bool(s["ev"] or s["diesel"]), bool(s["new"])]
+    return f'<section><h2>Good to know in {e(where)}</h2><div class="cards">{body}</div>{chips([m for m, ok in zip(more, has) if ok])}</section>'
+
+
 def alert(st, county=""):
     show = st in BY and BY[st]["alert"] and not (st == "TX" and county not in ("", "Bexar")) and not (st == "NC" and county and county not in BY[st]["counties"])
     return f'<p class="alert"><b>What\'s changing.</b> {e(BY[st]["alert"])}</p>' if show else ""
@@ -262,7 +287,7 @@ def city_page(c):
         parts = ([plural(own, "official station") + hours] if own else []) + [plural(k, PARTNER[t]) for t, k in extra.most_common()]
         intro = f"{' and '.join(filter(None, [', '.join(parts[:-1]), parts[-1]]))} in {name}, plus the closest ones around it."
         around = [(km(c["pos"], p), r["name"], r) for r in stations[st] if r["city"] != name and r["type"] != "Diesel only" and (p := r["pos"] or (zips[r["zip"]][3:] if r["zip"] in zips else None))] if c["pos"] else []
-        others = [r for d, _, r in sorted(around, key=lambda x: x[:2])[:5] if d <= 60]
+        others = [r for d, _, r in sorted(around, key=lambda x: x[:2])[:3 if renewed(c["url"]) else 5] if d <= 60]
         lst = station_list(rows, st)
         if others:
             lst = lst.replace('<p class="src">', f'<h2 class="gap">Other stations near {e(name)}</h2><ol class="stations">' + "".join(row(total + i + 1, r, st, True) for i, r in enumerate(others)) + '</ol><p class="src">', 1)
@@ -300,10 +325,11 @@ def city_page(c):
         ns = [(o["url"], o["name"]) for _, o in near]
     else:
         ns = [(o["url"], o["name"]) for o in sorted(cities.values(), key=lambda o: -len(o["rows"])) if o["st"] == st and o["county"] == county and o["page"] and o is not c][:10]
-    nearsec = f"<div><h3>Nearby cities</h3>{chips(ns)}</div>" if ns else ""
+    new = renewed(c["url"])
+    nearsec = f"<div><h3>Nearby cities</h3>{local.nearby_list(site_data(), near) if new and near else chips(ns)}</div>" if ns else ""
     crumbs = [(state_url(st), s["name"])] + ([(cur["url"], cname(st, county))] if cur["page"] else []) + [("", name)]
     body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>{e(intro)}</p></div>{answer(st, county, (state_url(st), f"All {s["name"]} rules"))}</section>{alert(st, county)}{ad()}'
-            f'<section>{lst}</section>{metro_table(*METRO_OF[st, name][2:], st) if (st, name) in METRO_OF else ""}{know(st, name, county)}{f"<section class=two>{zipsec}{nearsec}</section>" if zipsec or nearsec else ""}')
+            f'<section>{lst}</section>{metro_table(*METRO_OF[st, name][2:], st) if (st, name) in METRO_OF else ""}{local.city_section(site_data(), c) + know_short(st, name, county) if new else know(st, name, county)}{f"<section class=two>{zipsec}{nearsec}</section>" if zipsec or nearsec else ""}')
     page(c["url"], title, desc[:300], body, crumbs)
 
 
@@ -437,7 +463,7 @@ def county_page(c):
     if big:
         table = f'<section><h2>Cities in {e(label)}</h2><ul class="links">' + "".join(f"<li>{link(o['url'], o['name'])}<span>{plural(len(o['rows']), 'station')}</span></li>" for o in big) + "</ul></section>"
     rest = f"<section><h2>{'Stations in smaller places' if big else 'All stations'}</h2>{station_list(small, st, True)}</section>" if small else ""
-    body = (f'<section class="lede"><div><h1>{e(term)} in {e(label)}</h1><p>{e(lead)}</p></div>{answer(st, name, (state_url(st), f"All {s["name"]} rules"))}</section>{alert(st, name)}{ad()}{table}{rest}{know(st, label, name)}')
+    body = (f'<section class="lede"><div><h1>{e(term)} in {e(label)}</h1><p>{e(lead)}</p></div>{answer(st, name, (state_url(st), f"All {s["name"]} rules"))}</section>{alert(st, name)}{ad()}{table}{rest}{local.county_section(site_data(), c) + know_short(st, label, name) if st != "NY" and renewed(c["url"]) else know(st, label, name)}')
     title = f"{term} in {here}, {st}: {plural(total, 'Station')} ({year(st)})"
     page(c["url"], title, f"{lead} {verdict(st, name)[1]} Fees, exemptions and every station on the official list.", body, [(state_url(st), s["name"]), ("", here)])
 
@@ -539,19 +565,29 @@ def state_page(s):
         st_sec += f'<section class="band"{"" if mine or metros else " id=stations"}><div><h2>Find {"an emissions" if st == "VA" else "a"} station</h2><p>{e(where)} keeps its own live {"finder for emissions stations" if st == "VA" else "station finder"}.</p></div>{link(s["find"][1], s["find"][0], "btn y")}</section>'
     srcs = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in s["src"]) + "</ul>"
     body = (f'<section class="lede"><div><h1>{e(h1)}</h1><p>{e(s["lead"])}</p></div>{answer(st, text=short, fee="" if s["kind"] == "ended" else s["cost_short"] or price(st))}</section>{alert(st)}{f"<nav class=toc aria-label=Sections>{toc}</nav>" if toc else ""}{ad()}'
-            f'{st_sec if mine and total > 100 else ""}<div class="rules">{rules}</div>{"" if mine and total > 100 else st_sec}<section id="sources"><h2>Sources</h2><p>Checked {day(s["checked"])}. If a detail isn\'t here, the official pages didn\'t state it.</p>{srcs}</section>')
+            f'{st_sec if mine and total > 100 else ""}<div class="rules">{rules}</div>{instead(st, name) if s["kind"] == "ended" and renewed(u) else ""}{"" if mine and total > 100 else st_sec}<section id="sources"><h2>Sources</h2><p>Checked {day(s["checked"])}. If a detail isn\'t here, the official pages didn\'t state it.</p>{srcs}</section>')
     desc = f"{s['ans']}. {s['lead']}"
     if s["cost_short"]:
         desc += f" Cost: {s['cost_short']}."
     page(u, title, desc[:300], body, [("/states/", "States"), ("", name)])
 
 
+def instead(st, name):
+    """What a state that doesn't inspect cars does ask for, each line with its official page."""
+    facts = "".join(f'<dt>{e(a)}</dt><dd>{e(b)} <span class="src">{link(u, s)}</span></dd>' for a, b, s, u in NONE_FACTS[st])
+    return f'<section><h2>What {e(name)} asks for instead</h2><dl class="facts">{facts}</dl><p class="src">Read on the linked pages on {day(READ_ON)}.</p></section>'
+
+
 def none_page(st, name):
     near = [x for x in NEIGHBORS[st].split() if x in BY and BY[x]["kind"] != "ended"]
     rows = "".join(f"<li>{link(state_url(x), BY[x]['name'])}<span>{e(BY[x]['ans'])}</span></li>" for x in near)
     nb = f"<section><h2>Neighbors that do test</h2><p>This matters if you're about to move, or register the car across the state line.</p><ul class=\"links one\">{rows}</ul></section>" if near else ""
-    body = (f'<section class="lede"><div><h1>Does {e(name)} require a car inspection?</h1><p>You can register and renew a regular passenger car in {e(name)} without an emissions test or a yearly safety inspection.</p></div>{answer(st)}</section>'
-            f'{nb}<section><h2>Still worth knowing</h2><ul><li>Commercial trucks and buses follow separate federal inspection rules.</li><li>A one-time VIN or title check for an out-of-state or rebuilt car is a different thing. Ask your motor vehicle office.</li>'
+    lede = (f'<section class="lede"><div><h1>Does {e(name)} require a car inspection?</h1><p>You can register and renew a regular passenger car in {e(name)} without an emissions test or a yearly safety inspection.</p></div>{answer(st)}</section>')
+    if renewed(state_url(st)):
+        body = (f'{lede}{instead(st, name)}{nb}'
+                f'<section><h2>Still worth knowing</h2><p>Commercial trucks and buses follow separate federal rules. Leaving {e(name)}? <a href="/moving-to-a-new-state/">See how soon you\'d need a test elsewhere</a>.</p></section>')
+    else:
+        body = lede + (f'{nb}<section><h2>Still worth knowing</h2><ul><li>Commercial trucks and buses follow separate federal inspection rules.</li><li>A one-time VIN or title check for an out-of-state or rebuilt car is a different thing. Ask your motor vehicle office.</li>'
             f'<li>Moving to a state that tests? <a href="/moving-to-a-new-state/">See how soon you\'d need one</a>.</li></ul></section>')
     page(state_url(st), f"Does {name} Require Car Inspections? ({year(st)})", f"No. {name} has no emissions test or yearly safety inspection for regular passenger cars. See which neighboring states do.", body, [("/states/", "States"), ("", name)])
 
@@ -676,6 +712,17 @@ COUNTING = ("<h2>Counting visits</h2><p>We count visits with Cloudflare Web Anal
             '(<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare\'s privacy policy</a>).</p>') if CLOUDFLARE else ""
 
 
+# Real mistakes in published rules, newest first. Add a line whenever one is fixed.
+CORRECTIONS = [
+    ("2026-12-23", "OH", "New vehicles are exempt for six years, and hybrids for seven. We were still following the rule from before August 21, 2026. Electric cars and plug-in hybrids are exempt without applying first."),
+    ("2026-12-23", "PA", "The exemption for driving under 5,000 miles a year also needs you to have owned the car for at least a year. We had left that out."),
+    ("2026-12-23", "UT", "Model year 1995 and older is exempt since October 1, 2026, and the yearly test starts at six years old."),
+    ("2026-12-23", "VT", "The easier inspection rules started on September 1, 2026, not July 1."),
+    ("2026-12-23", "MO", "We added exemptions that were missing."),
+    ("2026-12-23", "IN", "We added exemptions that were missing."),
+]
+
+
 def text_pages():
     lists = "".join(f"<li><b>{e(BY[k]['name'])}</b>: {link(v[1], v[0])}. {n(len(stations[k]))} stations, checked {day(READ[k])}. {e(v[2])}</li>" for k, v in sorted(LISTS.items(), key=lambda x: BY[x[0]]["name"]))
     mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
@@ -683,18 +730,27 @@ def text_pages():
         ("/about/", "About Inspection Lane", "Who makes Inspection Lane and how it is paid for.",
          f"""<p class="short">Inspection Lane answers one question well: does this car need a test, and where do I take it?</p>
 <p>The rules are split across dozens of agencies. Some states test every car, some test a few counties, and several have changed their law in the last two years. We read the official pages, write them in plain English and put the stations next to them.</p>
+<h2>Who makes it</h2><p>Inspection Lane is made and kept up to date by {MAKER}. The address at the bottom of this page reaches us directly.</p>
+<h2>How we work</h2><ul><li>We read the rules on state and county pages, laws and regulations, and link the page next to each answer.</li><li>Our programs read the official station lists again, most of them every week. A new list goes up only if it passes our checks.</li><li>What we count ourselves, such as distances or stations per street, comes from those lists.</li><li>When an official page doesn't say something, we leave it out.</li></ul>
 <h2>What we are not</h2><p>We are an independent site. We are not a government agency, we don't inspect cars, and we don't sell appointments.</p>
 <h2>How it is paid for</h2><p>The site is free to use and is meant to be supported by advertising. Advertisers have no say in the rules or in the order of the stations. It is alphabetical, or by distance when you give a ZIP code or your location. In Pennsylvania's emissions counties, the stations that test emissions come first.</p>
-<h2>Found a mistake?</h2><p>Write to {mail}. See also <a href="/methodology/">our sources and method</a>.</p>"""),
+<h2>Found a mistake?</h2><p>Write to {mail}. We check it against the official page, fix it and add it to <a href="/methodology/#corrections">our list of corrections</a>. See also <a href="/methodology/">our sources and method</a>.</p>"""),
         ("/methodology/", "Our sources and method", "Where Inspection Lane gets its rules and station lists, how often they are checked and what is left out.",
          f"""<p class="short">Every rule comes from a page we read and link. If the official page doesn't say it, we don't either.</p>
 <h2>Rules</h2><p>Each state page lists its sources at the bottom. They are state agencies, statutes and regulations first. Where a change is too new for the official page, we cite the news report and say so. Last full check: {CHECKED_H}.</p>
 <h2>Station lists</h2><p>We publish a list only when the state or county publishes one we can download or read in full. We try to read most of them again every week, and a new version goes up only if it passes our checks. The date next to each list is the last time we read it:</p><ul>{lists}</ul>
 <p>For other states we link the official finder instead of guessing. We leave out prices, waiting times and reviews because no official list has them. We never publish personal licenses, such as those of individual inspectors.</p>
 <h2>ZIP codes and counties</h2><p>Matching uses the U.S. Census Bureau's 2020 ZIP code areas. They follow mail routes closely, not perfectly, so a home near a county line should go by its registration papers.</p>
-<h2>City and county pages</h2><p>A city gets its own page when it reaches eight stations on the list, or a state-run station. Smaller places appear on their county's page.</p>"""),
+<h2>City and county pages</h2><p>A city gets its own page when it reaches eight stations on the list, or a state-run station. Smaller places appear on their county's page.</p>
+<p>Some lines on those pages are our own count from the official list: how many stations share a street, how many open on Saturdays where the state publishes hours, and which ones are closest outside the city. Distances are in a straight line, so the drive is longer. Cars per station come from <a href="{study.URL}">our station study</a>.</p>
+<h2>States without a program</h2><p>For each one we link the state or county page that says what new residents have to do and whether the VIN is checked. The full list of states without inspections comes from a {link(NONE_SRC[1], NONE_SRC[0])}.</p>
+<h2 id="corrections">Corrections</h2><p>Rules we had wrong or incomplete, and when we fixed them:</p><ul>{"".join(f"<li><b>{day(d)}, {link(state_url(st), BY[st]['name'])}.</b> {e(t)}</li>" for d, st, t in CORRECTIONS)}</ul>"""),
         ("/contact/", "Contact", "How to reach Inspection Lane about a mistake, a station listing or anything else.",
-         f"""<p class="short">Write to {mail}.</p><p>For a wrong rule, send us the link to the official page if you have it. For a station listing, see <a href="/for-stations/">For stations</a>.</p><p>We can't look up your vehicle, your test result or your registration. Your state's motor vehicle office can.</p>"""),
+         f"""<p class="short">Write to {mail}.</p>
+<h2>A rule looks wrong</h2><p>Tell us the state, the county and what the page says. If you have the link to the official page, send it. We read the official page again before we change anything, and list the change under <a href="/methodology/#corrections">corrections</a>.</p>
+<h2>A station is closed, missing or has moved</h2><p>Send its name and city. If you run it, see <a href="/for-stations/">For stations</a>: fixing a listing is free. The lists come from each state, so tell the state too.</p>
+<h2>Something doesn't work on the site</h2><p>Tell us which page, and whether you were on a phone or a computer.</p>
+<h2>What we can't do</h2><p>We can't look up your vehicle, your test result or your registration. Your state's motor vehicle office can. We don't book appointments or take payments: if someone asks you for money in our name, it isn't us.</p>"""),
         ("/for-stations/", "For inspection stations", "Fix your station's name, address, phone or hours on Inspection Lane for free.",
          f"""<p class="short">Fixing your listing is free. Write to {mail} from your business address.</p>
 <h2>What to send</h2><ul><li>The station name as it appears on this site, and its city</li><li>Your state license or station number</li><li>What needs to change: name, address, phone or opening hours</li></ul>

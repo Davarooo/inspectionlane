@@ -35,6 +35,13 @@
 
 **Luisiana 2027 (publicado el 23 dic 2026, con el sí de Vanegas):** los textos dicen "desde el 1 de enero de 2027". El 1 de enero, releer la página VIP QR de la OMV y la de Nueva Orleans, quitar la frase sobre multas y actualizar `checked`. Sin resolver en fuentes oficiales: el precio (18 $ según la DEQ, 8 $ según un cargo de la OMV en The Advocate), las normas de Nueva Orleans para 2027 y si en las cinco parroquias se sigue haciendo la parte de seguridad. Cuando la EPA apruebe el fin del test, Luisiana pasa a `ended`.
 
+**Preparación para AdSense (25 dic 2026, rama adsense-listo, SIN publicar: falta el sí de Vanegas):** las ciudades y los condados cortos cambian el bloque repetido por datos contados de las listas (`src/local.py`): calles con varias estaciones, sábados, tarifas publicadas, parte del condado, estaciones más cercanas fuera, condados vecinos (`data/neighbors_more.json`, de `scripts/import_neighbors.py`) y coches por estación (NC, NJ y PA, del estudio). Los estados sin inspección, Idaho y Nuevo Hampshire tienen reglas propias con enlace oficial en `src/none_facts.py`. About dice quién hace la web (`MAKER`), y el método lleva un registro de correcciones (`CORRECTIONS`): añadir una línea cada vez que se corrija una regla publicada.
+- Se publica por tandas. `WAVE` en `src/build.py`: 1 = páginas sin impresiones al 24 dic, 2 = páginas con impresiones, 3 = páginas con clics y ciudades de Nueva York, 0 = todo como estaba. La lista está en `data/waves.json`. Para ver otra tanda sin publicarla: `WAVE=3 python src/build.py`. Esperar a ver Search Console entre una tanda y la siguiente.
+- No cambian en ninguna tanda: URL, títulos, descripciones, H1, encabezados que ya había, ni el recuadro de respuesta (lo vigila `test_batches_never_touch_what_ranks`). Única excepción: en Maryland se corrige una frase cortada ("Vehicles or Baltimore City").
+- Las páginas de condado de Nueva York no cambian en ninguna tanda.
+- El día que se publique, ejecutar el build y guardar `data/lastmod.json` de ese día.
+- Tras la aprobación de AdSense, antes de `ADS_ENABLED`: activar en AdSense el mensaje de consentimiento para Europa y Reino Unido, y contarlo en `/privacy/`.
+
 **Año de los títulos (publicado el 23 dic 2026, con el sí de Vanegas):** `YEAR` en `src/build.py` cambia todos los títulos y las edades de Nueva York. Cada enero: releer las reglas y subir `YEAR`. Los estados de `LAST_YEAR` siguen un año atrás hasta confirmar un dato oficial. Al confirmarlo, corregir `states.py` y quitar el estado de la lista:
 - Connecticut: el corte de coches antiguos exentos (la DMV dice "2001 y anteriores", sin indicar el de 2027).
 - Oregón: los años de modelo exentos en 2027 (la página nmy.aspx de la DEQ solo da los de 2026).

@@ -112,7 +112,7 @@ def verdict(st, county=None):
             return "yes", f"Yes. {here} needs safety and emissions.", s["lead"]
         if st == "UT":
             return "yes", f"Yes, {here} tests emissions.", "Vehicles six years old and older, every two years." if county == "Cache" else "Vehicles six years old and older, every year. Newer ones every two years: even model years in even years, odd in odd years."
-        return "yes", f"Yes, {here} tests emissions.", f"{re.sub(' registered in (those counties|Lake or Porter County|the 25 counties|the five parishes)', '', s['needs'][0])}. {s['freq']}"
+        return "yes", f"Yes, {here} tests emissions.", f"{re.sub(' registered in (those counties or Baltimore City|those counties|Lake or Porter County|the 25 counties|the five parishes)', '', s['needs'][0])}. {s['freq']}"
     if st == "VA":
         return "yes", f"Safety yes, emissions no in {here}.", "Every 12 months. The state doesn't publish a list of safety stations: try a new car dealership, or a garage with the large white sign with blue lettering."
     if s["kind"] == "both":
