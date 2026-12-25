@@ -43,12 +43,12 @@
 - El día que se publique, ejecutar el build y guardar `data/lastmod.json` de ese día.
 - Tras la aprobación de AdSense, antes de `ADS_ENABLED`: activar en AdSense el mensaje de consentimiento para Europa y Reino Unido, y contarlo en `/privacy/`.
 
-**Año de los títulos (publicado el 23 dic 2026, con el sí de Vanegas):** `YEAR` en `src/build.py` cambia todos los títulos y las edades de Nueva York. Cada enero: releer las reglas y subir `YEAR`. Los estados de `LAST_YEAR` siguen un año atrás hasta confirmar un dato oficial. Al confirmarlo, corregir `states.py` y quitar el estado de la lista:
-- Connecticut: el corte de coches antiguos exentos (la DMV dice "2001 y anteriores", sin indicar el de 2027).
-- Oregón: los años de modelo exentos en 2027 (la página nmy.aspx de la DEQ solo da los de 2026).
-- New Hampshire: el tribunal de apelación suspendió en abril de 2026 la orden de mantener la inspección, pero el recurso y la EPA siguen pendientes.
+**Año de los títulos:** `YEAR` en `src/build.py` cambia todos los títulos y las edades de Nueva York. Cada enero: releer las reglas y subir `YEAR`. `LAST_YEAR` está vacío desde el 25 dic 2026: sirve para dejar un estado un año atrás si falta un dato oficial. Los tres que faltaban, resueltos:
+- Connecticut: la ley (sección 14-164b) exime cuando el año actual menos el año de modelo da 25 o más. En 2027, 2002 y anteriores.
+- Oregón: la regla OAR 340-256-0300 exime hasta el 1 de enero del cuarto año tras el año de modelo. En 2027, 2025 y posteriores, y 2024 si el registro vence antes de 2028.
+- New Hampshire: sin inspección; el recurso y la EPA siguen pendientes, y la página lo avisa.
 
-Revisar a partir del 2 de enero: Carolina del Norte y Ohio (si la EPA aprueba el fin del test) y el mínimo de reparaciones de Illinois ($1,176 es el de 2026). Un cambio de año en el título no mueve la fecha del sitemap. El estudio conserva "2026" porque es una foto fija.
+Cambiar cada enero en `states.py`: los años de Connecticut y Oregón, los modelos de Georgia, el máximo de Nevada y el mínimo de reparaciones de Illinois ($1,176 es el de 2026). Vigilar la EPA: Carolina del Norte (expediente EPA-R04-OAR-2025-0305), Ohio (pidió el 4 dic 2026 terminar E-Check; acabaría el 30 jun 2027), New Hampshire y las cinco parroquias de Luisiana. Un cambio de año en el título no mueve la fecha del sitemap. El estudio conserva "2026" porque es una foto fija.
 
 **Revisión de reglas (23 dic 2026):** los 29 estados y D.C. comparados otra vez con páginas oficiales (Luisiana se había leído ese mismo día). Corregidos Utah (1995 y anteriores exentos desde el 1 oct 2026, anual desde los seis años cumplidos, diésel de Utah County de 1998 a 2021), Pensilvania (la exención por 5,000 millas exige un año con el coche), Ohio (el 30 % solo aplica a la prueba de escape), y exenciones que faltaban en Misuri e Indiana. La web del condado de Salt Lake aún muestra años anteriores a 1996; se sigue la ley estatal y la DMV.
 
