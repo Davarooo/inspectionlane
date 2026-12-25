@@ -6,7 +6,7 @@ If the data can't say something for a place, the line is left out.
 import csv
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,6 +19,7 @@ SUFFIX = {"STREET": "St", "ST": "St", "AVENUE": "Ave", "AVE": "Ave", "AV": "Ave"
           "PARKWAY": "Pkwy", "PKWY": "Pkwy", "PIKE": "Pike", "TURNPIKE": "Tpke", "TPKE": "Tpke", "TPK": "Tpke", "ROUTE": "Rt", "RTE": "Rt", "RT": "Rt", "COURT": "Ct", "CT": "Ct", "FREEWAY": "Fwy", "FWY": "Fwy", "PLACE": "Pl", "PL": "Pl", "WAY": "Way"}
 SIDES = {"N", "S", "E", "W", "NE", "NW", "SE", "SW", "NORTH", "SOUTH", "EAST", "WEST"}
 MILE = 1.609344
+SERVED = {}
 
 
 def street(address):
@@ -105,6 +106,30 @@ def outside(B, c, limit=3):
     return out
 
 
+def zips_served(B, c):
+    """In states with a handful of stations: the ZIP codes of the testing area whose closest station is in this city, by place."""
+    st = c["st"]
+    if st not in SERVED:
+        spots = [(r["pos"] or (B.zips[r["zip"]][3:] if r["zip"] in B.zips else None), r["city"]) for r in B.stations[st] if r["type"] != "Diesel only"]
+        spots = [(p, city) for p, city in spots if p]
+        found = SERVED[st] = defaultdict(lambda: defaultdict(list))
+        for z, (state, places, name, lat, lon) in B.zips.items():
+            if state == st and B.verdict(st, places[0])[0] != "no":
+                d, city = min((B.km((lat, lon), p), city) for p, city in spots)
+                if d <= 80:
+                    found[city][name or ""].append(z)
+    return SERVED[st].get(c["name"], {})
+
+
+def served_line(B, c):
+    towns = zips_served(B, c)
+    if not towns:
+        return ""
+    order = sorted(towns, key=lambda t: (not t, -len(towns[t]), t))
+    shown = "; ".join(f"{B.e(t) or 'outside any town'} ({', '.join(sorted(towns[t])[:6])}{' and more' if len(towns[t]) > 6 else ''})" for t in order[:12])
+    return shown + (f"; and {B.plural(len(order) - 12, 'more place')}" if len(order) > 12 else "") + "."
+
+
 def city_section(B, c):
     st, name, rows = c["st"], c["name"], c["rows"]
     out = []
@@ -114,6 +139,8 @@ def city_section(B, c):
         out.append(("Saturdays", s))
     if s := fees(B, rows):
         out.append(("Published fees", s))
+    if st in B.NETWORK and (s := served_line(B, c)):
+        out.append((f"ZIP codes closest to {name}", s))
     county = B.counties[st, c["county"]]
     share = Counter(r["city"] for r in county["rows"])  # a city can reach into a second county: count only this one
     if share[name] > 2 and len(share) > 1 and len(county["rows"]) >= 10:

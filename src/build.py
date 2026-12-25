@@ -193,7 +193,7 @@ def answer(st, county=None, more=None, text=None, fee=None):
             f'<div><b class="v">{e(head)}</b><p>{e(text)}{m}</p>{fee_line(fee)}<p class="src">From {link(src[1], src[0])} · checked {day(BY[st]["checked"]) if st in BY else CHECKED_H}</p></div></div>')
 
 
-def row(i, r, st, show_city=False):
+def row(i, r, st, show_city=False, away=""):
     line = f"{r['address']}, {r['city']}, {st} {r['zip']}".strip()
     where = f"{r['address']}, {r['city']} {r['zip']}" if show_city else f"{r['address']} {r['zip']}"
     q = re.sub(r"\s+", "+", re.sub(r"[^\w\s,.-]", " ", f"{r['name']}, {line}").strip())
@@ -202,7 +202,7 @@ def row(i, r, st, show_city=False):
     hours = f'<span class="h">{e(r["hours"])}</span>' if r["hours"] else ""
     mid = zips[r["zip"]][3:] if not r["pos"] and r["zip"] in zips else None  # no exact spot: good enough to sort by, not to show
     at = f' data-p="{r["pos"][0]},{r["pos"][1]}"' if r["pos"] else f' data-z="{mid[0]},{mid[1]}"' if mid else ""
-    return f'<li{at}><span class="n" aria-hidden="true">{i}</span><div><b>{e(r["name"])}</b><span class="a">{e(where.strip())}</span>{hours}<span class="x">{"".join(b for b in bits if b)}</span></div></li>'
+    return f'<li{at}><span class="n" aria-hidden="true">{i}</span><div><b>{e(r["name"])}</b><span class="a">{e(where.strip())}{f" · {away} away" if away else ""}</span>{hours}<span class="x">{"".join(b for b in bits if b)}</span></div></li>'
 
 
 def station_list(rows, st, show_city=False):
@@ -287,10 +287,10 @@ def city_page(c):
         parts = ([plural(own, "official station") + hours] if own else []) + [plural(k, PARTNER[t]) for t, k in extra.most_common()]
         intro = f"{' and '.join(filter(None, [', '.join(parts[:-1]), parts[-1]]))} in {name}, plus the closest ones around it."
         around = [(km(c["pos"], p), r["name"], r) for r in stations[st] if r["city"] != name and r["type"] != "Diesel only" and (p := r["pos"] or (zips[r["zip"]][3:] if r["zip"] in zips else None))] if c["pos"] else []
-        others = [r for d, _, r in sorted(around, key=lambda x: x[:2])[:3 if renewed(c["url"]) else 5] if d <= 60]
+        others = [(d, r) for d, _, r in sorted(around, key=lambda x: x[:2])[:3 if renewed(c["url"]) else 5] if d <= 60]
         lst = station_list(rows, st)
         if others:
-            lst = lst.replace('<p class="src">', f'<h2 class="gap">Other stations near {e(name)}</h2><ol class="stations">' + "".join(row(total + i + 1, r, st, True) for i, r in enumerate(others)) + '</ol><p class="src">', 1)
+            lst = lst.replace('<p class="src">', f'<h2 class="gap">Other stations near {e(name)}</h2><ol class="stations">' + "".join(row(total + i + 1, r, st, True, local.miles(d) if renewed(c["url"]) else "") for i, (d, r) in enumerate(others)) + '</ol><p class="src">', 1)
     else:
         noun = NOUN.get(st, "certified station")
         intro = f"{plural(total, noun)} on the official list"
@@ -651,7 +651,7 @@ def guide_pages():
         gap = f'<p class="src">Not listed because the official pages we read don\'t say: {e(", ".join(sorted(missing)))}.</p>' if missing else ""
         s2 = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in src) + "</ul>" if src else ""
         others = chips([(f"/{g[0]}/", g[1]) for g in GUIDES if g[0] != sl] + [("/do-i-need-an-emissions-test/", "Do I need a test?")])
-        body = (f'<article class="guide"><h1>{e(h1)}</h1>{geo.guide_box(site_data(), sl, short)}{ad()}{before}{table}{gap}{after}{look if sl == "check-engine-light" else ""}<h2>Sources</h2><p>{"Each state page lists the official pages behind its row. " if col else ""}Checked {CHECKED_H}.</p>{s2}<h2>More help</h2>{others}</article>')
+        body = (f'<article class="guide"><h1>{e(h1)}</h1>{geo.guide_box(site_data(), sl, short)}{ad()}{before}{table}{gap}{after}{look + (light_table() if renewed(code_url("P0420")) else "") if sl == "check-engine-light" else ""}<h2>Sources</h2><p>{"Each state page lists the official pages behind its row. " if col else ""}Checked {CHECKED_H}.</p>{s2}<h2>More help</h2>{others}</article>')
         page(f"/{sl}/", title.replace("{YEAR}", str(YEAR)), desc, body, [("/guides/", "Help"), ("", menu)], ld_more=geo.guide_ld(site_data(), sl, h1, short))
     cards = "".join(f'<a href="/{g[0]}/"><b>{e(g[1])}</b><span>{e(g[5])}</span></a>' for g in GUIDES)
     page("/guides/", "Emissions Test and Car Inspection Help", "Short, sourced answers about emissions tests: cost, failing, exemptions, moving, check engine lights, electric, diesel and classic cars.",
@@ -681,6 +681,29 @@ def code_table(code):
     return (f'<table class="bystate codes"><thead><tr><th scope="col">State</th><th scope="col">Engine light checked?</th><th scope="col">Does {code} fail you?</th><th scope="col">Retest</th></tr></thead><tbody>{rows}</tbody></table>')
 
 
+def light_table():
+    """Every program and what it does about the light, once, on the main check engine page. The code pages link to its rows."""
+    rows = ""
+    for s in sorted(ACTIVE, key=lambda s: s["name"]):
+        who, fails, said, retest, src = RULES[s["code"]]
+        rows += (f'<tr id="{s["code"].lower()}"><th scope="row">{link(state_url(s["code"]), s["name"])}</th><td data-l="Engine light checked?">{e(who)}</td><td data-l="Does the light fail you?" class="{fails}">{e(said)}</td>'
+                 f'<td data-l="Retest">{e(retest)}.<span class="src">Source: {", ".join(link(b, a) for a, b in src)}</span></td></tr>')
+    return ('<h2 id="states">Does the light fail you in your state?</h2><p>These are the states and D.C. that still have an inspection program.</p>'
+            f'<table class="bystate codes"><thead><tr><th scope="col">State</th><th scope="col">Engine light checked?</th><th scope="col">Does the light fail you?</th><th scope="col">Retest</th></tr></thead><tbody>{rows}</tbody></table>'
+            f'<p class="src">"Not confirmed" means that no official page we read says it either way. Ask the station before you pay. Read {day(RULES_DATE)}.</p>')
+
+
+def code_states(code):
+    """The states by answer, and in full only the ones where this code changes something."""
+    def names(kind):
+        return chips([(f"/check-engine-light/#{s['code'].lower()}", s["name"]) for s in sorted(ACTIVE, key=lambda s: s["name"]) if RULES[s["code"]][1] == kind])
+    extra = CODES[code]["extra"]
+    rows = "".join(f"<dt>{link(state_url(k), BY[k]['name'])}</dt><dd>{e(extra[k])}.{'' if k in ('CA', 'VT') else f' <span class=\"src\">{", ".join(link(b, a) for a, b in RULES[k][4])}</span>'}</dd>" for k in sorted(extra, key=lambda k: BY[k]["name"]))
+    # California's and Vermont's help comes from pages listed under Sources, not from the ones behind the rule
+    return (f'<h3>What changes with {code}</h3><dl class="facts">{rows}</dl><h3>The light fails you here</h3><p>Tap a state for its exact words, the retest and the official source.</p>{names("yes")}'
+            f'<h3>Not confirmed</h3>{names("unsure")}<h3>The light alone doesn\'t fail you</h3>{names("no")}')
+
+
 def code_pages():
     sure = [k for k, r in RULES.items() if r[1] == "yes" and k != "DC"]
     unsure = [BY[k]["name"] for k, r in sorted(RULES.items(), key=lambda x: BY[x[0]]["name"]) if r[1] == "unsure"]
@@ -692,9 +715,14 @@ def code_pages():
                f'<div><b class="v">Usually no, not while the check engine light is on</b><p>{code} turns that light on, and a lit light fails the computer (OBD) test in {len(sure)} states and D.C. We couldn\'t confirm it in {", ".join(unsure[:-1])} and {unsure[-1]}. Hawaii and West Virginia don\'t test emissions. '
                f'Many states only test some counties: {link("/do-i-need-an-emissions-test/", "check yours by ZIP code")}.</p>{fee_line(c["cost"]).replace("<b>Cost</b>", "<b>Repair</b>")}<p class="src">Checked {read}. Sources are in each row of the table</p></div></div>')
         srcs = "<ul>" + "".join(f"<li>{link(b, a)}</li>" for a, b in c["src"]) + "</ul>"
+        new = renewed(code_url(code))
+        if new:
+            box = box.replace("Sources are in each row of the table", '<a href="/check-engine-light/#states">The rule and source for each state</a>')
+        states = code_states(code) if new else (f"<p>These are the {NSTATES} states and D.C. that still have an inspection program. The other states don't require one. Pick yours:</p>{jump}{code_table(code)}"
+                                                f'<p class="src">"Not confirmed" means that no official page we read says it either way. Ask the station before you pay. Read {read}.</p>')
         body = (f'<article class="guide code"><h1>{code}: will your car pass inspection?</h1>{box}<nav class="toc" aria-label="Sections"><a href="#states">Rules by state</a><a href="#meaning">What it means</a><a href="#cost">Repair cost</a></nav>{ad()}'
-                f'{c["body"]}<h2 id="states">{code} and inspection, state by state</h2><p>These are the {NSTATES} states and D.C. that still have an inspection program. The other states don\'t require one. Pick yours:</p>{jump}{code_table(code)}'
-                f'<p class="src">"Not confirmed" means that no official page we read says it either way. Ask the station before you pay. Read {read}.</p>{c["after"]}<h2>Sources</h2><p>Each row of the table links to the state\'s own pages. For the rest:</p>{srcs}<h2>More help</h2>{others}</article>')
+                f'{c["body"]}<h2 id="states">{code} and inspection, state by state</h2>{states}'
+                f'{c["after"]}<h2>Sources</h2><p>{"The state pages are linked above and in the " + link("/check-engine-light/#states", "table of all states") + "." if new else "Each row of the table links to the state's own pages."} For the rest:</p>{srcs}<h2>More help</h2>{others}</article>')
         page(code_url(code), c["title"], c["desc"], body, [("/guides/", "Help"), ("/check-engine-light/", "Check engine light"), ("", code)])
 
 

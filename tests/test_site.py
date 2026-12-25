@@ -353,7 +353,7 @@ def test_code_pages(site):
         assert fails in ("yes", "unsure", "no") and said.startswith({"yes": "Yes", "unsure": "Not confirmed", "no": "No"}[fails])
     for code, c in build.CODES.items():
         h = site[build.code_url(code)]
-        assert h.count('<tr id="') == len(active) and set(c["extra"]) <= active
+        assert set(c["extra"]) <= active and all(f'/check-engine-light/#{k.lower()}"' in h or f'<tr id="{k.lower()}"' in h for k in active)
         assert f'href="{build.code_url(code)}"' in site["/check-engine-light/"]
 
 
