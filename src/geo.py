@@ -81,7 +81,7 @@ def guide_facts(B, slug):
         sure = [k for k, r in B.RULES.items() if r[1] == "yes" and k != "DC"]
         text = (f"On cars that get the plug-in (OBD) test, mostly 1996 and newer, a lit check engine light fails you in {len(sure)} states and D.C. We couldn't confirm it in Ohio and Rhode Island. "
                 "Hawaii and West Virginia don't test emissions. After clearing codes, Ohio EPA says two or three days of normal driving usually complete the self-checks.")
-        return text, f'<a href="/check-engine-light/p0420/#states">The rule and its official source, state by state</a>, and {B.link(B.OHR[1], B.OHR[0])}', B.RULES_DATE
+        return text, f'<a href="{"" if B.renewed(B.code_url("P0420")) else "/check-engine-light/p0420/"}#states">The rule and its official source, state by state</a>, and {B.link(B.OHR[1], B.OHR[0])}', B.RULES_DATE
     text, uses = FACTS[slug]
     seen = {}
     for st, i, _ in uses:

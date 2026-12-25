@@ -353,7 +353,7 @@ def test_code_pages(site):
         assert fails in ("yes", "unsure", "no") and said.startswith({"yes": "Yes", "unsure": "Not confirmed", "no": "No"}[fails])
     for code, c in build.CODES.items():
         h = site[build.code_url(code)]
-        assert h.count('<tr id="') == len(active) and set(c["extra"]) <= active
+        assert set(c["extra"]) <= active and all(f'/check-engine-light/#{k.lower()}"' in h or f'<tr id="{k.lower()}"' in h for k in active)
         assert f'href="{build.code_url(code)}"' in site["/check-engine-light/"]
 
 
@@ -439,3 +439,53 @@ def test_ohio_follows_the_rule_of_august_2026(site):
 
 def test_vermont_easier_rules_start_in_september(site):
     assert "since September 1, 2026" in site["/vermont/"] and "Since July 1, 2026" not in site["/vermont/"]
+
+
+def test_batches_never_touch_what_ranks():
+    """Address, title, H1 and answer box stay the same in every batch: only the text below them changes."""
+    def core(h):
+        return re.search(r"<title>.*?</title>", h)[0], re.search(r'name="description" content="[^"]*"', h)[0], re.search(r"<h1.*?</h1>", h)[0], re.search(r'<div class="answer .*?</div></div>', h, re.S)[0]
+
+    def make(c, wave):
+        build.WAVE = wave
+        build.pages.clear()
+        (build.city_page if "county" in c else build.county_page)(c)
+        return build.pages[c["url"]][0]
+
+    saved, wave = dict(build.pages), build.WAVE
+    try:
+        for c in [*list(build.cities.values())[::60], *build.counties.values()]:
+            if c["page"]:
+                old, new = make(c, 0), make(c, 3)
+                assert core(old) == core(new), c["url"]
+                assert old.count('<ol class="stations"') == new.count('<ol class="stations"'), c["url"]
+                if "county" not in c and c["st"] == "NY":
+                    assert old == new, c["url"]  # the New York test compares county pages: none of them may change
+    finally:
+        build.WAVE = wave
+        build.pages.clear()
+        build.pages.update(saved)
+
+
+def test_batches_name_real_pages(site):
+    assert build.WAVE in (0, 1, 2, 3)
+    assert {u for u, w in build.WAVES.items() if u.startswith("/new-york/")} and all(w == 3 for u, w in build.WAVES.items() if u.startswith("/new-york/"))
+    assert not {u for u in build.WAVES if u not in site and not (DIST / u.strip("/") / "index.html").is_file()}
+
+
+def test_states_without_a_program_have_their_own_official_facts():
+    ended = {s["code"] for s in STATES if s["kind"] == "ended"}
+    assert set(build.NONE_FACTS) == set(NONE) | ended
+    texts = [t for rows in build.NONE_FACTS.values() for _, t, _, _ in rows]
+    assert len(texts) == len(set(texts))
+    for st, rows in build.NONE_FACTS.items():
+        assert len(rows) >= 2 and all(u.startswith("https://") and (".gov" in u or u.startswith(("https://law.cornell.edu/", "https://apps.legislature.ky.gov"))) or "state." in u for _, _, _, u in rows), st
+
+
+def test_local_facts():
+    s = build.local.street
+    assert s("1204-B N. Main Street Ste 4") == "Main St" and s("120 US Highway 70 E") == "US Hwy 70" and s("5600 Hwy 6 N") == "Hwy 6"
+    assert s("3955 S Redwood Rd") == "Redwood Rd" and s("673 E 1775 South") == "" and s("P.O. Box 9") == ""
+    c = build.cities["TX", "Garland"]
+    near = build.local.outside(build.site_data(), c)
+    assert len(near) == 3 and all(r["city"] != "Garland" for _, r in near) and [d for d, _ in near] == sorted(d for d, _ in near)
