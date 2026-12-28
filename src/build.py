@@ -36,7 +36,7 @@ TODAY = date.today().isoformat()
 YEAR = 2027  # the year in the titles: raise it each January, after reading the rules of each state again
 # Pages with their own local data go live in batches, to watch Search Console between one and the next: 1 = pages Google hadn't shown yet,
 # 2 = pages with impressions, 3 = pages with clicks and all of New York. Pages in no list of data/waves.json are batch 1. 0 puts every page back as it was.
-WAVE = int(os.environ.get("WAVE", 1))
+WAVE = int(os.environ.get("WAVE", 2))
 LAST_YEAR = set()  # states whose titles stay one year behind until an official page confirms the new year
 
 
