@@ -2819,10 +2819,6 @@
 42.332673,
 -72.635079
 ],
-"293 Littleton Rd|Chelmsford|01824": [
-42.583431,
--71.386504
-],
 "293 Middleboro Ave|East Taunton|02718": [
 41.880264,
 -71.037488
@@ -5063,6 +5059,10 @@
 41.649043,
 -70.229484
 ],
+"685 North Street|Randolph|02368": [
+42.185888,
+-71.028908
+],
 "685 S Washington St|North Attleboro|02760": [
 41.959953,
 -71.341557
@@ -5318,10 +5318,6 @@
 "740 Boston Post Rd|Marlborough|01752": [
 42.335371,
 -71.603794
-],
-"741 Temple Street|Whitman|02382": [
-42.082387,
--70.963407
 ],
 "742 Chief Justice Cushing Hwy|Cohasset|02025": [
 42.222879,
