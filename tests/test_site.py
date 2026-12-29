@@ -407,6 +407,13 @@ def test_structured_data(site):
         assert q["name"] in seen and q["acceptedAnswer"]["text"].removeprefix(g[5] + " ") in seen, g[0]
 
 
+def test_data_terms_are_the_only_license(site):
+    for u in ("/methodology/", build.study.URL):
+        assert ld(site[u])["Dataset"]["license"] == {"@type": "CreativeWork", "name": "Inspection Lane data terms", "url": build.SITE + "/data-terms/"}
+    assert not [u for u, h in site.items() if re.search(r"free to (?:republish|copy|reuse)|creative commons|CC BY", h, re.I)]
+    assert all('href="/data-terms/"' in h for h in site.values())
+
+
 def test_answer_boxes_are_short_sourced_and_dated(site):
     for u in ["/", "/states/"] + [f"/{g[0]}/" for g in build.GUIDES]:
         boxes = re.findall(r'<div class="answer"><div><b class="v">.*?</b><p>(.*?)</p><p class="src">(.*?)</p>', site[u])

@@ -151,7 +151,7 @@ def page(url, title, desc, body, crumbs=(), hero="", index=True, image="/og.png"
     brand = f'<a class="brand" href="/">{LOGO}{NAME}</a>'
     menu = ('<nav class="menu" id="menu" aria-label="Main"><a href="/do-i-need-an-emissions-test/">Do I need a test?</a><a href="/states/">Rules by state</a><a href="/guides/">Help</a><a class="btn" href="/for-stations/">For stations</a></nav>')
     header = f'<header class="top{" home" if hero else ""}"><div class="bar">{brand}{"" if hero else search() + BURGER}{menu}</div>{hero}</header>'
-    foot = f"""<footer><div class="wrap"><b>{NAME}</b><span>Independent guide. Not a government site.</span><a href="/states/">Rules by state</a><a href="/guides/">Help</a><a href="/methodology/">Our sources</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/for-stations/">For stations</a></div></footer>
+    foot = f"""<footer><div class="wrap"><b>{NAME}</b><span>Independent guide. Not a government site.</span><a href="/states/">Rules by state</a><a href="/guides/">Help</a><a href="/methodology/">Our sources</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/data-terms/">Data terms</a><a href="/privacy/">Privacy</a><a href="/for-stations/">For stations</a></div></footer>
 {BEACON}</body>
 </html>
 """
@@ -784,6 +784,16 @@ def text_pages():
 <h2>What to send</h2><ul><li>The station name as it appears on this site, and its city</li><li>Your state license or station number</li><li>What needs to change: name, address, phone or opening hours</li></ul>
 <h2>What we check</h2><p>We compare it with the state's list before we change anything. If the state's record is wrong, ask the state to fix it too, because we refresh our lists from there.</p>
 <h2>Closed or not on the list?</h2><p>We show stations with an active license on the official list. If yours is new, tell us and we'll look for it in the next update.</p>"""),
+        ("/data-terms/", "Using our data", "What you can quote from Inspection Lane, how to credit it, and when to ask first.",
+         f"""<p class="short">Quote our figures and link to us. Don't republish our station lists or tables.</p>
+<h2>What you can do</h2><ul><li>Quote figures or short passages, in print or online, with credit and a link to the page they come from.</li><li>Show the chart from <a href="{study.URL}">our station study</a>, uncropped, with credit and a link to the study.</li><li>Link to any page.</li><li>Download the study's tables to check them or to do your own analysis, and publish what you find with credit and a link.</li></ul>
+<h2>How to credit us</h2><p>Write \u201cSource: Inspection Lane\u201d and link those words to the page you used. In print, give the page's address.</p>
+<h2>Ask us first</h2><ul><li>To republish the study's tables, or a large part of them.</li><li>To copy our station lists into another website, app or dataset, by hand or with a program.</li></ul><p>Write to {mail} and tell us what you need it for.</p>
+<h2>Search engines and AI assistants</h2><p>They can read and index the site, and quote it with a link to the page.</p>
+<h2>What isn't ours</h2><p>The rules, and the names, addresses and phone numbers of the stations, come from public agencies. We don't claim any right over those facts, and these terms don't limit what you do with the official lists. <a href="/methodology/">Every official source is linked here</a>: if you need a full list, get it there, under that agency's own terms.</p>
+<p>These terms cover what we add: our writing, our chart, the figures we work out, and the way we choose, check and arrange the lists. Vehicle and population figures come from the Census Bureau. Map images are \u00a9 <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>.</p>
+<h2>Copies made before these terms</h2><p>The study page used to let anyone republish its tables and chart with credit and a link. Copies made while it said so can stay up on those same conditions.</p>
+<h2>No guarantee</h2><p>We check the data, but lists change and we can make mistakes. Confirm anything important with the official source.</p><p>Colorado's diesel station list may have been modified from its original source, which is the State of Colorado. The state makes no warranty about how complete, accurate or current it is.</p>"""),
         ("/privacy/", "Privacy", "What Inspection Lane does and doesn't collect.",
          f"""<p class="short">There are no accounts, and we don't ask for your name or email.</p>
 <h2>What you type</h2><p>ZIP codes and cities are looked up inside your browser. They are not sent to us: your browser downloads the file for that part of the country and does the rest.</p>
