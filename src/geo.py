@@ -154,13 +154,18 @@ def guide_ld(B, slug, question, short):
     return faq_ld(question, f"{short} {guide_facts(B, slug)[0]}")
 
 
+def terms(B):
+    """Our own terms, in the form Google asks for when the license isn't a standard one."""
+    return {"@type": "CreativeWork", "name": "Inspection Lane data terms", "url": B.SITE + "/data-terms/"}
+
+
 def lists_ld(B):
     u = B.SITE + "/methodology/"
     total = sum(map(len, B.stations.values()))
     return script({"@context": C, "@type": "Dataset", "@id": u + "#stations", "name": "Car inspection and emissions stations in the United States", "url": u,
                    "description": f"{B.n(total)} inspection and emissions testing stations in {len(B.stations) - 1} states and D.C., compiled by Inspection Lane from the lists that state and local agencies "
                                   "publish: name, address, city, county and, where the agency gives it, phone and type of test.",
-                   "creator": org(B), "isAccessibleForFree": True, "spatialCoverage": "United States", "dateModified": max(B.READ.values()),
+                   "creator": org(B), "license": terms(B), "isAccessibleForFree": True, "spatialCoverage": "United States", "dateModified": max(B.READ.values()),
                    "isBasedOn": [v[1] for v in B.LISTS.values()]})
 
 
@@ -168,8 +173,8 @@ def study_ld(B):
     s = B.study
     u = B.SITE + s.URL
     return script({"@context": C, "@type": "Dataset", "@id": u + "#dataset", "name": "Car inspection stations per household vehicle, by state and county (2026)", "url": u, "description": s.DESC,
-                   "datePublished": s.DATE.isoformat(), "creator": org(B), "isAccessibleForFree": True, "spatialCoverage": "United States",
-                   "usageInfo": u, "variableMeasured": ["Inspection stations", "Household vehicles per station", "Stations per 10,000 household vehicles", "Median miles to the nearest station"],
+                   "datePublished": s.DATE.isoformat(), "creator": org(B), "license": terms(B), "isAccessibleForFree": True, "spatialCoverage": "United States",
+                   "variableMeasured": ["Inspection stations", "Household vehicles per station", "Stations per 10,000 household vehicles", "Median miles to the nearest station"],
                    "distribution": [{"@type": "DataDownload", "name": n, "encodingFormat": "text/csv", "contentUrl": u + f} for n, f in (("By state", "states.csv"), ("By county", "counties.csv"))]})
 
 
@@ -209,6 +214,7 @@ A test often depends on the county, so check the ZIP code where the car is regis
 
 {li("Sources and method", "/methodology/", "the official list used for each state, its number of stations and the date it was read.")}
 {li("Station study", B.study.URL, "stations per household vehicle in 22 states and D.C., with CSV downloads.")}
+{li("Using our data", "/data-terms/", "figures can be quoted with credit and a link; ask before republishing the lists or tables.")}
 
 ## States with a program
 
