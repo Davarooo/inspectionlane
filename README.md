@@ -14,6 +14,10 @@ python scripts/import_zips.py RAW_DIR            # refresh data/zips.json from C
 
 After building, commit `data/lastmod.json`: it holds the date of the last real change of each page for the sitemap.
 
+## Reuse
+
+The repository is public because the site is hosted from it. That isn't a license to reuse our work: the terms are at https://inspectionlane.com/data-terms/ (text in `text_pages()`, `src/build.py`). The facts in the station lists belong to nobody, and each agency's own terms apply to its files. Leaflet and the font keep their own licenses.
+
 ## Where things are
 
 - `src/states.py`: every rule, with its sources and the date checked. An empty field means the official page didn't say. Don't fill gaps from memory.
